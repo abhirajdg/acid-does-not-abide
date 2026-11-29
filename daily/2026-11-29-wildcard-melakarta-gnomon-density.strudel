@@ -1,0 +1,142 @@
+// ============================================================================
+// DAILY — 2026-11-29 (Sunday): Wildcard — two unrelated days of THIS WEEK
+// already landed on the same number; today makes that number into rhythm.
+// ============================================================================
+//
+// WHY THIS (checked against the last two Sundays before writing a note):
+// 11-22 tuned the piece itself via Stern-Brocot just-intonation ratios;
+// 11-15 found two unrelated scales landing on one shared pitch. Neither
+// device fits what's actually distinctive this week. What IS distinctive:
+// Tuesday's melakarta number was 36 (daily/2026-11-24-carnatic-melakarta-
+// 36.strudel). Wednesday's date derivation (daily/2026-11-25-date-pattern.
+// strudel) built 25 = 1+3+5+7+9 (five gnomons, the classic way to construct
+// a square) and noted the NEXT gnomon, 11, extends it to the NEXT square:
+// 25+11 = 36 = 6^2. Nobody planted that — Tuesday's number came from a
+// Sanskrit-name/chakra encoding, Wednesday's from a calendar date, and they
+// arrived at the same integer from opposite directions. That's the real,
+// found coincidence this file is about, not an invented numerology.
+//
+// THE DEVICE: carry Wednesday's own gnomon-sum identity one step further —
+// not stopping at 5^2=25 (Wednesday's day number) but at 6^2=36 (Tuesday's
+// melakarta number) — and use the SIX GNOMONS THEMSELVES (1,3,5,7,9,11) as
+// PHRASE LENGTHS (step-slot counts), not as pitches. Six phrases, phrase n
+// has exactly gnomon[n] step-slots. Running total of slots after phrase n:
+// 1, 4, 9, 16, 25, 36 — the squares themselves, falling out for free. The
+// piece gets audibly denser every phrase (sparser -> busier, 1 slot -> 11
+// slots) because that IS what "built from six gnomons" sounds like, and by
+// the end of phrase 6 the total slot count played is 36 — landing on
+// Tuesday's own number, derived independently, the same way Wednesday's
+// calendar math did.
+//
+// PITCH comes from Tuesday's own raga, melakarta 36 (Chalanata), reused
+// because this file's job is to connect to it, not invent a new scale:
+// S R3 G3 M1 P D3 N3 -> semitones [0,3,4,5,7,10,11] (degrees 0-6), the same
+// MELAKARTA_36 table and toMidi mapper as 11-24 (no named scale matches it,
+// confirmed there). Tuesday's own "actual character" note said the raga's
+// identity is the bare 3-semitone leap straight from S to G3 (degree 2),
+// skipping R3 entirely — that leap is this file's anchor, reused as the
+// gesture every phrase answers or varies, the same role a vadi/samvadi pair
+// plays in Hindustani melody even though Carnatic theory doesn't codify one.
+// Degree -1 reaches the octave below's N3 (a half-step approach from below
+// to S), same technique 11-24's climax phrase used.
+//
+// PHRASES (degree numbers; lengths are this week's six gnomons, 1/3/5/7/9/11
+// — note count per phrase is deliberately NOT the same as slot count, since
+// density/rests is the point, not a fixed hit rate):
+//   P1 (1 slot):  0                          -- seed: tonic alone.
+//   P2 (3):       0 ~ 2                      -- CALL: tonic, rest, the
+//                 identity leap to G3, left hanging.
+//   P3 (5):       2 1 0 ~ 4                  -- RESPONSE (resumes exactly
+//                 where P2 hung): steps down through the half-step cluster
+//                 (G3->R3->S), rest, leap to Pa, hanging on the dominant.
+//   P4 (7):       7 ~ 2 ~ -1 ~ 0             -- TENSION->RELEASE: octave-up
+//                 tonic leapt down onto the color tone, rest, drop to the
+//                 approach tone from below, rest, resolves home (midpoint
+//                 climax of the six-phrase arc).
+//   P5 (9):       0 ~ 2 1 0 ~ 3 ~ 4          -- MOTIF-AND-VARIATION of P2:
+//                 same opening call gesture, now extended through the
+//                 cluster-walk and on to a fresh degree (M1) before hanging
+//                 on Pa again -- elaborates rather than just repeats.
+//   P6 (11):      7 ~ 4 ~ 2 1 0 ~ ~ ~ 0      -- RESOLVE, longest phrase:
+//                 descends octave-tonic -> Pa -> cluster -> S, three bars of
+//                 rest, a last echo of tonic before the pattern loops --
+//                 the alap-style "leave and return to Sa" shape.
+// <P1 P2 P3 P4 P5 P6>, 12 cycles = two full passes.
+//
+// ARRANGEMENT: drone kept to the PLAIN tanpura pair (S+P, not Tuesday's
+// elaborate static 4-note cluster chord) -- deliberately simpler than 11-24,
+// because today's headline device is the phrase-length arithmetic, not the
+// drone; repeating Tuesday's cluster-chord drone here would make the number
+// read as reused production rather than a genuinely separate connection.
+// Lead timbre: triangle -- unused anywhere else this week (Mon saw, Tue
+// supersaw, Wed pulse+square, Thu square+sine, Fri saw+synth drums, Sat
+// sine+sawtooth) -- softer than Tuesday's supersaw, so the SAME raga reads
+// as a distinct voice today rather than a restatement.
+// AUTOMATION: lpf stepped PER PHRASE, rising with each phrase's own gnomon
+// (700/1100/1500/1900/2300/2800 Hz for 1/3/5/7/9/11 slots) -- brightness
+// tracks the same growing density the slot-count already carries, one
+// derived-number, one job, same convention Monday/Wednesday/Saturday used.
+//
+// NO DRUM LAYER (percussion check, MUSIC-QC-LOOP.md, asked explicitly): this
+// is an arithmetic/raga crossover exposition, not a dance genre -- there is
+// no metric convention to serve, and the phrase-length density arc already
+// gives the piece its sense of motion, the same reasoning every other
+// non-Friday day this week reached independently.
+//
+// TEMPO: no genre/BPM mandate (no drum layer to check a BPM against).
+// setcpm(36). CYCLES = 12 (two full passes of the 6-phrase rotation).
+// 12 * 60 / 36 = 20.0s.
+// ============================================================================
+
+setcpm(36)
+let CYCLES = 12
+
+// Melakarta 36 (Chalanata), same table as daily/2026-11-24: no named scale
+// matches this interval set, so degrees map to MIDI explicitly.
+const MELAKARTA_36 = [0, 3, 4, 5, 7, 10, 11]
+const TONIC = 60 // C4
+const toMidi = (d) => {
+  const oct = Math.floor(d / 7)
+  const idx = ((d % 7) + 7) % 7
+  return TONIC + 12 * oct + MELAKARTA_36[idx]
+}
+
+// This week's six gnomons (1+3+5+7+9+11 = 36) as phrase LENGTHS, not
+// pitches -- see DEVICE above. Running slot totals after each phrase are
+// the squares themselves (1,4,9,16,25,36) for free.
+let GNOMONS = [1, 3, 5, 7, 9, 11] // sum = 36 = Tuesday's melakarta number
+
+let PHRASE = `<
+  [0]
+  [0 ~ 2]
+  [2 1 0 ~ 4]
+  [7 ~ 2 ~ -1 ~ 0]
+  [0 ~ 2 1 0 ~ 3 ~ 4]
+  [7 ~ 4 ~ 2 1 0 ~ ~ ~ 0]
+>`
+
+let LPF = `<700 1100 1500 1900 2300 2800>`
+
+stack(
+  // DRONE -- plain tanpura pair (S, P), deliberately simpler than Tuesday's
+  // static cluster chord: see ARRANGEMENT above.
+  note("<c2 g2>/4")
+    .sound("sine")
+    .attack(1.6).release(2.6)
+    .gain(.2)
+    .room(3.2)
+    .pan(.5),
+
+  // LEAD -- see PHRASES above. triangle: fresh timbre for this raga this
+  // week (see ARRANGEMENT).
+  n(PHRASE)
+    .withValue(toMidi)
+    .sound("triangle")
+    .attack(.02).decay(.18).sustain(.16).release(.3)
+    .lpf(LPF)
+    .lpq(5)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+    .gain(.4)
+    .pan(.45)
+    .room(2)
+)
