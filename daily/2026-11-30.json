@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "weekday": "Monday",
+  "topic": "hindustani-raga",
+  "topic_label": "RAGA KAFI",
+  "pattern_file": "daily/2026-11-30-hindustani-kafi.strudel",
+  "cycles": 16,
+  "target_duration_sec": 19,
+  "code_highlight_lines": [
+    "n(\"<[0 ~ 2 ~ 1 ~ 6 ~] [0 1 2 ~ ~ ~ ~ ~] [~ 4 ~ 3 ~ 4 ~ 0] [~ ~ ~ ~ 4 6 ~ 0]>\")",
+    ".delay(.55).delaytime(.75).delayfeedback(.82) // the trailing echoes ARE the drone"
+  ]
+}

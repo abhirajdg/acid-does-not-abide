@@ -1,0 +1,120 @@
+// ============================================================================
+// DAILY — 2026-11-30 (Monday): Hindustani raga of the day — RAGA KAFI
+// ============================================================================
+// Weekly rotation slot: Monday = one of the 10 parent thaats. This is lap
+// two's fifth stop, continuing the order lap one logged (Kalyan 08-24/
+// 11-02, Bhairavi 08-31/11-09, Khamaj 09-07/11-16, Bhairav/22-shruti 09-14
+// -> plain Bhairav 11-23, Kafi 09-21 -> KAFI AGAIN today). Kafi is the next
+// unused thaat in the last-4-6-Monday window (Bilawal 10-26, Kalyan 11-02,
+// Bhairavi 11-09, Khamaj 11-16, Bhairav 11-23 — none of those is Kafi), and
+// 10 Mondays clear of its own last appearance (09-21). See ARRANGEMENT below
+// for what is a genuinely fresh decision this time, not a repost of 09-21's
+// Kafi file or 11-23's Bhairav file (the nearest prior Monday).
+//
+// THEORY NOTES: Kafi's swaras S R g M P D n (komal Ga, komal Ni; rest
+// shuddh) -> semitone offsets 0,2,3,5,7,9,10 from tonic. Verified Western
+// match: this is exactly DORIAN (a real, verified tonaljs/Strudel scale
+// name, confirmed already in 09-21's file — no guessing needed). Tonic kept
+// at A, the same pitch 09-21's Kafi file used (per-raga tonic continuity,
+// the convention 11-02/11-09/11-16/11-23 each documented for their own
+// raga). Degree map in "A3:dorian": 0=S(A) 1=R(B) 2=g(C) 3=M(D) 4=P(E)
+// 5=D(F#) 6=n(G) 7=S'(A4). Vadi (dominant) = Pa = degree 4, samvadi
+// (sub-dominant) = Sa = degree 0 — the same pairing 09-21 cites from
+// Bhatkhande-system references, kept consistent; every phrase below
+// anchors on one or both.
+//
+// ARRANGEMENT — a genuinely different set of choices from both 09-21 (Kafi)
+// and 11-23 (Bhairav, the nearest prior Monday):
+//   - 09-21 and 11-23 both put the WHOLE melody on one lead voice (four
+//     alternating phrases on a single synth) with a separate sine pad as
+//     the tanpura drone. This file instead splits the melody across TWO
+//     voices in true HOCKET (MUSIC-KNOWLEDGE.md §2 — "worth reaching for on
+//     a future daily pattern where the topic itself suggests two voices in
+//     dialogue," not yet tried on a raga day; previously only demonstrated
+//     in sets/hocket-raga-blues-demo.strudel). Kafi's own vadi/samvadi
+//     call-and-response structure IS a two-voice dialogue by nature, which
+//     is what makes the device fit here rather than being borrowed for its
+//     own sake.
+//   - There is no separate drone patch. VOICE 1 (triangle) carries a long
+//     delay/feedback tail so its own notes smear into a sustained wash
+//     underneath — the "Sound on Sound" technique (MUSIC-KNOWLEDGE.md §7,
+//     Gilmour's "Shine On You Crazy Diamond" drone-from-the-lead's-own-
+//     instrument trick), noted there as "not applied yet" and tried here
+//     for the first time on a raga day. This keeps the file at two
+//     instrument voices total rather than three, in the spirit of §10's
+//     "fewer layers, each with one job."
+//   - MUSIC-KNOWLEDGE.md §2.5 applied: triangle (soft, few harmonics — a
+//     plucked-but-gentle stand-in, chosen for its long resonant tail under
+//     delay) and supersaw (harmonically dense, "plucked" per §2.5) for the
+//     two voices. No gm_* acoustic-Indian-instrument samples.
+//
+// MELODY — one continuous raga idea (S P g M R P n S, degrees 0 4 2 3 1 4
+// 6 0 — real leaps: S->P a fifth, n->S a falling sixth, Chapter closes on
+// Sa) is treated two ways across the four-phrase rotation:
+//   A (TRUE HOCKET — strict alternation, each voice resting exactly where
+//      the other plays, reconstructing the line above note-by-note):
+//        V1 (odd steps): S ~ g ~ R ~ n ~     0 ~ 2 ~ 1 ~ 6 ~
+//        V2 (even steps): ~ P ~ M ~ P ~ S    ~ 4 ~ 3 ~ 4 ~ 0
+//   B (CALL-AND-RESPONSE, full phrase each — the required jazz-improv
+//      device, explicit this time rather than folded into the hocket):
+//        V1 calls, left open on g: S R g ~ ~ ~ ~ ~     0 1 2 ~ ~ ~ ~ ~
+//        V2 answers, descends through vadi Pa to samvadi Sa (tension ->
+//        release): ~ ~ ~ ~ P g R S             ~ ~ ~ ~ 4 2 1 0
+//   C (MOTIF-AND-VARIATION of A — the same hocket material, voices
+//      SWAPPED, so the identical notes land in the other timbre; a real
+//      re-voicing, not a new idea):
+//        V1 (was V2's notes): ~ P ~ M ~ P ~ S   ~ 4 ~ 3 ~ 4 ~ 0
+//        V2 (was V1's notes): S ~ g ~ R ~ n ~   0 ~ 2 ~ 1 ~ 6 ~
+//   D (VARIATION of B — call/response roles swapped, V2 calls this time):
+//        V1 answers: ~ ~ ~ ~ P n ~ S            ~ ~ ~ ~ 4 6 ~ 0
+//        V2 calls, left open on vadi Pa: S g P ~ ~ ~ ~ ~   0 2 4 ~ ~ ~ ~ ~
+//   rotation <A B C D> over 16 cycles (4 full statements).
+//
+// PERCUSSION CHECK (MUSIC-QC-LOOP.md's standing question, asked explicitly
+// every time, not skipped because this is "just a raga Monday" like the
+// last several): no drum layer. Two independent reasons, not one borrowed
+// from 09-21: (1) this is still a short alap-style exposition over a
+// drone-register texture, the same shape 09-14/09-21/11-23 all correctly
+// left unmetered; (2) more specifically this time, phrase A/C's whole
+// point is a hocket — the gaps ARE the melody (each voice's rest is what
+// makes the other's note legible as a dialogue). Filling those gaps with
+// a kick/hat grid is exactly the 09-09 mistake MUSIC-QC-LOOP.md already
+// tracks (filling a hocket's gaps from below with a drum layer after the
+// file's own reasoning argued against filling them at all) — recognized
+// here before writing one, not after.
+//
+// This is a DAILY quick clip, not a flagship set — one continuous pattern,
+// no alap/jor/jhala arc. setcpm(50) * 16 cycles = 19.2s (60/50 = 1.2s/cycle).
+// ============================================================================
+
+setcpm(50)
+let CYCLES = 16 // 16 * 60/50 = 19.2s
+
+stack(
+  // VOICE 1 — triangle, panned left. Its own long delay/feedback tail
+  // builds a Sound on Sound-style sustained bed (MUSIC-KNOWLEDGE.md §7)
+  // standing in for the tanpura drone, instead of a separate pad layer —
+  // see ARRANGEMENT above.
+  n("<[0 ~ 2 ~ 1 ~ 6 ~] [0 1 2 ~ ~ ~ ~ ~] [~ 4 ~ 3 ~ 4 ~ 0] [~ ~ ~ ~ 4 6 ~ 0]>")
+    .scale("A3:dorian")
+    .sound("triangle")
+    .attack(.01).decay(.35).sustain(.35).release(.45)
+    .delay(.55).delaytime(.75).delayfeedback(.82) // the trailing echoes ARE the drone
+    .room(2.5)
+    .pan(.18)
+    .gain(.4),
+
+  // VOICE 2 — supersaw, panned right. Complementary rest grid to V1 on
+  // phrases A/C (true hocket); non-overlapping call/response halves on
+  // B/D. See MELODY above for exactly how the two voices interlock.
+  n("<[~ 4 ~ 3 ~ 4 ~ 0] [~ ~ ~ ~ 4 2 1 0] [0 ~ 2 ~ 1 ~ 6 ~] [0 2 4 ~ ~ ~ ~ ~]>")
+    .scale("A3:dorian")
+    .sound("supersaw")
+    .attack(.015).decay(.18).sustain(.15).release(.22)
+    .lpf(sine.range(700, 2200).slow(6))
+    .lpq(5)
+    .room(1.8)
+    .pan(.82)
+    .gain(.36)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+)
