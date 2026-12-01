@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "weekday": "Tuesday",
+  "topic": "carnatic-melakarta",
+  "topic_label": "MELAKARTA 17",
+  "pattern_file": "daily/2026-12-01-carnatic-melakarta-17.strudel",
+  "cycles": 17,
+  "target_duration_sec": 20,
+  "code_highlight_lines": [
+    "const MELAKARTA_17 = [0, 1, 4, 5, 7, 9, 11]",
+    ".pw(sine.range(.1, .5).slow(8)) // digit sum (1+7=8) -> pulse-width LFO period"
+  ]
+}

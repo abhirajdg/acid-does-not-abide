@@ -1,0 +1,222 @@
+// ============================================================================
+// DAILY — 2026-12-01 (Tuesday) — Carnatic melakarta math
+// Melakarta #17: Suryakantam (Dikshitar school: Chayavati)
+// ============================================================================
+//
+// THE NUMBERING SYSTEM (same chakra/position scheme every Tuesday this
+// project has used — 08-25's #22 through 11-24's #36):
+//   chakra = ceil(N / 6), position = N - 6*(chakra - 1)
+// For N = 17: chakra = ceil(17/6) = 3 ("Agni" chakra) -> chakra <= 6 means
+// SHUDDHA Ma (M1). Ri-Ga combo index = ((chakra-1) mod 6)+1 = ((2) mod 6)+1
+// = 3 -> combo #3 = R1 G3 (shuddha Ri, antara Ga). position = 17 - 6*2 = 5
+// -> Dha-Ni combo #5 of its own 6-combo cycle (1=D1N1 2=D1N2 3=D1N3 4=D2N2
+// 5=D2N3 6=D3N3) -> D2 N3 (chatushruti Dha, kakali Ni).
+// melakarta 17 = S R1 G3 M1 P D2 N3. Semitones (S=0 R1=1 R2/G1=2 R3/G2=3
+// G3=4 M1=5 M2=6 P=7 D1=8 D2/N1=9 D3/N2=10 N3=11): 0 1 4 5 7 9 11 —
+// web-search-confirmed against Wikipedia's Suryakantam entry (arohanam
+// S R1 G3 M1 P D2 N3 S', avarohanam the same notes descending) and the UCI
+// melakarta reference table, both independent of the chakra/position math
+// above. Dikshitar's school calls the same scale Chayavati — naming varies
+// by tradition, same as #51's Kamavardhini/Pantuvarali split; Suryakantam
+// is the more common modern name and is used here.
+//
+// WESTERN SCALE MATCH — the semitone set [0,1,4,5,7,9,11] is a major scale
+// with the 2nd degree flattened (checked by web search specifically
+// against "Neapolitan major," the closest-sounding named candidate: that
+// scale is actually [0,1,3,5,7,9,11] — a MINOR third, not this scale's
+// major third at degree G3 — so it does NOT match, a guess this session
+// caught and discarded before trusting it). No standard named heptatonic
+// family (major-scale modes, melodic/harmonic minor and their modes,
+// double harmonic, Hungarian major/minor, Neapolitan major/minor,
+// enigmatic) carries a flattened 2nd sitting next to a NATURAL (not
+// flattened) 3rd — that combination is specific to this raga. (No tonaljs
+// run this session — this is a cloud text-only step, not the local render
+// session — so falling back to explicit MIDI mapping below, same
+// discipline as 11-17's #46 and 11-24's #36.)
+// THE ACTUAL CHARACTER: R1 (1 semitone above S) and G3 (4 semitones above
+// S) are ADJACENT SCALE DEGREES a full 3 semitones apart in pitch — a
+// classic "augmented second" gap (the same interval, different raga
+// context, that gives Hindustani Bhairav/Marwa their exotic color) sitting
+// right at the bottom of the scale, immediately after the tonic. That gap,
+// reached without skipping any scale degree (unlike 36's R3-G3, which WAS
+// adjacent but only a bare half-step, or 46's G-M gap, three semitones but
+// further up the scale), is this raga's identity and drives both the
+// drone and the melody below.
+//
+// KATAPAYADI CROSS-CHECK: "Sūryakāntam" splits into syllables sū-rya-kān-
+// tam; the first two consonant sounds are "sa" (सू) and the conjunct
+// "rya", which counts only its LAST consonant, "ya" (same conjunct rule
+// 11-17's file used for "dvi" -> "va"). Katapayadi table (this project's
+// own, established across 11-03/11-10/11-17/11-24's files, extended here
+// to two rows not yet cited): sa -> row 7 (cha/sa), ya -> row 1
+// (ka/ta/pa/ya). Digits in name order (7, 1) -> REVERSE to get the
+// melakarta number: 17. Matches the chakra/position math above
+// independently. (Web search confirmed the katapayadi RULE — consonant
+// digits from a raga's first two syllables, reversed, give its melakarta
+// number — but didn't turn up a worked example for this specific name, so
+// the consonant->digit step above is this project's own table applied by
+// hand, same as every prior Tuesday's cross-check.)
+//
+// THE MATH DRIVING TODAY'S PATTERN — five distinct derived numbers, each
+// with its own audible job:
+//   - chakra/Ri-Ga-combo-index (3, the same value by construction whenever
+//     chakra <= 6 — not a coincidence worth flagging the way 36's 6/6/6
+//     overlap was, just how the formula works) -> the CALL phrase length
+//     (3 steps) AND the drone's tension-chord recurrence period (every 3
+//     cycles, see ARRANGEMENT) — a deliberate dual use, not an inflated
+//     coincidence: the same number shapes both how long the call phrase
+//     runs and how often the raga's own identity interval surfaces in the
+//     drone underneath it.
+//   - position/Dha-Ni-combo-index (5) -> the RESPONSE and DROP phrase
+//     lengths (5 steps each).
+//   - N's ones digit (7) -> the lead's filter-sweep LFO period, 7 cycles
+//     (fresh period for this slot; periods used so far: 6, 18, 9, 8, 4, 2).
+//   - the digit SUM (1+7=8) -> the lead's pulse-width LFO period, 8 cycles
+//     — a genuinely new automated parameter for this slot (no prior
+//     melakarta Tuesday has automated pulse width; see ARRANGEMENT).
+//   - N itself (17) -> both the total CYCLE COUNT (a new device: prior
+//     Tuesdays picked cycle counts purely to fit the 15-25s window; today
+//     the melakarta number drives duration too, see CYCLES below) and the
+//     lead's delay-time subdivision, 1/17 (a fresh fraction; used so far:
+//     1/12, 1/11, 1/5, 1/3, 1/2, 1/4, 1/9, 1/8).
+//   - N's tens digit (1) -> a single unaccompanied tonic pickup cycle that
+//     opens the pattern before the four-phrase rotation begins (see
+//     MELODY below) — "1" read literally as "once," not folded into the
+//     main phrase rotation where it would make a degenerate one-note call.
+//
+// ARRANGEMENT — compared directly against 11-24's Chalanata (the most
+// recent prior Tuesday): that file used a static 4-note cluster drone and
+// a supersaw lead automating unison spread + filter + delay. Today changes
+// all of it, driven by what's actually distinctive about THIS melakarta
+// (the augmented-second gap sitting right next to the tonic) rather than
+// reused by default:
+//   drone:  the classic tanpura dyad (tonic + Pa) holds almost always, but
+//           every 3rd cycle (chakra) it's replaced by the raga's own
+//           identity dyad (R1 + G3) instead — the tension interval itself
+//           surfacing periodically in the drone, rather than being stated
+//           permanently (36) or alternating on a fixed two-state clock
+//           (46). Still plain sine (MUSIC-KNOWLEDGE.md §2.5), still slow
+//           attack/release.
+//   lead:   pulse (synth-basic per §2.5), not supersaw (11-24), triangle
+//           (11-17), or square (11-10) — chosen specifically so its pulse
+//           width can be automated (see below), a device none of those
+//           waveforms expose the same way.
+//   accent: filter sweep (ones digit) + a NEW pulse-width LFO (digit sum)
+//           + delay time (N itself) on the lead — pulse width is a fresh
+//           device for this slot, not reused from 11-24's unison/spread,
+//           11-17's plain filter+delay, or 11-10's pan LFO.
+//   No percussion: a Carnatic alapana-style exposition over a drone has no
+//   metric kit (MUSIC-QC-LOOP.md's autopilot-percussion lesson, and the
+//   standing rule every melakarta Tuesday so far has kept).
+//
+// PITCH MAPPING — no scale name matches (see WESTERN SCALE MATCH above),
+// so scale degrees map to MIDI explicitly: MELAKARTA_17 holds the raga's
+// own semitone offsets, toMidi(d) wraps octaves and looks the degree up,
+// .withValue(toMidi) rewrites the degree-number pattern into real pitches
+// — the same raga-mapper technique used in 11-17's and 11-24's files for
+// the same reason. Worth noting: degree 6 (N3, 11 semitones above S) is
+// exactly one semitone BELOW the tonic an octave up — a built-in leading
+// tone, which the melody's drop phrase (C, below) leans on directly.
+//
+// MELODY — an intro pickup, then four phrases (call / response-from-the-
+// same-landing-note / drop-with-anticipation / motif-and-variation),
+// anchored on S, built to make the R1-G3 augmented-second gap audible as
+// a real leap between neighboring scale degrees, not smoothed over:
+//   intro (1 cycle, N's tens digit — "once," before the rotation starts):
+//     a single held tonic, the tanpura's own note stated alone first.
+//                                                       0
+//   A (call, 3 steps — chakra/Ri-Ga-combo index): R1, rest, then the
+//     identity leap up to G3 — two ADJACENT scale degrees a full 3
+//     semitones apart, left hanging on the color tone:
+//                                                       1 ~ 2
+//   B (response, 5 steps — position/Dha-Ni-combo index; call-and-response,
+//     resuming from the SAME note A hung on): the identity leap in
+//     reverse (G3 -> R1 -> S), rest, then a fresh leap up a fifth to Pa,
+//     left hanging on the dominant:
+//                                                       2 1 0 ~ 4
+//   C (the drop, 5 steps; tension->release/anticipation device): octave-up
+//     tonic leapt down a major sixth onto the color tone (G3), rest, then
+//     a further leap down onto the built-in leading tone from below
+//     (degree -1, the N3 of the octave below — a bare semitone under S) —
+//     left hanging, unresolved:
+//                                                       7 ~ 2 ~ -1
+//   D (motif-and-variation of A, 3 steps; resolves C's hang): opens on S,
+//     directly answering C's leading-tone hang with the half-step
+//     resolution up to the tonic, then restates the identity gap's
+//     3-semitone span from the tonic itself (S -> G3) before closing back
+//     home — the same interval class as A's leap, recontextualized from
+//     the root instead of from R1:
+//                                                       0 2 0
+//
+// CYCLES = 17 (N itself, a fresh device — see THE MATH above): 1 intro
+// cycle + four full passes of the A/B/C/D rotation (16 cycles). setcpm(50)
+// -> 17 * 60/50 = 20.4s. No tala implied (no drum layer to check a genre
+// BPM against) — cpm here just paces the phrase slots for legibility, same
+// reasoning prior melakarta Tuesdays used.
+// ============================================================================
+
+setcpm(50)
+let CYCLES = 17 // 17 * 60/50 = 20.4s; 1 intro cycle + four A/B/C/D rotations
+
+// Melakarta 17 (Suryakantam): S R1 G3 M1 P D2 N3 — semitones from tonic.
+// No named scale matches this set (see WESTERN SCALE MATCH above), so
+// degrees map to MIDI explicitly instead of through .scale().
+const MELAKARTA_17 = [0, 1, 4, 5, 7, 9, 11]
+const TONIC = 61 // C#4/Db4 — unused as a Tuesday tonic so far (E, G, A, F,
+// B, D, C, Bb, F#, Ab/G# already used)
+const toMidi = (d) => {
+  const oct = Math.floor(d / 7)
+  const idx = ((d % 7) + 7) % 7
+  return TONIC + 12 * oct + MELAKARTA_17[idx]
+}
+
+stack(
+  // DRONE — the classic tanpura dyad (S + P) holds almost always; every
+  // 3rd cycle (chakra/Ri-Ga-combo index) it's swapped for the raga's own
+  // identity dyad (R1 + G3) instead, so the augmented-second tension
+  // surfaces periodically in the drone rather than sitting there
+  // permanently or on a fixed two-state alternation — see ARRANGEMENT
+  // above. cs2 = TONIC-24, gs2 = +Pa, d2/f2 = +R1/+G3.
+  note("<[cs2,gs2] [cs2,gs2] [d2,f2]>")
+    .sound("sine")
+    .gain(.24)
+    .attack(2.6).release(3.2)
+    .room(4.5),
+
+  // MELODY — see MELODY note above. Real leaps (the raga's own augmented-
+  // second identity jump, a fifth, a major sixth, a leading-tone approach
+  // from below, a half-step resolution), rests, call-and-response (A/B
+  // share the landing note), tension->release (C/D), and motif-and-
+  // variation (D vs A) as the required jazz-improv devices.
+  note(`<
+    0
+    1 ~ 2
+    2 1 0 ~ 4
+    7 ~ 2 ~ -1
+    0 2 0
+    1 ~ 2
+    2 1 0 ~ 4
+    7 ~ 2 ~ -1
+    0 2 0
+    1 ~ 2
+    2 1 0 ~ 4
+    7 ~ 2 ~ -1
+    0 2 0
+    1 ~ 2
+    2 1 0 ~ 4
+    7 ~ 2 ~ -1
+    0 2 0
+  >`)
+    .withValue(toMidi)
+    .sound("pulse")
+    .pw(sine.range(.1, .5).slow(8)) // digit sum (1+7=8) -> pulse-width LFO period
+    .attack(.01).decay(.14).sustain(.13).release(.2)
+    .lpf(sine.range(400, 2200).slow(7)) // ones digit (7) -> sweep period
+    .lpq(5)
+    .rarely(x => x.add(note(-12))) // improv hook: occasional octave-down drop
+    .gain(.43)
+    .room(2.3)
+    .delay(.2)
+    .delaytime(1/17) // N itself (17) -> a seventeenth-note delay subdivision
+    .delayfeedback(.2)
+)
