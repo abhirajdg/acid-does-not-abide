@@ -1,0 +1,110 @@
+// ============================================================================
+// DAILY — 2026-12-02 (Wednesday): Today's date as pattern
+// ============================================================================
+// Weekly rotation slot: the calendar date itself drives the pattern. Today
+// (IST) is 2026-12-02 -- day 2, month 12 (December), year 2026.
+//
+// THE DERIVATION (this is the whole point of the day):
+//   Day 2 and month 12 aren't two separate facts to compare (recent
+//   Wednesdays did sums, products, palindromes, divisor sums, a Euclidean
+//   run, a square/gnomon identity) -- here day literally BUILDS month by
+//   repeating itself: 2+2+2+2+2+2 = 12, six additions of the day's own
+//   value. Read as a running total, that's the sequence 0, 2, 4, 6, 8, 10,
+//   12 -- each step the SAME interval (the day number itself) stacked on
+//   the last, landing exactly on the month at the sixth step.
+//
+//   That constant interval is a melodic SEQUENCE in the classical sense
+//   (a motif restated at successive pitch levels) -- so the whole phrase is
+//   built from one tiny cell (the day's own leap, degree 0 to degree 2)
+//   stated once alone, then answered by itself transposed five more times
+//   until it reaches the month. Call, then response-as-expansion: the
+//   response isn't new material, it's the call's own interval, repeated.
+//   (Degree numbers keep wrapping by octave every 7 steps, as in every
+//   prior Wednesday here -- the climb past degree 7 is a real register
+//   reach, not a notational trick.)
+//
+//   CALL        "0 2 ~ 0 ~"              -- the bare day-cell alone, stated
+//                                            twice, nothing else (an alap-
+//                                            style opening statement)
+//   RESPONSE    "0 2 ~ 4 6 ~ 8 10 ~ 12 ~ 0" -- the SAME cell sequenced
+//                                            upward five more times, each
+//                                            +2 (the day's own step),
+//                                            reaching the month exactly,
+//                                            then one big wraparound leap
+//                                            (~2 octaves) back to tonic
+//   TIGHT       "0 2 4 6 8 10 12 0"       -- the full run restated with
+//                                            every rest removed -- a real
+//                                            variation (same pitches,
+//                                            compressed density), not a
+//                                            new idea
+//   These three alternate per cycle: call-and-response between the cell
+//   and its own expansion, plus motif-and-variation via density -- two
+//   independent jazz-improv devices, both anchored on the tonic (0) at
+//   both ends of every phrase.
+//
+//   One voice, not two, this time: the identity itself is one unfolding
+//   idea (a cell becoming its own sequence), not two numbers in parallel,
+//   so a single lead carries it rather than splitting day/month into
+//   separate simultaneous layers the way recent Wednesdays did.
+//
+//   CYCLES = 24 -- day x month (2 x 12), the product tying the cycle count
+//   back to both numbers at once rather than just the day number again.
+//   setcpm(60) x 24 cycles / 60 = 24s, inside the 15-25s target.
+//
+// Scale: E minor -- fresh for this slot (recent Wednesdays used G, A, D, C,
+// B, and F minor).
+//
+// AUTOMATION: one filter sweep on the lead, period = 6 cycles -- the
+// number of additions the identity actually takes (2 added six times to
+// reach 12), so the one moving parameter traces the same mechanism as the
+// pitches, not a generic LFO.
+//
+// Instrumentation (MUSIC-KNOWLEDGE.md §2.5: theory days use synth basics,
+// not gm_* samples): `sawtooth` lead, solo -- a fresh pairing for this slot
+// (sawtooth has shared duty with pulse/square on recent Wednesdays but not
+// carried a phrase alone), harmonically rich enough to make the filter
+// sweep and light distortion legible on their own. DRONE stays `sine` --
+// tanpura convention, tonic and fifth, no automation (the one moving
+// parameter this week lives on the lead).
+//
+// NO DRUM KIT, deliberately: a motif becoming its own sequence IS this
+// piece's audible movement -- a metric kit underneath would just restate a
+// pulse that isn't part of the identity (MUSIC-QC-LOOP.md's reflexive-
+// percussion note).
+//
+// This is a DAILY quick clip, not a flagship set -- one continuous
+// pattern, no alap/jor/jhala arc.
+// ============================================================================
+
+setcpm(60)
+let CYCLES = 24 // day x month (2 x 12) -- 24 x 60 / 60 = 24s
+
+const CALL     = "0 2 ~ 0 ~"
+const RESPONSE = "0 2 ~ 4 6 ~ 8 10 ~ 12 ~ 0"
+const TIGHT    = "0 2 4 6 8 10 12 0"
+const PHRASE = `<[${CALL}] [${RESPONSE}] [${TIGHT}]>`
+
+stack(
+  // LEAD -- the day's own interval (+2), stated bare, then sequenced
+  // upward until it reaches the month, then restated tight. Filter sweep
+  // period (6) = the number of additions the identity takes.
+  n(PHRASE)
+    .scale("E:minor")
+    .sound("sawtooth")
+    .attack(.01).decay(.2).sustain(.08).release(.3)
+    .lpf(sine.range(400, 2200).slow(6))
+    .lpq(5)
+    .distort(.15)
+    .gain(.3)
+    .pan(.58)
+    .room(1.3),
+
+  // DRONE -- tanpura convention, tonic/fifth, held for the full 24 cycles,
+  // no automation (the moving parameter this week lives on the lead).
+  note("[e2,b2]/24")
+    .sound("sine")
+    .attack(1.3).release(2)
+    .gain(.22)
+    .pan(.5)
+    .room(3)
+)
