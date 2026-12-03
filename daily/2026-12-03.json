@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "weekday": "Thursday",
+  "topic": "math-sequence",
+  "topic_label": "PRIME GAPS",
+  "pattern_file": "daily/2026-12-03-prime-gap-sequence.strudel",
+  "cycles": 10,
+  "target_duration_sec": 20,
+  "code_highlight_lines": [
+    "$call: n(\"<[0 ~] [0 ~] [0 ~] [0 ~] [0 ~] [0 ~] [0 ~] [0 ~] [0 ~] [0 ~]>\")",
+    "$response: n(\"<[~ 1] [~ -2] [~ 2] [~ -4] [~ 2] [~ -4] [~ 2] [~ -4] [~ 6] [~ -2]>\")"
+  ]
+}
