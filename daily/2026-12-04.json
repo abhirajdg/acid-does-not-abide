@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-04",
+  "weekday": "Friday",
+  "topic": "acid-freeform",
+  "topic_label": "WHOLE TONE HOCKET",
+  "pattern_file": "daily/2026-12-04-acid-whole-tone-hocket.strudel",
+  "cycles": 12,
+  "target_duration_sec": 23,
+  "code_highlight_lines": [">`).scale(\"C3:whole:tone\")", ".lpq(saw.range(2, 7).slow(CYCLES))"]
+}

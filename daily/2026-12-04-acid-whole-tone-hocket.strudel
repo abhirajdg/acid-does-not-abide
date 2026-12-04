@@ -1,0 +1,163 @@
+// ============================================================================
+// DAILY — 2026-12-04 (Friday): Acid / psychedelia free jam — whole tone hocket
+// ============================================================================
+//
+// Friday is taste-forward, not theory-first (CREATIVE-DIRECTION.md's 10 Sep
+// correction). Checked the last Friday before writing this one: 11-27 used F
+// harmonic major / a wobble bass + dubstep four-on-the-floor<->half-time
+// alternation, tonic F, duckorbit sidechain, one slow distortion-drift arc.
+// Everything here is a different choice on every axis: different scale
+// family, different tonic, different rhythmic device, different lead
+// architecture, and a different automated parameter.
+//
+//   SCALE: C whole tone (verified against tonaljs's own scale-type source
+//   this session, raw.githubusercontent.com/tonaljs/tonal,
+//   packages/scale-type/data.ts: "1P 2M 3M 4A 5A 6A" = "whole tone" — same
+//   discipline as Bhairav's "gypsy" check and 11-27's "harmonic major"
+//   check). Whole tone is symmetric — six equally-spaced whole steps, no
+//   perfect 4th or 5th anywhere in it — which is exactly its psychedelic
+//   character: no stable tonal center to resolve toward, the Debussy
+//   "floating" sound. Degrees: 0=C 1=D 2=E 3=F#(the scale's own axis of
+//   symmetry, a tritone from C either direction) 4=G# 5=A# 6=C'(octave).
+//   8=E'(2+6), 9=F#'(3+6, axis up an octave), 10=G#'(4+6). The axis (degree
+//   3) stands in for a vadi/samvadi structural anchor: every phrase below
+//   returns to or leaps from it, the way a raga improvisation returns to
+//   its vadi, except here the "gravity" is the scale's own geometric center
+//   rather than a traditional dominant.
+//
+//   LEAD ARCHITECTURE — hocket (MUSIC-KNOWLEDGE.md §2, "worth reaching for
+//   on a future daily pattern where the topic itself suggests two voices in
+//   dialogue" — not yet tried on a daily pattern). One melodic role, split
+//   across two contrasting timbres: voice A (saw, filtered/resonant, the
+//   "acid" voice) and voice B (triangle, softer, roomy/delayed, the
+//   "response" voice). Phrases A and B below are TRUE hocket — note-by-note
+//   trading, each voice resting exactly where the other plays, built by
+//   construction (hand-placed, non-overlapping step indices, checked by
+//   eye). Phrase D switches to the OTHER hocket type from the
+//   hocket-raga-blues-demo precedent: a full-phrase call (voice A) answered
+//   by a full-phrase response (voice B), not note-by-note — real variation
+//   in HOW the two voices trade, not just in what notes they play.
+//
+//   PHRASES (16 steps/cycle, rotating <A B C D> every cycle, 3 full rounds
+//   over 12 cycles) — the jazz-improv structural device (MUSIC-QC-LOOP.md):
+//     1 (call — true hocket): tonic (A) -> axis (B) -> neighbor above the
+//       axis (A) -> axis again (B) -> step down (A) -> tonic (B). Leap to
+//       the axis and back, resolving home.
+//     2 (variation — true hocket): SAME axis, but starts on a different
+//       degree (E, not tonic), uses DIFFERENT neighbor tones around the
+//       axis (A# and D instead of G#/E), and leaves the phrase open on E
+//       rather than resolving to tonic — a real variation, not the same
+//       shape moved in register.
+//     3 (peak — true hocket, octave up, widest leap, denser): tonic leaps
+//       straight to the axis an OCTAVE UP (0 -> 9, this file's widest
+//       leap), circles the upper axis with its upper neighbors, lands on
+//       the upper tonic (C') rather than the piece's low tonic — the peak
+//       resolves UP, not home.
+//     4 (release — full-phrase call/response, not note-by-note): voice A
+//       states tonic then leaps once to the axis in the first half-bar,
+//       long rest, voice B answers with a single tonic in the second
+//       half-bar, long rest either side. Sparse, breathing, resolving.
+//
+//   PRODUCTION — fewer layers, each with one job (MUSIC-KNOWLEDGE.md §10):
+//   kick (acid-house four-on-the-floor only, no clap, no half-time — that
+//   was last week's device), hats (sparse offbeat 8ths), one sine sub bass
+//   mostly on the tonic with a single visit to the axis under the peak
+//   phrase (mirroring the scale's own tritone-symmetric character instead
+//   of a "5th" this scale doesn't have), and the two hocket lead voices.
+//   Kick, hats, bass, and sub/leadA are all synthesised in code
+//   (MUSIC-KNOWLEDGE.md §16/§19 — no RolandTR808/909 sample bank). Bass and
+//   voice A share orbit 2 and take the kick's duckorbit sidechain, light
+//   (depth .3, the acid-house-lead convention from §10, not a full techno
+//   pump); voice B stays un-ducked and off that orbit, since it answers
+//   into the kick's own gaps by hocket construction already, and sitting
+//   outside the duck keeps the two voices in genuinely separate space —
+//   contrast (§2), not just alternation.
+//
+//   FX — ONE slow arc only (§10's "fewer independently-drifting knobs",
+//   confirmed working well on 11-27): voice A's resonance (lpq) rises
+//   across the whole clip, a different automated parameter than last
+//   week's distortion drift. Distortion on voice A is fixed and modest.
+//   Voice B instead gets a fixed dotted-8th stereo delay + room (the
+//   "shimmer" texture from MUSIC-KNOWLEDGE.md §11) rather than any automated
+//   parameter — its job is textural contrast, not motion.
+//
+// TEMPO: setcpm(31) with a bd*4-slot kick grid -> BPM = cpm * beats/cycle =
+// 31 * 4 = 124, real acid-house tempo (MUSIC-QC-LOOP.md's 120-130 range).
+// CYCLES: 12 (3 full ABCD rounds). 12*60/31 = 23.2s.
+// ============================================================================
+
+setcpm(31)
+let CYCLES = 12
+
+// drum grids — plain acid-house four-on-the-floor, no alternation, no clap
+// (last week's device). Kick drives the light sidechain on orbit 2 below.
+let kickGrid = "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+let hatGrid  = "~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~"
+
+// kick — synthesised (MUSIC-KNOWLEDGE.md §19), not a sample bank: a sine
+// with a fast pitch drop plus a short noise click, tuned to C1, this
+// track's tonic.
+let kick = stack(
+  note("c1").s("sine").struct(kickGrid)
+    .penv(26).pdecay(.04)
+    .attack(.0008).decay(.2).sustain(0).postgain(3.2),
+  s("white").struct(kickGrid)
+    .hpf(1400).lpf(6000).attack(.0005).decay(.013).sustain(0).postgain(1.2),
+)
+  .duckorbit(2).duckattack(.02).duckdepth(.3)
+  .gain(.55)
+
+// hats — high-passed noise, sparse offbeat 8ths. One job: keep the top end
+// moving without filling every step.
+let hats = s("white").struct(hatGrid)
+  .hpf(7500).attack(.001).decay(.03).sustain(0).postgain(1)
+  .pan(.55).gain(.15)
+
+// bass — plain sine sub, mostly parked on the tonic. One visit to the axis
+// (F#, the scale's own tritone-symmetric point) under the peak phrase,
+// standing in for the "visit the 5th under the peak" convention this scale
+// doesn't have a perfect 5th to give.
+let bass = note(`<c1 c1 fs1 c1>`)
+  .s("sine")
+  .attack(.02).decay(.12).sustain(.85).release(.15)
+  .lpf(500)
+  .pan(.5)
+  .orbit(2)
+  .gain(.4)
+
+// voice A — the "acid" hocket voice (saw, filtered/resonant). Carries the
+// call in phrases 1/2/4-first-half, half the trading in 3. Resonance is
+// this file's one slow arc, rising across the whole clip; distortion fixed.
+let leadA = n(`<
+  [0 ~ ~ ~ ~ ~ 4 ~ ~ ~ ~ 2 ~ ~ ~ ~]
+  [~ ~ ~ ~ 3 ~ ~ ~ ~ 3 ~ ~ ~ ~ ~ 2]
+  [0 ~ ~ ~ ~ 10 ~ ~ ~ 8 ~ ~ ~ 10 ~ ~]
+  [0 ~ ~ ~ 3 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+>`).scale("C3:whole:tone")
+  .sound("saw")
+  .attack(.005).decay(.09).sustain(.05).release(.04)
+  .lpf(1100)
+  .lpq(saw.range(2, 7).slow(CYCLES))
+  .distort(.22)
+  .pan(.3)
+  .orbit(2)
+  .gain(.3)
+
+// voice B — the "response" hocket voice (triangle, roomy/delayed). Carries
+// the answer in phrases 1/2/4-second-half, the other half of the trading
+// in 3. No automation — its job is textural contrast (§2), not motion.
+let leadB = n(`<
+  [~ ~ ~ 3 ~ ~ ~ ~ 3 ~ ~ ~ ~ ~ 0 ~]
+  [~ 2 ~ ~ ~ ~ ~ 5 ~ ~ ~ ~ 1 ~ ~ ~]
+  [~ ~ 9 ~ ~ ~ ~ 9 ~ ~ ~ 9 ~ ~ ~ 6]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ 0 ~ ~ ~]
+>`).scale("C3:whole:tone")
+  .sound("triangle")
+  .attack(.01).decay(.15).sustain(.2).release(.12)
+  .lpf(2600)
+  .room(.5).roomsize(4)
+  .delay(.3).delaytime(.1875).delayfeedback(.3)
+  .pan(.72)
+  .gain(.26)
+
+stack(kick, hats, bass, leadA, leadB)
