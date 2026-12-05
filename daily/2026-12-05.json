@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05",
+  "weekday": "Saturday",
+  "topic": "xenharmonic",
+  "topic_label": "7EDO NEAR-FIFTH",
+  "pattern_file": "daily/2026-12-05-xenharmonic-7edo.strudel",
+  "cycles": 9,
+  "target_duration_sec": 18,
+  "code_highlight_lines": ["let droneFifth = i(\"4\").xen(\"7edo\")", "[0 ~ 4 ~ 2 ~ 0 ~]"]
+}

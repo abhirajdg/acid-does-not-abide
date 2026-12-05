@@ -1,0 +1,131 @@
+// ============================================================================
+// DAILY — 2026-12-05 (Saturday): Xenharmonic tuning experiment — 7EDO
+// ============================================================================
+//
+// THE TUNING: 7 equal divisions of the octave, step = 1200/7 = 171.43c.
+// Checked against low-limit AND 11-limit just ratios, the same way every
+// prior Saturday's edo has been graded (5/9/11/13/15/16/17/19/22/23/24/31/41edo
+// and Bohlen-Pierce, 22 Aug-28 Nov):
+//   degree 4 (685.71c) vs 3/2 (701.96c, 5th)  -> -16.25c (a usable, slightly
+//     FLAT 5th — unlike 9edo last week, which had no usable 4th/5th at all,
+//     or 5edo's coarse pentatonic gaps)
+//   degree 3 (514.29c) vs 4/3 (498.04c, 4th)  -> +16.25c (mirror sharp 4th)
+//   degree 2 (342.86c) vs 11/9 (347.41c, undecimal neutral 3rd) -> -4.55c,
+//     the tightest fit this whole edo has to any ratio — NOT a major or
+//     minor 3rd (it sits almost exactly halfway between 5/4 and 6/5): a true
+//     neutral 3rd, 11-limit colored rather than 5-limit.
+//   degree 1 (171.43c) vs 11/10 (165.00c) -> +6.43c, also a tight 11-limit
+//     fit — so BOTH of this edo's "narrow" steps lean toward the 11-limit,
+//     not the 5-limit most prior Saturdays graded against. That 11-limit
+//     lean (not a wolf interval, not a missing 5th) is what's actually
+//     distinctive about 7edo, and what the arrangement below is built on.
+//   Real-world precedent: ethnomusicology literature describes traditional
+//     Thai classical tuning (ranat ek/khong wong ensembles) as approximately
+//     equal-7 — so this is a tuning that's been a living, performed system,
+//     not only a theorist's construction.
+//
+// ARRANGEMENT: unlike every recent Saturday (9edo's three equal "corners,"
+// 5edo's coarse pentatonic gaps, 41edo/23edo's fine wolf intervals), 7edo's
+// headline feature isn't a broken or absent interval — it's a FIFTH THAT
+// ALMOST WORKS. So instead of a migrating drone chasing structural anchors,
+// the drone here is a single, CONSTANT sustained dyad — tonic (0) and the
+// -16c flat "5th" (4) — held the entire piece, so the ear sits inside that
+// near-miss the whole time and can actually hear it as a faint, continuous
+// interference/beat rather than a one-off color tone. The lead is the only
+// voice that moves, built from real phrase-development devices (leaps,
+// rests, call/response, literal retrograde, a register peak, transposed
+// motif variation, a release) anchored on the same two tones (0 and 4) the
+// drone is holding — so lead and drone are always either locking onto the
+// same "almost-5th" or deliberately pulling away from it.
+//
+// NO DRUM KIT (checked deliberately, not by default): this is a tonal-color
+// piece about a near-miss interval, not a groove — Friday is this project's
+// dance-floor slot, and the last two Saturdays (9edo, 5edo) both stayed
+// kit-free for the same reason. Two melodic layers (drone dyad, lead) plus
+// automation on each is the whole arrangement.
+//
+// TIMBRE (MUSIC-KNOWLEDGE.md §2.5 — synth basics, no gm_* samples): the two
+// drone notes are DELIBERATELY different pure/soft-row waveforms — `sine`
+// on the tonic, `triangle` on the near-5th — so the two tones stay just
+// distinguishable enough that the beating between them reads as two voices
+// rubbing, not one detuned pad. The lead is `supersaw` (richer than either
+// drone voice, §1's sharp/abrasive-leaning row) for deliberate CONTRAST
+// (§2) against both.
+//
+// AUTOMATION: a slow lpf sweep + a faster pan drift on the lead (over the
+// real phrase, never a substitute for one), plus a slow gain swell on the
+// near-5th drone note so the audible "wrongness" of the beating itself
+// breathes in and out across the piece, instead of sitting at one constant
+// loudness the whole time.
+//
+// MELODY (absolute 7edo scale-step indices; octave = +7 steps):
+//   demo (bar 1):        0 ~ 1 ~ 2 ~ 3 ~        (climb the scale to the 4th)
+//   A, call (bar 2):     0 ~ 4 ~ 2 ~ 0 ~         (tonic, leap to the near-5th,
+//                                                step back through the
+//                                                neutral 3rd, home)
+//   B, response (bar 3): 4 ~ 5 ~ 6 ~ 3 ~         (opens on the near-5th,
+//                                                climbs through the neutral
+//                                                6th and the color-tone
+//                                                neutral 7th, closes on the
+//                                                near-4th — NOT home)
+//   C, retrograde of A, exact reverse (bar 4):   ~ 0 ~ 2 ~ 4 ~ 0
+//   D, peak, +1 octave (bar 5):                  7 ~ 11 ~ 13 ~ 11 7
+//   A' = A transposed up a near-5th (bar 6):      4 ~ 8 ~ 6 ~ 4 ~
+//   B' = B transposed up a near-5th (bar 7):      8 ~ 9 ~ 10 ~ 7 ~
+//   C' = retrograde of A' (bar 8):                ~ 4 ~ 6 ~ 8 ~ 4
+//   D', release, descend back to tonic (bar 9):   13 10 ~ 8 ~ 6 ~ 0
+// 0 and 4 (tonic and the near-5th) are this tuning's structural anchors —
+// there's no vadi/samvadi pair in the classical sense, but they function
+// the same way: every phrase leaps from and lands on one of the two.
+//
+// CYCLES: 9. setcpm(30) -> 9*60/30 = 18s. Not genre-tempo bound (no dance
+// pulse here), so the usual acid/techno/psytrance BPM check doesn't apply —
+// matches the last two Saturdays' same choice for the same reason.
+// ============================================================================
+
+setcpm(30)
+let CYCLES = 9
+
+// DRONE — a CONSTANT dyad, tonic (0) + the near-5th (4), held the entire
+// piece so the near-miss interval reads as a continuous beat, not a one-off
+// color tone. Two different pure/soft waveforms keep the two notes just
+// distinguishable from each other.
+let droneRoot = i("0").xen("7edo")
+  .sound("sine")
+  .attack(2).decay(1).sustain(1).release(4)
+  .room(.6)
+  .gain(.22)
+  .pan(.42)
+  .slow(CYCLES)
+
+let droneFifth = i("4").xen("7edo")
+  .sound("triangle")
+  .attack(2).decay(1).sustain(1).release(4)
+  .room(.6)
+  .gain(sine.range(.12, .2).slow(CYCLES))
+  .pan(.58)
+  .slow(CYCLES)
+
+// LEAD — the phrase-development voice (see MELODY above). supersaw:
+// harmonically denser than either drone voice, deliberately contrasted.
+let lead = i(`<
+  [0 ~ 1 ~ 2 ~ 3 ~]
+  [0 ~ 4 ~ 2 ~ 0 ~]
+  [4 ~ 5 ~ 6 ~ 3 ~]
+  [~ 0 ~ 2 ~ 4 ~ 0]
+  [7 ~ 11 ~ 13 ~ 11 7]
+  [4 ~ 8 ~ 6 ~ 4 ~]
+  [8 ~ 9 ~ 10 ~ 7 ~]
+  [~ 4 ~ 6 ~ 8 ~ 4]
+  [13 10 ~ 8 ~ 6 ~ 0]
+>`).xen("7edo")
+  .sound("supersaw")
+  .attack(.03).decay(.3).sustain(.3).release(.6)
+  .lpf(sine.range(500, 2200).slow(CYCLES))
+  .lpq(4)
+  .distort(.1)
+  .room(.35)
+  .pan(sine.range(.3, .7).slow(5))
+  .gain(.32)
+
+stack(droneRoot, droneFifth, lead)
