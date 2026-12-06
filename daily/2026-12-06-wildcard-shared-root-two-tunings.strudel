@@ -1,0 +1,133 @@
+// ============================================================================
+// DAILY — 2026-12-06 (Sunday): Wildcard — the same root, two unrelated tunings
+// ============================================================================
+//
+// WHY THIS (checked against the last two Sundays, plus this week's six days,
+// before writing a note): 11-29 found two unrelated derivations landing on
+// the same NUMBER (36); 11-22 turned one sequence's own rational terms into
+// real frequency RATIOS. Neither fits this week's own coincidence, which is
+// about two whole TUNING SYSTEMS, not two numbers or one sequence.
+//
+// THE FOUND COINCIDENCE: Monday's Kafi (daily/2026-11-30-hindustani-kafi.
+// strudel) is voiced in A3:dorian — tonic A3, chosen for cross-week raga-
+// tonic continuity (09-21's Kafi used the same A). Saturday's 7EDO (daily/
+// 2026-12-05-xenharmonic-7edo.strudel) roots its scale at xen()'s own
+// UNCHANGED default base frequency, 220Hz (knowledge-base/strudel/learn/
+// xen.md: "a base frequency of 220hz") — which IS A3. Nobody planted this:
+// Monday picked A for a raga-continuity reason that has nothing to do with
+// Saturday, and Saturday never set a root at all, just didn't override the
+// library's default — and the two days land on the exact same frequency
+// anyway, from opposite directions (a conscious choice vs. an un-overridden
+// default), nine days apart in the schedule, the same way 11-29's square
+// number arrived from two unrelated calculations.
+//
+// A second, independent coincidence makes the first one usable: A3:dorian
+// (a diatonic scale) has exactly SEVEN scale degrees per octave; 7EDO, by
+// definition, also divides the octave into exactly seven steps — for
+// completely unrelated reasons (Hindustani thaat theory vs. equal-division
+// arithmetic). Because both systems share the number 7, the SAME degree-
+// number pattern (0-6, wrapping at 7 for the octave) runs correctly through
+// BOTH .scale("A3:dorian") and .xen("7edo") at once, and because an octave
+// is a 2:1 frequency ratio in ANY tuning system (xen.md: "assumes scales
+// repeat at octave"), degree 0 and degree 7 land EXACTLY together in both —
+// 220Hz and 440Hz, not approximately — while every degree in between
+// reveals how differently the two systems divide that same span (dorian's
+// uneven W-H-W-W-W-H-W steps vs. 7EDO's perfectly equal 171.43-cent steps).
+//
+// THE DEVICE: one shared degree-number phrase, played by BOTH systems AT
+// ONCE, panned hard left (Monday's system) / hard right (Saturday's
+// system) — the Pink Floyd "duel" stereo device (MUSIC-KNOWLEDGE.md §7),
+// reused deliberately here because the piece genuinely needs two
+// simultaneous, comparable voices, not as a default. The two voices lock
+// into true unison at every 0 and 7 in the phrase, then audibly split
+// apart on every other degree — the tuning difference heard directly, not
+// described. Each voice quotes the TIMBRE of the day it's drawn from
+// (triangle from Monday's own file, supersaw from Saturday's own file), so
+// the borrow is explicit rather than an arbitrary new pairing.
+//
+// NO DRONE LAYER: a conventional tanpura drone would have to commit to ONE
+// tuning system, which would undercut the entire point (there is no
+// neutral third voice that is simultaneously "in" both systems). The
+// periodic unison between the two leads at degree 0/7 already does a
+// drone's job — it's the one moment both voices agree, functioning as the
+// structural anchor a drone usually provides. Two voices only, each with
+// one job (its own tuning system) — MUSIC-KNOWLEDGE.md §10.
+//
+// MELODY (degree numbers, shared by both systems; same phrase-arc shape
+// Mon/Tue/Wed/Thu/Fri/Sat all used this week — call, response, retrograde,
+// octave-peak, resolve):
+//   A, call:                    0 ~ 3 ~ 5 ~ ~ ~   — tonic, leap to degree 3
+//     (dorian's 4th / 7EDO's own "mirror sharp" near-4th), leap on to
+//     degree 5, left hanging.
+//   B, response (resumes where A hung, descends the same stones home):
+//                                ~ 5 ~ 3 ~ 0 ~ ~
+//   C, literal retrograde of A (exact token reversal):
+//                                ~ ~ ~ 5 ~ 3 ~ 0
+//   D, peak — the whole call transposed up one full octave (+7, the exact
+//   unison interval in BOTH systems, so the peak is the moment of maximum
+//   agreement as well as maximum register):
+//                                7 ~ 10 ~ 12 ~ 7 ~
+//   E, resolve — descends from the octave peak back down through the same
+//   stepping stones to the original tonic, the "leave and return to Sa"
+//   shape recent Sundays also used:
+//                                7 ~ 5 ~ 3 ~ 0 ~
+//   <A B C D E>, 10 cycles = two full passes.
+//
+// AUTOMATION: lpf sweep on each voice, period = 7 cycles on both — the one
+// number this whole piece is actually about (seven steps per octave,
+// shared by both systems for unrelated reasons) driving the one moving
+// parameter, same convention this week's other days used for their own
+// derived numbers.
+//
+// PERCUSSION CHECK (MUSIC-QC-LOOP.md, asked explicitly): no drum layer.
+// This is a tuning-comparison exposition, not a dance genre or a metered
+// raga form — there is no convention calling for a pulse, the same
+// reasoning every non-Friday day this week reached independently.
+//
+// TEMPO: no genre/BPM mandate (no drum layer to check a BPM against).
+// setcpm(30). CYCLES = 10 (two full passes of the 5-phrase rotation).
+// 10 * 60 / 30 = 20.0s.
+// ============================================================================
+
+setcpm(30)
+let CYCLES = 10 // 10 * 60 / 30 = 20.0s; two full passes of the 5-phrase rotation
+
+// Shared degree-number phrase — see MELODY above. Runs through BOTH tuning
+// systems below unmodified: the whole point is the same numbers, two
+// different outcomes.
+let PHRASE = `<
+  [0 ~ 3 ~ 5 ~ ~ ~]
+  [~ 5 ~ 3 ~ 0 ~ ~]
+  [~ ~ ~ 5 ~ 3 ~ 0]
+  [7 ~ 10 ~ 12 ~ 7 ~]
+  [7 ~ 5 ~ 3 ~ 0 ~]
+>`
+
+stack(
+  // VOICE A — Monday's own system (A3:dorian, Kafi's thaat), quoting
+  // Monday's own triangle timbre. Panned hard left (Pink Floyd "duel",
+  // MUSIC-KNOWLEDGE.md §7).
+  n(PHRASE)
+    .scale("A3:dorian")
+    .sound("triangle")
+    .attack(.015).decay(.25).sustain(.2).release(.35)
+    .lpf(sine.range(500, 2400).slow(7))
+    .lpq(5)
+    .pan(.12)
+    .gain(.38)
+    .room(1.6),
+
+  // VOICE B — Saturday's own system (7EDO, rooted at xen()'s unoverridden
+  // default of 220Hz — the SAME A3 Voice A uses), quoting Saturday's own
+  // supersaw timbre. Panned hard right, completing the duel.
+  i(PHRASE)
+    .xen("7edo")
+    .sound("supersaw")
+    .attack(.02).decay(.3).sustain(.22).release(.4)
+    .lpf(sine.range(600, 2600).slow(7))
+    .lpq(5)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+    .pan(.88)
+    .gain(.34)
+    .room(1.8)
+)

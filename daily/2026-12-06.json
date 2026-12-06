@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-06",
+  "weekday": "Sunday",
+  "topic": "wildcard",
+  "topic_label": "ONE ROOT, TWO TUNINGS",
+  "pattern_file": "daily/2026-12-06-wildcard-shared-root-two-tunings.strudel",
+  "cycles": 10,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["n(PHRASE).scale(\"A3:dorian\")", "i(PHRASE).xen(\"7edo\")"]
+}
