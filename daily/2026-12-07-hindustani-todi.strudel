@@ -1,0 +1,125 @@
+// ============================================================================
+// DAILY — 2026-12-07 (Monday): Hindustani raga of the day — RAGA TODI
+// ============================================================================
+//
+// WHY THIS, SPECIFICALLY: the last six Mondays covered Bilawal (10-26),
+// Kalyan (11-02), Bhairavi (11-09), Khamaj (11-16), Bhairav (11-23), and Kafi
+// (11-30) — none of those is Todi. Todi itself last appeared 2026-09-28 (10
+// Mondays ago), making it the most overdue of the 10 thaats right now
+// (Poorvi 10-12, Marwa 10-05, Asavari 10-19 are all more recent than that).
+//
+// THEORY NOTES:
+// Todi's swaras: S r g M# P d N (komal Re, komal Ga, tivra Ma, komal Dha;
+//   Pa and Ni shuddh) -> semitone offsets from tonic: 0, 1, 3, 6, 7, 8, 11.
+//   VERIFIED, not guessed: this exact interval set was checked against
+//   tonaljs's own scale-type source on 2026-09-28 (the same discipline
+//   sets/bhairav-session-v1.strudel used for "gypsy") and confirmed as
+//   "todi raga": "1P 2m 3m 4A 5P 6m 7M" -> 0,1,3,6,7,8,11, a genuine match.
+//   Reused here as .scale("...:todi:raga") — same verified name, new tonic.
+//   Tonic set to F — the 09-28 Todi file used C, and D/E/G/A/Bb/Eb are
+//   already each in use by another thaat this cycle; F is unused so far.
+//   Degree map in "F3:todi:raga": 0=S(F) 1=r(Gb) 2=g(Ab) 3=M#(B) 4=P(C)
+//   5=d(Db) 6=N(E) 7=S'(F4).
+//   Vadi (dominant) = Dha = degree 5, samvadi (sub-dominant) = Re = degree 1
+//   — the same Bhatkhande-system pairing the 09-28 file cites, kept
+//   consistent; every phrase below anchors on one or both.
+//
+// ARRANGEMENT — a genuinely different set of choices from both last Monday
+// (11-30, Kafi: two-voice hocket, no separate drone, triangle+supersaw) and
+// Todi's own last outing (09-28: single triangle lead, delay stepped per
+// phrase, slow pan drift, plain static sine drone):
+//   - THE SIGNATURE DEVICE THIS TIME IS ANDOLAN AS AN ACTUAL AUDIO EFFECT,
+//     not just written into the note choices. Todi is specifically famous
+//     for andolan — a slow, swaying oscillation on komal Re and komal Ga,
+//     its two most characteristic (and most delicate) notes. Rather than
+//     only implying that shake through note alternation (which is what the
+//     09-28 file's "S r g r M#" phrase did), this file drives Strudel's
+//     actual vibrato controls (`vib`/`vibmod`, knowledge-base/strudel/
+//     functions/value-modifiers.md, "## Vibrato") with a depth pattern that
+//     is ZERO everywhere except exactly on r/g events, so only those two
+//     notes physically waver in pitch — the ornament a raga theory doc
+//     would call andolan, rendered as the thing itself rather than implied.
+//   - Automation target: the LEAD'S OWN LOWPASS, a slow continuous sweep —
+//     not delay-per-phrase (09-28's choice) and not a hocket-voice sweep on
+//     a second instrument (11-30's choice). One lead, one automated
+//     parameter, doing one job.
+//   - Lead timbre: SQUARE — not yet used for a Monday raga lead this cycle
+//     (sawtooth, triangle, and supersaw each already used; see prior files).
+//     A hollow square reads as more austere/serious than a bright sawtooth,
+//     fitting Todi's reputation as classical music's most introspective,
+//     hardest-to-hold raga, and nods to the Charanjit Singh TB-303 precedent
+//     (MUSIC-KNOWLEDGE.md §3/§19) without borrowing the acid-distortion
+//     treatment itself, which would be wrong for this contemplative a mood.
+//   - Drone: plain sine tanpura on S+P (tonic+fifth, MUSIC-KNOWLEDGE.md §3's
+//     "tanpura convention") — deliberately the one place this file does NOT
+//     invent something new, because the convention itself is correct and
+//     the failure mode this project tracks is reusing PRODUCTION TECHNIQUE
+//     elsewhere (melody, automation, ornament), not reusing a correct,
+//     static drone treatment that is supposed to stay constant.
+//
+// PERCUSSION CHECK (MUSIC-QC-LOOP.md's standing question, asked explicitly
+// every time, not skipped because the last several raga Mondays also
+// landed here): this is a short alap-style exposition over a drone, same
+// shape 09-14/09-21/09-28/11-23/11-30 all correctly left unmetered. Todi
+// has no light-classical tala tradition the way Khamaj's keherwa or Kafi's
+// thumri register do — it is a serious, slow, late-morning raga, and its
+// own defining ornament (andolan) is specifically a SLOW, UNMETERED sway,
+// the opposite of anything a metric drum grid would serve. No drum layer.
+//
+// MELODY — four alternating phrases (degrees 0-7 = S r g M# P d N S'), each
+// 8 steps, with the andolan-vibrato pattern given alongside in brackets
+// ("." = no vibrato, "~" aligns with a rest, "V" = vibrato applied):
+//   A (call — ascending leaps in minor thirds, then settles into an andolan
+//      hover between g and r):
+//        S  g  M# P  ~  g  r  g   ->  0 2 3 4 ~ 2 1 2
+//        .  V  .  .  ~  V  V  V        (vibrato only on the closing g r g)
+//   B (climax — a full octave leap S->S' for real tension, then falls
+//      through Ni to land on vadi Dha for release; no andolan here at all —
+//      the drama is in the leap, not the ornament):
+//        S  ~  S' ~  N  d  ~  ~   ->  0 ~ 7 ~ 6 5 ~ ~
+//   C (retrograde of A, the QC-loop device — literal reverse of A's exact
+//      note order, closing on Sa instead of opening on it):
+//        g  r  g  ~  P  M# g  S   ->  2 1 2 ~ 4 3 2 0
+//        V  V  V  ~  .  .  V  .        (vibrato on the opening g r g now)
+//   D (coda — call-and-response between Sa and samvadi Re, the response
+//      itself an andolan oscillation, resolving to Sa):
+//        S  ~  r  g  r  ~  S  ~   ->  0 ~ 1 2 1 ~ 0 ~
+//        .  ~  V  V  V  ~  .  ~
+//   rotation <A B C D> over 16 cycles (4 full statements).
+//
+// CYCLES: 16. setcpm(48) -> 16 * 60/48 = 20s. Unmetered exposition, no drum
+// layer, so no BPM claim is made against a genre tempo (QC-loop's tempo
+// check applies to metered material; this has none, same as 09-14/09-21/
+// 09-28/11-23/11-30).
+// ============================================================================
+
+setcpm(48)
+let CYCLES = 16 // 16 * 60/48 = 20s
+
+stack(
+  // DRONE — tanpura convention: tonic + fifth (S, P). Sine for the purest
+  // tone, slow attack/release so it sits still underneath the phrases.
+  // Deliberately the one unchanged element this time — see ARRANGEMENT.
+  n("<0 4>/4")
+    .scale("F3:todi:raga")
+    .sound("sine")
+    .gain(.22)
+    .room(4.5)
+    .attack(2).release(3),
+
+  // MELODY — four alternating phrases, see MELODY notes above. Square lead,
+  // slow continuous filter sweep, andolan-vibrato applied per-note only on
+  // the r/g (komal Re/Ga) events via the aligned vibmod pattern below.
+  n("<[0 2 3 4 ~ 2 1 2] [0 ~ 7 ~ 6 5 ~ ~] [2 1 2 ~ 4 3 2 0] [0 ~ 1 2 1 ~ 0 ~]>")
+    .scale("F3:todi:raga")
+    .sound("square")
+    .attack(.015).decay(.2).sustain(.2).release(.3)
+    .lpf(sine.range(500, 1600).slow(9))
+    .lpq(4)
+    .vib(5) // andolan rate — slow, swaying, not a fast warble
+    .vibmod("<[0 .35 0 0 0 .35 .35 .35] [0 0 0 0 0 0 0 0] [.35 .35 .35 0 0 0 .35 0] [0 0 .35 .35 .35 0 0 0]>")
+    .room(1.6)
+    .pan(.5)
+    .gain(.4)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+)
