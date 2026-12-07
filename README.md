@@ -74,7 +74,7 @@ The hour before midnight. Bihag climbs without Re or Dha and comes down through 
 
 ## Daily archive
 
-[`daily/`](./daily) holds the short (~15-25s) patterns from the daily rotation — one `.strudel`
+[`daily/`](./daily) holds the short (~15-25s) patterns from the daily rotation, running from 22 Aug 2026 onward. Each day has one `.strudel`
 file plus a `.json` metadata twin (topic, cycle count, target duration) per day. This is the
 public half of a larger private pipeline; the pattern code here is real and playable, it's just
 the render/publish tooling around it that stays closed. Synced automatically from the daily
@@ -108,7 +108,7 @@ Bong Lebowski is the intersection of all of this.
 
 ## Coming
 
-Raga Yaman (built as *Tivra*) and Raga Darbari Kannada (built as *Andolan*) are now in the Raga Clock EP above. Raga Todi is not built yet. Each section below is the pre-production its track was checked against: the raga's theory, how it maps onto the alap → jor → jhala arc, and which Strudel tools do the work. Written to be checked against, not just read. If a scale claim below turns out wrong once it's actually running in strudel.cc, that's a bug report, not a vibe.
+Raga Yaman (built as *Tivra*) and Raga Darbari Kannada (built as *Andolan*) are now in the Raga Clock EP above. Raga Todi is not yet a release, though a Todi pattern went into the daily rotation on 7 Dec 2026 (`daily/2026-12-07-hindustani-todi.strudel`). Each section below is the pre-production its track was checked against: the raga's theory, how it maps onto the alap → jor → jhala arc, and which Strudel tools do the work. Written to be checked against, not just read. If a scale claim below turns out wrong once it's actually running in strudel.cc, that's a bug report, not a vibe.
 
 ### Raga Yaman (built as *Tivra*)
 
