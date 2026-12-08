@@ -1,0 +1,196 @@
+// ============================================================================
+// DAILY — 2026-12-08 (Tuesday) — Carnatic melakarta math
+// Melakarta #72: Rasikapriya (Aditya chakra, the LAST of the 72)
+// ============================================================================
+//
+// THE NUMBERING SYSTEM (same chakra/position scheme every Tuesday this
+// project has used — 08-25's #22 through 12-01's #17):
+//   chakra = ceil(N / 6), position = N - 6*(chakra - 1)
+// For N = 72: chakra = ceil(72/6) = 12 ("Aditya" chakra, the last of the 12)
+// -> chakra > 6 means PRATI Ma (M2). Ri-Ga combo index = ((chakra-1) mod 6)+1
+// = ((11) mod 6)+1 = 6 -> combo #6 = R3 G3 (both at their highest/"prati"
+// position). position = 72 - 6*11 = 6 -> Dha-Ni combo #6 of its own 6-combo
+// cycle (1=D1N1 2=D1N2 3=D1N3 4=D2N2 5=D2N3 6=D3N3) -> D3 N3, also both
+// highest. melakarta 72 = S R3 G3 M2 P D3 N3. Semitones (S=0 R1=1 R2/G1=2
+// R3/G2=3 G3=4 M1=5 M2=6 P=7 D1=8 D2/N1=9 D3/N2=10 N3=11): 0 3 4 6 7 10 11 —
+// matches the standard Rasikapriya table (arohanam S R3 G3 M2 P D3 N3 Ṣ,
+// avarohanam the same descending), independent of the chakra/position math
+// above. (No tonaljs run this session — cloud text-only step — so mapping
+// to explicit MIDI below, same discipline as every melakarta Tuesday so far.)
+//
+// WHY BOTH AXES LAND ON THEIR MAXIMUM AT ONCE — not a coincidence worth
+// re-deriving every Tuesday, but worth stating plainly for #72 specifically:
+// 72 = 6 x 12 is the LARGEST possible melakarta number, so it is necessarily
+// the 6th (last) position of the 12th (last) chakra simultaneously. Every
+// alterable swara (Ri, Ga, Ma, Dha, Ni) sits at its highest available value
+// at once — the one melakarta where that happens. No named Western 7-note
+// scale family matches [0,3,4,6,7,10,11] (checked by hand against the major-
+// scale modes, melodic/harmonic minor and their modes, double harmonic,
+// Hungarian major/minor, Neapolitan major/minor, enigmatic — none carry a
+// minor-third-then-major-third pair stacked directly on Ma#, which this
+// scale's G3->M2->P run does), so degrees map to MIDI explicitly below
+// rather than through a guessed `.scale()` name.
+// THE ACTUAL CHARACTER: this scale has FOUR separate half-step (1-semitone)
+// adjacent-degree gaps, not the usual one or two — R3->G3 (3->4), M2->P
+// (6->7, true of any prati-Ma raga), D3->N3 (10->11), and N3->S' (11->12,
+// the octave's own leading tone). A half-step pull sits at nearly every turn
+// of the scale — the melodic and drone writing below leans on that directly.
+//
+// KATAPAYADI CROSS-CHECK: "Rasikapriya" splits ra-si-ka-pri-ya; the first
+// two consonant sounds are "ra" and "si" (plain dental "s", no conjunct to
+// resolve this time). Katapayadi table (this project's own, established
+// across 11-03/11-10/11-17/11-24/12-01's files): ra -> row 2 (kha/tha/pha/
+// ra), si -> row 7 (cha/tha/sa — the dental-s row). Digits in name order
+// (2, 7) -> REVERSE to get the melakarta number: 72. Matches the chakra/
+// position math above independently.
+//
+// THE MATH DRIVING TODAY'S PATTERN — five distinct derived numbers:
+//   - chakra (12) -> total CYCLE COUNT. Three full passes of a four-phrase
+//     A/B/C/D rotation (4 x 3 = 12) — the pattern runs for exactly as many
+//     cycles as Rasikapriya's own chakra number, not a count picked only to
+//     fit the duration window.
+//   - position (6) and chakra (12) together, AS WRITTEN (not reduced by
+//     hand) -> `.euclid(6,12)` on the lead, applied directly to the raga's
+//     own combinatorial indices — a genuinely new device for this slot:
+//     11-17/11-24/12-01 all used chakra/position as PHRASE-LENGTH counts;
+//     only 11-03 used a literal euclid-family call at all, and only on a
+//     drone pluck, never on the lead melody itself. Honest arithmetic note:
+//     because position (6) happens to be exactly half of chakra (12) here —
+//     itself forced by #72 being the maximal melakarta, see above —
+//     Bjorklund(6,12) reduces to plain alternation (onset, rest, onset,
+//     rest...), not a syncopated necklace. Reported straight rather than
+//     dressed up as more complex than it is, the same honesty this file's
+//     "WESTERN SCALE MATCH" paragraph above practices when nothing matches.
+//   - ones digit of 72 (2) -> the DRONE's swap period: every 2 cycles
+//     (6 swaps across the 12-cycle pattern) rather than a slower, steadier
+//     clock, giving the drone an unsettled, frequently-shifting character
+//     that matches a scale with four half-step pulls in it.
+//   - tens digit of 72 (7) -> DUAL use, the same digit driving two different
+//     parameters deliberately (same house convention as 12-01's chakra/
+//     Ri-Ga-index dual use): the lead's delay-time subdivision, 1/7 (fresh
+//     fraction for this slot — 12-01 used 1/17), independently of the
+//     euclid steps parameter above which happens to also be a different
+//     "7" (chakra's component), not the same number reused twice by
+//     accident — just both honestly tied to 72's own digits/structure.
+//   - digit sum (7+2=9) -> the lead's filter-sweep LFO period, 9 cycles —
+//     one slow arc across most of the 12-cycle pattern rather than several
+//     short sweeps.
+//
+// ARRANGEMENT — compared directly against 12-01's Suryakantam (the most
+// recent prior Tuesday): that file held a tanpura dyad almost permanently,
+// swapped to the raga's identity dyad only every 3rd cycle, used a pulse
+// lead with an automated pulse-width LFO, and drove duration/delay from N
+// itself (17). Today changes all of it, driven by what's actually
+// distinctive about #72 (maximal tension on every altered swara, four
+// half-step gaps) rather than reused by default:
+//   drone:  swaps far more often (every 2 cycles, not every 3) between the
+//           plain tanpura fifth (S+P) and the raga's own D3-N3 dyad — a
+//           half-step CLUSTER, not a consonant interval, standing in for
+//           the raga's identity the way 12-01 used R1+G3 but built from a
+//           dissonant adjacent pair instead of a wider leap. Plain sine
+//           (MUSIC-KNOWLEDGE.md §2.5), slow attack/release, as always.
+//   lead:   square (synth-basic per §2.5) — not pulse (12-01), supersaw
+//           (11-24), or triangle (11-17) — chosen for its denser upper
+//           harmonics (MUSIC-KNOWLEDGE.md §1, "sharp/abrasive": power,
+//           intensity), matching a melakarta whose whole identity is
+//           "every altered swara pushed to its maximum."
+//   rhythm: `.euclid(6,12)` straight from the raga's own position/chakra —
+//           a new device for this slot, not reused from 11-17/11-24/12-01's
+//           phrase-length technique (see THE MATH above).
+//   accent: filter sweep (digit sum) + delay time (tens digit) only — no
+//           pulse-width LFO this time (12-01's device), kept deliberately
+//           leaner: MUSIC-QC-LOOP.md's "fewer layers, each with one job" and
+//           MUSIC-KNOWLEDGE.md §12's "the lead does less" both argue against
+//           stacking a new automated parameter on every single pass just
+//           because the prior file introduced one.
+//   No percussion: a Carnatic melakarta exposition over a drone has no
+//   metric kit (MUSIC-QC-LOOP.md's autopilot-percussion lesson) — every
+//   melakarta Tuesday so far has kept this, and today's five derived
+//   numbers already have real homes above (cycle count, euclid, drone-swap
+//   period, delay time, filter period) without reaching for a drum kit as
+//   an "audible outlet."
+//
+// PITCH MAPPING — no scale name matches (see WESTERN SCALE MATCH above), so
+// scale degrees map to MIDI explicitly: MELAKARTA_72 holds the raga's own
+// semitone offsets, toMidi(d) wraps octaves and looks the degree up,
+// .withValue(toMidi) rewrites the degree-number pattern into real pitches —
+// the same raga-mapper technique used in every prior melakarta Tuesday.
+//
+// MELODY — four 12-step phrases (A call / B response-from-the-same-landing-
+// note / C drop-tension / D motif-and-variation-resolving-C), each built to
+// put the scale's own half-step gaps in the ear directly, THEN thinned by
+// the euclid(6,12) call above (which keeps every other of the 12 steps —
+// see the honest note above on why 6-in-12 reduces to plain alternation).
+// Degrees: 0=S 1=R3 2=G3 3=M2 4=P 5=D3 6=N3 (7=S', -1=N3 below S).
+//   A (call): 0 1 2 4 2 1 0 2 4 7 4 2 — rises through the R3->G3 half-step,
+//     reaches P, falls home, reaches further to the octave, settles.
+//   B (response, same landing note as A's last survivor): 2 3 4 3 4 5 6 5 4
+//     3 2 0 — oscillates the M2-P half-step, pushes up into the D3-N3
+//     half-step, falls back to S.
+//   C (drop): 7 6 7 -1 0 7 6 5 3 1 0 -1 — the octave's own half-step
+//     (N3->S') worked from both sides, above (7-6-7) and below (-1-0),
+//     left hanging on the leading tone from below, unresolved.
+//   D (motif-and-variation of A, resolves C's hang): -1 0 1 2 4 2 0 2 4 7 4
+//     0 — opens by resolving C's dangling leading tone up to S, then
+//     restates A's rising shape before closing home.
+//
+// CYCLES = 12 (chakra number, a fresh device for this slot — see THE MATH
+// above): three full passes of the A/B/C/D rotation. setcpm(36) ->
+// 12 * 60/36 = 20.0s. No tala implied (no drum layer to check a genre BPM
+// against) — cpm paces the phrase slots for legibility, same reasoning
+// every prior melakarta Tuesday has used.
+// ============================================================================
+
+setcpm(36)
+let CYCLES = 12 // 12 * 60/36 = 20.0s; three A/B/C/D rotations (chakra = 12)
+
+// Melakarta 72 (Rasikapriya): S R3 G3 M2 P D3 N3 — semitones from tonic.
+// No named scale matches this set (see WESTERN SCALE MATCH above), so
+// degrees map to MIDI explicitly instead of through .scale().
+const MELAKARTA_72 = [0, 3, 4, 6, 7, 10, 11]
+const TONIC = 63 // D#4/Eb4 — unused as a Tuesday tonic so far (E, G, A, F,
+// B, D, C, Bb, F#, Ab/G#, C#/Db already used)
+const toMidi = (d) => {
+  const oct = Math.floor(d / 7)
+  const idx = ((d % 7) + 7) % 7
+  return TONIC + 12 * oct + MELAKARTA_72[idx]
+}
+
+stack(
+  // DRONE — tanpura fifth (S + P) most of the time, swapped every 2 cycles
+  // (ones digit of 72) for the raga's own D3-N3 half-step cluster instead —
+  // see ARRANGEMENT above. eb2/bb2 = S/P two octaves down; db3/d3 = D3/N3,
+  // a semitone apart, sitting a register above the tanpura pair so the
+  // swap reads as a real event, not just a pitch change in place.
+  note("<[eb2,bb2] [db3,d3]>")
+    .slow(2)
+    .sound("sine")
+    .gain(.24)
+    .attack(2.4).release(3.0)
+    .room(4.5),
+
+  // MELODY — see MELODY note above. Real leaps (the identity half-step
+  // gaps, a fourth, a fifth, octave jumps, a leading-tone approach from
+  // below), call-and-response (A/B share the landing note before thinning),
+  // tension->release (C/D), and motif-and-variation (D vs A) as the
+  // required jazz-improv devices — then `.euclid(6,12)` thins every phrase
+  // to the raga's own position/chakra ratio (see THE MATH above).
+  note(`<
+    0 1 2 4 2 1 0 2 4 7 4 2
+    2 3 4 3 4 5 6 5 4 3 2 0
+    7 6 7 -1 0 7 6 5 3 1 0 -1
+    -1 0 1 2 4 2 0 2 4 7 4 0
+  >`)
+    .withValue(toMidi)
+    .euclid(6, 12) // position (6) / chakra (12) — see honest note above
+    .sound("square")
+    .attack(.01).decay(.15).sustain(.1).release(.25)
+    .lpf(sine.range(300, 2600).slow(9)) // digit sum (7+2=9) -> sweep period
+    .lpq(5)
+    .rarely(x => x.add(note(12))) // improv hook: occasional octave-up flash
+    .gain(.42)
+    .room(2.2)
+    .delay(.18)
+    .delaytime(1/7) // tens digit (7) -> a seventh-note delay subdivision
+    .delayfeedback(.22)
+)

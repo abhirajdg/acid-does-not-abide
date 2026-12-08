@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-08",
+  "weekday": "Tuesday",
+  "topic": "carnatic-melakarta",
+  "topic_label": "MELAKARTA 72",
+  "pattern_file": "daily/2026-12-08-carnatic-melakarta-72.strudel",
+  "cycles": 12,
+  "target_duration_sec": 20,
+  "code_highlight_lines": [
+    ".euclid(6, 12) // position (6) / chakra (12) — see honest note above",
+    "const MELAKARTA_72 = [0, 3, 4, 6, 7, 10, 11]"
+  ]
+}
