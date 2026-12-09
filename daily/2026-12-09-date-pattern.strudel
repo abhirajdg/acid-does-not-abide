@@ -1,0 +1,113 @@
+// ============================================================================
+// DAILY — 2026-12-09 (Wednesday): Today's date as pattern
+// ============================================================================
+// Weekly rotation slot: the calendar date itself drives the pattern. Today
+// (IST) is 2026-12-09 -- day 9, month 12 (December), year 2026.
+//
+// THE DERIVATION (this is the whole point of the day):
+//   Recent Wednesdays each found a different link between day and month
+//   (repeated addition on 12-02, square/gnomon identity on 11-25, a
+//   product/digit-sum round trip on 11-18) -- today's pair is a genuine
+//   Pythagorean identity: 9^2 + 12^2 = 81 + 144 = 225 = 15^2. Day and month
+//   are the two LEGS of a right triangle whose hypotenuse (15) is a whole
+//   number -- and that triple isn't arbitrary: gcd(9,12) = 3, and dividing
+//   every side by 3 gives exactly (3,4,5), the smallest Pythagorean triple.
+//   So today's actual numbers (9, 12, 15) are the primitive triple (3, 4, 5)
+//   scaled up by the day and month's own common factor, 3.
+//
+//   Degree numbers wrap by octave every 7 steps (confirmed in every prior
+//   Wednesday here that used degrees past 7), so the real numbers can be
+//   played directly as pitches instead of substituted stand-ins:
+//   CALL        "0 ~ 3 ~ 4 ~ 5 ~ 0"        -- the PRIMITIVE triple (3,4,5)
+//                                              bare, nothing scaled yet --
+//                                              the cell everything is built
+//                                              from (an alap-style opening
+//                                              statement)
+//   RESPONSE    "0 ~ 9 ~ 12 ~ 15 ~ 0"      -- the SAME cell scaled x3 --
+//                                              today's actual day, month,
+//                                              and hypotenuse, in that
+//                                              order, the response answering
+//                                              the call with its own scaled
+//                                              self, not new material
+//   RETROGRADE  "0 ~ 15 ~ 12 ~ 9 ~ 0"      -- RESPONSE's exact token-for-
+//                                              token retrograde (hypotenuse
+//                                              down to day) -- a second,
+//                                              independent improv device
+//   TIGHT       "0 9 12 15 0"               -- RESPONSE restated with every
+//                                              rest removed -- motif-and-
+//                                              variation via density, same
+//                                              pitches
+//   These four alternate per cycle, anchored on the tonic (0) at both ends
+//   of every phrase -- call-and-response (primitive cell -> its own x3
+//   scaling), retrograde, and motif-and-variation: three jazz-improv devices
+//   from one geometric identity, not decoratively layered on top of it.
+//
+//   One voice, not two: the identity is a single triangle resolving to one
+//   hypotenuse, not two independent numbers racing in parallel (unlike
+//   11-25's two-voice day/month climb) -- so one lead carries the whole
+//   shape.
+//
+//   CYCLES = 15 -- the hypotenuse itself, the number the whole identity
+//   resolves to. setcpm(45) x 15 cycles / 60 = 20s, inside the 15-25s
+//   target.
+//
+// Scale: F# minor -- fresh for this slot (the last six Wednesdays used D,
+// C, A, G, E, and C minor again); the triangle identity is the idea, the
+// key is just where it's sung from.
+//
+// AUTOMATION: one filter sweep on the lead, period = 3 cycles -- gcd(9,12),
+// the exact scaling factor that turns the bare (3,4,5) cell into today's
+// real (9,12,15) -- so the one moving parameter traces the same number that
+// generates the pitches, not a generic LFO.
+//
+// Instrumentation (MUSIC-KNOWLEDGE.md §2.5: theory days use synth basics,
+// not gm_* samples): `triangle` lead, solo -- a fresh pairing for this slot
+// (sawtooth, pulse/square, and supersaw have each carried recent
+// Wednesdays, triangle hasn't), and its odd-harmonic, hollow-but-pointed
+// tone sits well under light distortion without turning harsh on the
+// hypotenuse's register reach. DRONE stays `sine` -- tanpura convention,
+// tonic and fifth, no automation (the one moving parameter this week lives
+// on the lead).
+//
+// NO DRUM KIT, deliberately: the triple's own scaling-up from the primitive
+// cell IS this piece's audible movement -- a metric kit underneath would
+// just restate a pulse that isn't part of the identity (MUSIC-QC-LOOP.md's
+// reflexive-percussion note).
+//
+// This is a DAILY quick clip, not a flagship set -- one continuous pattern,
+// no alap/jor/jhala arc.
+// ============================================================================
+
+setcpm(45)
+let CYCLES = 15 // the hypotenuse itself -- 15 x 60 / 45 = 20s
+
+const CALL       = "0 ~ 3 ~ 4 ~ 5 ~ 0"
+const RESPONSE   = "0 ~ 9 ~ 12 ~ 15 ~ 0"
+const RETROGRADE = "0 ~ 15 ~ 12 ~ 9 ~ 0"
+const TIGHT      = "0 9 12 15 0"
+const PHRASE = `<[${CALL}] [${RESPONSE}] [${RETROGRADE}] [${TIGHT}]>`
+
+stack(
+  // LEAD -- the primitive triple (3,4,5) stated bare, then scaled x3 into
+  // today's actual (9,12,15), then retrograded, then tightened. Filter
+  // sweep period (3) = gcd(9,12), the day and month's own common factor.
+  n(PHRASE)
+    .scale("F#:minor")
+    .sound("triangle")
+    .attack(.01).decay(.22).sustain(.06).release(.3)
+    .lpf(sine.range(450, 2400).slow(3))
+    .lpq(6)
+    .distort(.12)
+    .gain(.3)
+    .pan(.56)
+    .room(1.2),
+
+  // DRONE -- tanpura convention, tonic/fifth, held for the full 15 cycles,
+  // no automation (the moving parameter this week lives on the lead).
+  note("[f#2,c#3]/15")
+    .sound("sine")
+    .attack(1.3).release(2)
+    .gain(.22)
+    .pan(.5)
+    .room(3)
+)
