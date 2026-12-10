@@ -108,7 +108,7 @@ Bong Lebowski is the intersection of all of this.
 
 ## Coming
 
-Raga Yaman (built as *Tivra*) and Raga Darbari Kannada (built as *Andolan*) are now in the Raga Clock EP above. Raga Todi is not built yet. Each section below is the pre-production its track was checked against: the raga's theory, how it maps onto the alap → jor → jhala arc, and which Strudel tools do the work. Written to be checked against, not just read. If a scale claim below turns out wrong once it's actually running in strudel.cc, that's a bug report, not a vibe.
+Raga Yaman (built as *Tivra*) and Raga Darbari Kannada (built as *Andolan*) are now in the Raga Clock EP above. Raga Todi is not built as a track yet. The daily archive has three Todi patterns, the latest at [`daily/2026-12-07-hindustani-todi.strudel`](daily/2026-12-07-hindustani-todi.strudel). Each section below is the pre-production its track was checked against: the raga's theory, how it maps onto the alap → jor → jhala arc, and which Strudel tools do the work. Written to be checked against, not just read. If a scale claim below turns out wrong once it's actually running in strudel.cc, that's a bug report, not a vibe.
 
 ### Raga Yaman (built as *Tivra*)
 
