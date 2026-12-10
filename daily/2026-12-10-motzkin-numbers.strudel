@@ -1,0 +1,95 @@
+// ============================================================================
+// DAILY — 2026-12-10 (Thursday): Pure math sequence — Motzkin numbers (OEIS A001006)
+// ============================================================================
+//
+// THE SEQUENCE: M(n) counts lattice paths of n steps from height 0 back to
+// height 0, using steps Up(+1)/Down(-1)/Horizontal(0), that never dip below
+// height 0 — a "balanced walk that's allowed to pause." Verified by hand via
+// the standard recurrence (n+2)M(n) = (2n+1)M(n-1) + 3(n-1)M(n-2):
+//   M(2): 4*M2 = 5*1 + 3*1  -> M2=2      M(4): 6*M4 = 9*4 + 9*2   -> M4=9
+//   M(3): 5*M3 = 7*2 + 6*1  -> M3=4      M(5): 7*M5 = 11*9 + 12*4 -> M5=21
+// giving M(0..5) = 1, 1, 2, 4, 9, 21 — matches OEIS A001006.
+//
+// THE MUSICAL IDEA: two things in this sequence are worth hearing, and they
+// pull in opposite directions, so two voices carry them literally instead of
+// both being folded into one melody:
+//   1. ONE ACTUAL WALK (bounded, returns to zero) -> the melody's contour.
+//   2. HOW MANY SUCH WALKS EXIST, M(n) (unbounded, explodes) -> a filter
+//      sweep on a sustained pad, nothing else invented on top of it.
+//
+// THE WALK, voice by voice:
+//   $path plays two different verified length-6 Motzkin walks (each one
+//   member of the M(6)=51 set), alternating cycle to cycle — motif and
+//   variation on the same construction rule, not a repeated loop:
+//     Phrase A: H U U D H D -> heights 0,0,1,2,1,1,0 (never negative, ends 0)
+//     Phrase B: U H D U H D -> heights 0,1,1,0,1,1,0 (never negative, ends 0)
+//   U/D are mapped to scale-degree leaps of a THIRD (+2/-2, not +1/-1) so the
+//   walk reads as real melodic leaps rather than scale-step crawl; H (no
+//   vertical movement) is mapped to a REST, not a repeated note — silence
+//   stands for the step where literally nothing moved, not filler:
+//     Phrase A degrees: ~  2  4  2  ~  0   (rise to a fifth-equivalent peak
+//                                           at degree 4, then fall, land Sa)
+//     Phrase B degrees: 2  ~  0  2  ~  0   (a double pendulum swing, no peak)
+//   JAZZ-IMPROV DEVICE: Phrase A is tension->release (climb to the walk's
+//   highest point, then descend and resolve on the tonic); Phrase B is the
+//   motif-and-variation answer — built from the identical U/D/H rule, same
+//   leap size, but a genuinely different shape (no climax, just a swing),
+//   exactly the way two different members of a 51-path set should sound
+//   different from each other, not like the same line twice.
+//
+//   $growth is one sustained tone per cycle, same pitch throughout (nothing
+//   to resolve here, it's a counting function, not a phrase) — its lowpass
+//   cutoff is set directly from M(0..5) (250 + M*45 Hz: 295, 295, 340, 430,
+//   655, 1195), so the one thing that actually grows explosively in this
+//   sequence is heard brightening in real time while the walk above it keeps
+//   calmly returning to zero. The automation modulates a real derived
+//   number, not a decorative sweep.
+//
+// ARRANGEMENT FRESHNESS vs. last Thursday (2026-12-03, prime gaps): that file
+// was call-and-response with sign-driven panning between two voices. This one
+// has no call-and-response and no pan automation — instead alternating-phrase
+// variation on a single melodic voice plus one modulated drone, because what's
+// distinctive about Motzkin numbers is a single bounded walk set against an
+// unboundedly growing count of such walks, not a point-to-point distance.
+//
+// NO DRUM LAYER: a lattice-path counting function has no inherent metric
+// pulse — the thing that "needs an audible outlet" here is the walk itself
+// (the melody) and the count M(n) (the filter sweep), both already given one
+// in the existing arrangement, so no kick/snare/hat grid was added on top
+// (MUSIC-QC-LOOP.md's percussion-as-default warning).
+//
+// INSTRUMENTATION: synth basics throughout (triangle for the walk — soft,
+// leap-clarity; sawtooth for the drone — richer harmonics, makes the filter
+// sweep audible), deliberate timbral contrast between the two roles.
+//
+// TEMPO: setcpm(20), contemplative, no dance pulse to serve (consistent with
+// recent math-sequence Thursdays' slow tempi for non-metric material).
+// CYCLES: 6 (A,B,A,B,A,B). 6 * 60 / 20 = 18s.
+// ============================================================================
+
+setcpm(20)
+
+$path: n("<[~ 2 4 2 ~ 0] [2 ~ 0 2 ~ 0]>")
+  .scale("A:minor")
+  .sound("triangle")
+  .attack(.01)
+  .decay(.15)
+  .sustain(.25)
+  .release(.3)
+  .lpf(1800)
+  .pan(.5)
+  .room(.25)
+  .gain(.5)
+
+$growth: n(0)
+  .scale("A:minor")
+  .sound("sawtooth")
+  .attack(.3)
+  .decay(.2)
+  .sustain(.9)
+  .release(.6)
+  .lpf("<295 295 340 430 655 1195>")
+  .lpq(2)
+  .pan(.5)
+  .room(.4)
+  .gain(.32)

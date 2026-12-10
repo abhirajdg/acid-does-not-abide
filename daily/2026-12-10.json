@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-10",
+  "weekday": "Thursday",
+  "topic": "math-sequence",
+  "topic_label": "MOTZKIN NUMBERS",
+  "pattern_file": "daily/2026-12-10-motzkin-numbers.strudel",
+  "cycles": 6,
+  "target_duration_sec": 18,
+  "code_highlight_lines": ["n(\"<[~ 2 4 2 ~ 0] [2 ~ 0 2 ~ 0]>\")", ".lpf(\"<295 295 340 430 655 1195>\")"]
+}
