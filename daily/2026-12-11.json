@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "weekday": "Friday",
+  "topic": "acid-freeform",
+  "topic_label": "B PHRYGIAN DOMINANT",
+  "pattern_file": "daily/2026-12-11-acid-goa-phrygian.strudel",
+  "cycles": 12,
+  "target_duration_sec": 21,
+  "code_highlight_lines": ["setcpm(35)", "let kickGrid = \"x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~\""]
+}
