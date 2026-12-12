@@ -1,0 +1,148 @@
+// ============================================================================
+// DAILY — 2026-12-12 (Saturday): Xenharmonic tuning experiment — 29EDO
+// ============================================================================
+//
+// THE TUNING: 29 equal divisions of the octave, step = 1200/29 = 41.38c.
+// Checked against low-limit just ratios the same way every prior Saturday's
+// edo has been graded (5/7/9/11/13/15/16/17/19/22/23/24/31/41edo and
+// Bohlen-Pierce, 22 Aug-5 Dec):
+//   degree 17 (703.45c) vs 3/2 (701.96c, 5th)  -> +1.49c
+//   degree 12 (496.55c) vs 4/3 (498.04c, 4th)  -> -1.49c
+// Both within 1.5 cents — the most accurate 4th/5th pair of any edo this
+// project has used, where every prior Saturday's headline feature was a
+// near-miss (7edo), a wolf pair (9edo, 5edo), or a fine color tone off a
+// higher-limit ratio. 29 is also PRIME, so unlike 9edo (= 3x3, three equal
+// "corners") there is no internal symmetry to divide the octave evenly by
+// anything except 1 and 29 — one real tonic, no false homes.
+//   degree 9 (372.41c) vs 5/4 (386.31c, maj 3rd) -> -13.90c (flat major)
+//   degree 8 (331.03c) vs 6/5 (315.64c, min 3rd) -> +15.39c (sharp minor)
+// The two thirds are only ONE scale step apart (41.38c) instead of 12edo's
+// two-semitone gap, each pulled toward the other — a genuine "blue note"
+// zone sitting between major and minor, not a from-scratch neutral third.
+// And because thirds/sixths are octave-complements: 29-8=21, 29-9=20, so
+// degree 21 (868.97c, -15.39c off 5/3 maj6th) and degree 20 (827.59c,
+// +13.90c off 8/5 min6th) are the EXACT melodic inversion of the blue
+// third pair, one octave up. That inversion relationship (not retrograde,
+// used the last two Saturdays) is this file's main structural device.
+// Noted among tuning theorists (the Xenharmonic wiki's own write-up on
+// 29edo) as unusually accurate for such a small edo, specifically because
+// of that 5th — a real, documented oddity, not just a number plugged in.
+//
+// ARRANGEMENT: every recent Saturday built its piece around an interval
+// that DOESN'T quite work (7edo's beating near-5th, 9edo's wolf pair and
+// three equal corners). 29edo flips that: the 4th and 5th are the most
+// stable, in-tune framing this project has had on a Saturday, so the drone
+// here is a plain, STATIC fifth-pedal (0 + 17) — no migration, no gain-
+// swell simulating a beat, because there's no beat to simulate. All the
+// harmonic interest instead lives in the lead, which deliberately dwells
+// on the ambiguous third (degree 8/9, oscillating between them) low in its
+// range, then restates the exact melodic inversion of that same dyad
+// (degree 21/20) up near the octave — so the ear hears the SAME harmonic
+// ambiguity twice, mirrored, framed by the one pair of intervals in this
+// tuning that isn't ambiguous at all.
+//
+// NO DRUM KIT (checked deliberately, not by default): a stable drone
+// pedal and a slow-moving lead exploring one tuning's interval structure
+// is a tonal-color piece, not a groove — the same reasoning the last three
+// Saturdays (7edo, 9edo, 5edo) already applied, Friday being this
+// project's actual dance-floor slot.
+//
+// TIMBRE (MUSIC-KNOWLEDGE.md §2.5 — synth basics, no gm_* samples): drone
+// on `sine`, the purest waveform (§1's pure/soft row) — because the 4th/5th
+// pedal is genuinely consonant this week, it doesn't need a second,
+// contrasting drone voice to keep two notes legible (7edo's problem, not
+// this one's). The lead is `square` (§1's sharp/abrasive row, and per
+// MUSIC-KNOWLEDGE.md §18 "the 303's square wave is hollow" — a reedy,
+// vocal-leaning color well suited to dwelling on a blue note), deliberately
+// CONTRASTED (§2) against the sine drone, and a texture this project
+// hasn't used on a Saturday lead yet (7edo had supersaw, 9edo sawtooth).
+//
+// AUTOMATION: one slow lpf sweep across the full piece plus a slower pan
+// drift on the lead (automation layered on a real phrase, never standing
+// in for one) — no distortion this time, since this is a clean tonal
+// piece, not an acid one; reaching for distort() by habit would be the
+// same autopilot-arrangement mistake MUSIC-KNOWLEDGE.md §8 already flagged
+// for the 19edo daily pattern.
+//
+// MELODY (absolute 29edo scale-step indices; octave = +29 steps):
+//   demo (bar 1):         0 ~ 8 ~ 9 ~ 12 ~        (tonic, then the blue
+//                                                  dyad back-to-back, up
+//                                                  to the accurate 4th)
+//   A, call (bar 2):      0 ~ 12 ~ 17 ~ 0 ~        (tonic-4th-5th-tonic:
+//                                                  the accurate anchors,
+//                                                  stated plainly)
+//   B, response (bar 3):  17 ~ 9 ~ 8 ~ 12 ~         (5th descending into
+//                                                  the blue dyad reversed
+//                                                  — 9 then 8 — closing on
+//                                                  the 4th, not home)
+//   C, retrograde of A, exact reverse (bar 4):      ~ 0 ~ 17 ~ 12 ~ 0
+//   D, peak, +1 octave (bar 5):                     29 ~ 37 ~ 38 ~ 37 29
+//                                                  (restates the blue dyad,
+//                                                  37=29+8, 38=29+9, an
+//                                                  octave up)
+//   E, the inversion (bar 6):                       21 ~ 20 ~ 21 ~ 17 ~
+//                                                  (21=29-8, 20=29-9: the
+//                                                  EXACT melodic inversion
+//                                                  of the blue dyad, closing
+//                                                  on the accurate 5th)
+//   A' = A transposed up a 5th (bar 7):             17 ~ 29 ~ 34 ~ 17 ~
+//   C' = retrograde of A' (bar 8):                  ~ 17 ~ 34 ~ 29 ~ 17
+//   D', release (bar 9):                            38 ~ 21 ~ 9 ~ 8 ~
+//                                                  (descends through BOTH
+//                                                  forms of the blue dyad,
+//                                                  high inversion then low
+//                                                  original, before landing)
+//   resolve (bar 10):                               0 ~ ~ ~ ~ ~ ~ ~
+//                                                  (lead and drone land on
+//                                                  the one unambiguous tone
+//                                                  together, for the first
+//                                                  time all piece)
+// 0, 12, and 17 (tonic, 4th, 5th) are this tuning's structural anchors —
+// the one pair of intervals that doesn't need resolving — everything else
+// leaps from or returns to one of them.
+//
+// CYCLES: 10. setcpm(30) -> 10*60/30 = 20s. Not genre-tempo bound (no dance
+// pulse here), so the usual acid/techno/psytrance BPM check doesn't apply —
+// matches the last three Saturdays' same reasoning.
+// ============================================================================
+
+setcpm(30)
+let CYCLES = 10
+
+// DRONE — a plain, STATIC fifth-pedal (0 + 17), held the entire piece.
+// Unlike 7edo's near-miss "5th" or 9edo's migrating corners, this interval
+// is genuinely in tune, so it needs no beating simulation or movement —
+// just a still, consonant anchor under all the lead's ambiguity.
+let drone = i("0,17")
+  .xen("29edo")
+  .sound("sine")
+  .attack(2).decay(1).sustain(1).release(4)
+  .room(.6)
+  .gain(.24)
+  .pan(.5)
+  .slow(CYCLES)
+
+// LEAD — the phrase-development voice (see MELODY above). square: hollow,
+// reedy, deliberately contrasted (§2) against the drone's sine, and well
+// suited to dwelling on the blue-note dyad and its inversion.
+let lead = i(`<
+  [0 ~ 8 ~ 9 ~ 12 ~]
+  [0 ~ 12 ~ 17 ~ 0 ~]
+  [17 ~ 9 ~ 8 ~ 12 ~]
+  [~ 0 ~ 17 ~ 12 ~ 0]
+  [29 ~ 37 ~ 38 ~ 37 29]
+  [21 ~ 20 ~ 21 ~ 17 ~]
+  [17 ~ 29 ~ 34 ~ 17 ~]
+  [~ 17 ~ 34 ~ 29 ~ 17]
+  [38 ~ 21 ~ 9 ~ 8 ~]
+  [0 ~ ~ ~ ~ ~ ~ ~]
+>`).xen("29edo")
+  .sound("square")
+  .attack(.03).decay(.35).sustain(.3).release(.6)
+  .lpf(sine.range(450, 1900).slow(CYCLES))
+  .lpq(3)
+  .room(.4)
+  .pan(sine.range(.35, .65).slow(7))
+  .gain(.3)
+
+stack(drone, lead)

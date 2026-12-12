@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "weekday": "Saturday",
+  "topic": "xenharmonic",
+  "topic_label": "29EDO: THE BLUE THIRD",
+  "pattern_file": "daily/2026-12-12-xenharmonic-29edo.strudel",
+  "cycles": 10,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["let drone = i(\"0,17\")", "[0 ~ 8 ~ 9 ~ 12 ~]"]
+}
