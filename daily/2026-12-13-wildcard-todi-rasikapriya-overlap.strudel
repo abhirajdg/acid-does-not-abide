@@ -1,0 +1,178 @@
+// ============================================================================
+// DAILY — 2026-12-13 (Sunday): Wildcard — Todi and Rasikapriya agree on four
+// of their seven notes, and diverge on exactly the three that are Todi's own
+// signature ornaments
+// ============================================================================
+//
+// WHY THIS, SPECIFICALLY (checked against the last three Sundays before
+// writing a note): 11-22 turned one sequence's own rational terms into real
+// frequency RATIOS (tuning, not melody). 11-29 found two unrelated
+// derivations landing on the same NUMBER. 12-06 found two whole TUNING
+// SYSTEMS (a 7-note diatonic scale, a 7-step EDO) sharing nothing except
+// their unison points at 0 and the octave. None of those three is what's
+// actually in front of this week's two theory days — it's not a shared
+// number, a shared ratio, or a shared tuning grid, it's two SCALES (same
+// note-count, same kind of system-position) that mostly agree and only
+// disagree at specific, named spots.
+//
+// THE FOUND COINCIDENCE (re-derived here from this week's own two files,
+// not re-guessed): Monday's Todi (daily/2026-12-07-hindustani-todi.strudel)
+// -- S r g M# P d N -- is 0,1,3,6,7,8,11 in semitones. Tuesday's melakarta
+// 72/Rasikapriya (daily/2026-12-08-carnatic-melakarta-72.strudel) -- S R3 G3
+// M2 P D3 N3 -- is 0,3,4,6,7,10,11. Lined up POSITION BY POSITION (ascending
+// scale-degree index 0-6, the same way each raga's own file already reads
+// its scale):
+//   degree index:        0   1   2   3   4   5   6
+//   Todi semitone:       0   1   3   6   7   8   11
+//   Rasikapriya semitone: 0   3   4   6   7   10  11
+//   match?                Y   n   n   Y   Y   n   Y
+// FOUR of the seven degree positions (0, 3, 4, 6 -- tonic, the tritone
+// Ma#/M2, the fifth, and the major-seventh N/N3) land on the IDENTICAL
+// semitone in both scales, despite coming from totally unrelated
+// derivations (Hindustani thaat classification; Carnatic melakarta
+// chakra/position combinatorics, re-derived in Tuesday's own file). The
+// three that DON'T match (positions 1, 2, 5) are not a random leftover --
+// they are exactly Todi's own three komal (flattened) swaras: komal Re,
+// komal Ga, komal Dha, the very notes Monday's file built its whole
+// andolan-vibrato device around. So the places where the two systems
+// disagree are, independently, the places Hindustani theory already
+// singled out as Todi's most characteristic, most heavily ornamented
+// notes -- a genuine, checkable double coincidence, not a reach.
+//
+// THE DEVICE: both voices read the SAME degree-index phrase (same device
+// family 12-06 used -- one pattern, two pitch systems) through their own
+// scale array. At positions 0/3/4/6 this produces TRUE UNISON (both
+// voices land on the identical MIDI note, because TODI[i] === RASIKAPRIYA[i]
+// there by construction). At positions 1/2/5 it produces a real DYAD --
+// the two voices audibly split apart by 2, 1, and 2 semitones in turn. This
+// is deliberately NOT another hard-pan "duel" (already 12-06, and 09-06's
+// contrary motion) -- a wide stereo split would read as "two opposed
+// voices throughout," which misrepresents a piece that's actually unison
+// more than half the time. Pan is narrow (.38/.62) instead, just enough to
+// hear two sources without implying permanent opposition.
+//
+// ANDOLAN, REUSED WITH A NEW REASON: Monday's file drove real vib/vibmod
+// (knowledge-base/strudel/functions/value-modifiers.md, "## Vibrato") on
+// Todi's own r/g events. Reusing that mechanism here is NOT autopilot --
+// it is re-justified by today's own finding: vibrato is applied on Voice A
+// (Todi) ONLY, and ONLY on the three positions (1, 2, 5) where the two
+// scales diverge -- exactly the komal swaras Monday already ornamented,
+// now additionally marking "this is a disagreement point" to the ear.
+// Voice B (Rasikapriya) gets no vibrato; Tuesday's own file established no
+// such ornament for it, so none is invented here.
+//
+// MELODY (degree-index numbers, shared by both voices; a real arc --
+// call states the agreement ground, response/retrograde state the
+// disagreement ground as tension, peak restates the agreement ground an
+// octave up, resolve descends back through it to a bare unison tonic):
+//   CALL     (all agreement positions, ascending):
+//     0 ~ 3 ~ 4 ~ 6 ~
+//   RESPONSE (all disagreement positions -- the dyad/tension phrase):
+//     0 ~ 1 ~ 2 ~ 5 ~
+//   RETROGRADE (exact token-for-token reversal of RESPONSE):
+//     ~ 5 ~ 2 ~ 1 ~ 0
+//   PEAK (CALL transposed up a full octave -- max agreement, max register):
+//     7 ~ 10 ~ 11 ~ 13 ~
+//   RESOLVE (descends through agreement positions only, lands bare tonic):
+//     13 ~ 7 ~ 4 ~ 0 ~
+//   <CALL RESPONSE RETROGRADE PEAK RESOLVE>, 10 cycles = two full passes.
+//
+// ARRANGEMENT: drone is the one layer that stays deliberately static --
+// a plain sine tanpura on S+P (tonic+fifth), which is itself one of the
+// four agreement positions and literally identical in both scales, so a
+// single unchanging drone is the structurally honest choice here (unlike
+// 12-06, where no neutral drone note existed at all). Voice A (Todi) is
+// triangle, Voice B (Rasikapriya) is sawtooth -- deliberate CONTRAST
+// (MUSIC-KNOWLEDGE.md §2), not blend, so the two sources stay legible
+// through both the unison and the dyad moments. Neither instrument repeats
+// this week's square (used Monday AND Tuesday already) or last Sunday's
+// triangle+supersaw pairing.
+//
+// AUTOMATION: one lpf sweep, identical on both voices, period = 4 cycles --
+// the one number this whole piece is about (four shared positions out of
+// seven), driving the single moving parameter, same convention this
+// week's other theory days used for their own derived numbers.
+//
+// PERCUSSION CHECK (MUSIC-QC-LOOP.md, asked explicitly): no drum layer.
+// This is a scale-structure comparison, not a dance genre or a metered
+// raga performance form -- no convention here calls for a pulse, the same
+// reasoning this week's Tuesday (melakarta exposition) and Thursday
+// (Motzkin walk) already reached independently.
+//
+// TEMPO: no genre/BPM mandate (no drum layer to check a BPM against).
+// setcpm(30). CYCLES = 10 (two full passes of the 5-phrase rotation).
+// 10 * 60 / 30 = 20.0s.
+// ============================================================================
+
+setcpm(30)
+let CYCLES = 10 // 10 * 60 / 30 = 20.0s; two full passes of the 5-phrase rotation
+
+const TONIC = 62 // D4 -- fresh for this comparison, not borrowed from
+// either source file's own tonic (Todi used F, Rasikapriya used Eb/D#)
+
+// The coincidence itself, visible directly in code: compare index by index.
+const TODI        = [0, 1, 3, 6, 7, 8, 11]
+const RASIKAPRIYA = [0, 3, 4, 6, 7, 10, 11]
+// TODI[i] === RASIKAPRIYA[i] at i = 0, 3, 4, 6 -- the agreement positions.
+
+const toMidi = (scaleArr) => (d) => {
+  const oct = Math.floor(d / 7)
+  const idx = ((d % 7) + 7) % 7
+  return TONIC + 12 * oct + scaleArr[idx]
+}
+
+// Shared degree-index phrase -- see MELODY above. Runs through BOTH scale
+// arrays unmodified below: the whole point is the same numbers, two
+// different outcomes depending on which positions they land on.
+let PHRASE = `<
+  [0 ~ 3 ~ 4 ~ 6 ~]
+  [0 ~ 1 ~ 2 ~ 5 ~]
+  [~ 5 ~ 2 ~ 1 ~ 0]
+  [7 ~ 10 ~ 11 ~ 13 ~]
+  [13 ~ 7 ~ 4 ~ 0 ~]
+>`
+
+// Vibrato depth, aligned token-for-token with PHRASE: zero everywhere
+// except exactly on the three disagreement-position events (Todi's own
+// komal swaras) -- see ANDOLAN note above. Applied to Voice A only.
+let VIBMOD = `<
+  [0 0 0 0 0 0 0 0]
+  [0 0 .3 0 .3 0 .3 0]
+  [0 .3 0 .3 0 .3 0 0]
+  [0 0 0 0 0 0 0 0]
+  [0 0 0 0 0 0 0 0]
+>`
+
+stack(
+  // DRONE -- static tanpura S+P (tonic+fifth), one of the four agreement
+  // positions, literally identical in both scales. See ARRANGEMENT above
+  // for why this is the one layer deliberately left unchanging.
+  note(`[d2,a2]`)
+    .sound("sine")
+    .attack(2).release(2.5)
+    .gain(.22)
+    .room(3.5),
+
+  // VOICE A -- Todi, triangle, narrow pan left-of-center.
+  note(PHRASE)
+    .withValue(toMidi(TODI))
+    .sound("triangle")
+    .attack(.02).decay(.3).sustain(.15).release(.3)
+    .vib(5) // andolan rate, same as Monday's file
+    .vibmod(VIBMOD)
+    .lpf(sine.range(400, 2200).slow(4)) // 4 = the shared-position count
+    .pan(.38)
+    .gain(.4)
+    .room(1.6),
+
+  // VOICE B -- Rasikapriya, sawtooth, narrow pan right-of-center.
+  note(PHRASE)
+    .withValue(toMidi(RASIKAPRIYA))
+    .sound("sawtooth")
+    .attack(.015).decay(.25).sustain(.12).release(.25)
+    .lpf(sine.range(400, 2200).slow(4))
+    .lpq(4)
+    .pan(.62)
+    .gain(.36)
+    .room(1.6)
+)
