@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-14",
+  "weekday": "Monday",
+  "topic": "hindustani-raga",
+  "topic_label": "RAGA MARWA",
+  "pattern_file": "daily/2026-12-14-hindustani-marwa.strudel",
+  "cycles": 16,
+  "target_duration_sec": 20,
+  "code_highlight_lines": [
+    "note(\"<[f4 gb4 a4 ~ b4 ~ gb4 ~] [gb4 ~ f5 ~ e5 ~ d5 ~] [~ gb4 ~ b4 ~ a4 gb4 ~] [gb4 ~ d5 ~ ~ gb4 ~ ~]>\")",
+    ".penv(\"<[0 0 0 0 -2 0 0 0] [0 0 0 0 1 0 0 0] [0 0 0 0 0 2 0 0] [0 0 0 0 0 8 0 0]>\")"
+  ]
+}

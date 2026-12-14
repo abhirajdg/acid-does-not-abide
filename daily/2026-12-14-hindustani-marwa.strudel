@@ -1,0 +1,150 @@
+// ============================================================================
+// DAILY — 2026-12-14 (Monday): Hindustani raga of the day — RAGA MARWA
+// ============================================================================
+// Weekly rotation slot: Monday = one of the 10 parent thaats. Lap two's
+// seventh stop, continuing the order both laps have followed (Kalyan 08-24/
+// 11-02, Bhairavi 08-31/11-09, Khamaj 09-07/11-16, Bhairav 09-14/11-23, Kafi
+// 09-21/11-30, Todi 09-28/12-07 -> MARWA next). Marwa last appeared 10-05 (10
+// Mondays ago, same distance Todi was at when it came up last week) and is
+// the next in sequence after last Monday's Todi. See ARRANGEMENT below for
+// what's a genuinely fresh decision this time, not a repost of 10-05's Marwa
+// file or 12-07's Todi file (the nearest prior Monday).
+//
+// THEORY NOTES: Marwa's swaras S r G M# P D N — komal Re, tivra Ma, rest
+// shuddh — unchanged from 10-05's derivation, reused rather than re-derived:
+//   -> semitone offsets from tonic: 0, 1, 4, 6, 7, 9, 11.
+//   -> no verified tonaljs scale name exists for this interval set (10-05's
+//      file confirmed "no 'marwa' entry exists in tonaljs at all — confirmed
+//      absent, not just unfound," the same way 09-28's Todi file verified
+//      "todi raga" as a genuine match). Written here as explicit note-letter
+//      mini-notation again, per DAILY-PIPELINE.md's fallback rule — this is
+//      a necessity carried over from the facts of the scale, not an
+//      arrangement choice, so repeating it isn't the kind of reuse this
+//      project tracks.
+//   -> tonic kept at F — per-raga tonic continuity (the same convention
+//      11-02/11-09/11-16/11-23/11-30/12-07 each documented for their own
+//      raga), matching 10-05's own choice for this raga specifically.
+//   -> note names at tonic F, melody octave 4/5 (Pa/c5 excluded — see below):
+//        S=f4(0)  r=gb4(1)  G=a4(4)  M#=b4(6)  D=d5(9)  N=e5(11)  S'=f5(12)
+//   -> Pa (the fifth) is famously weak-to-absent in real performance of this
+//      raga, and Sa itself is a de-emphasized passing tone, never a resting
+//      point — Marwa is a sandhi-prakash (twilight) raga, traditionally sung
+//      at sunset, and this "no fixed home" quality is its defining feature.
+//      Vadi (dominant) = komal Re, samvadi (sub-dominant) = Dha — reused from
+//      10-05, the same cited pair, kept consistent.
+//
+// ARRANGEMENT — a genuinely different set of choices from both 10-05 (this
+// raga's own last outing: pulse lead, one continuous bright->dark lowpass
+// sweep over the whole clip) and 12-07 (Todi, the nearest prior Monday:
+// square lead, andolan vibrato aligned per-note, sine S+P tanpura):
+//   - THE SIGNATURE DEVICE THIS TIME IS MEEND AS AN ACTUAL PITCH GLIDE, not
+//     implied through note choice or vibrato. MUSIC-KNOWLEDGE.md §4 flagged
+//     glide/portamento as "currently unused in this project" and §17 later
+//     worked out the real mechanism — a per-note pitch envelope (`penv` =
+//     previous note minus this note, in semitones; `pdecay` = the glide
+//     time) — but so far only inside the `acid()` DSL helper in a sets/
+//     file, never on a daily raga pattern. Marwa's whole identity is a raga
+//     that never resolves cleanly onto a scale step (no stable Pa, no
+//     resting Sa), which is exactly what a glide IS musically: a pitch that
+//     never fully arrives before it's already moving on. One meend per
+//     phrase, placed on each phrase's structurally meaningful transition
+//     (see MELODY below), not sprinkled decoratively on every note.
+//   - LEAD TIMBRE: SINE, deliberately — not pulse (10-05), not square
+//     (12-07), not saw (11-23), not triangle+supersaw (11-30). A sine has no
+//     harmonics, so the glide's bend is the only thing happening to the
+//     sound — nothing else competes with it or masks it. This is also why
+//     there's NO lowpass filter anywhere on the lead this time: a lowpass
+//     sweep on a pure sine has nothing to cut, so adding one here would be
+//     decorative automation with no actual effect on the signal — the kind
+//     of autopilot parameter-stacking MUSIC-QC-LOOP.md's checklist already
+//     warns against, just for filters instead of drums.
+//   - AUTOMATION: since the lead carries no filter sweep, the one continuous
+//     moving parameter is stereo position — a slow, never-resolving pan
+//     drift (`sine.range(.28,.72).slow(CYCLES)`) that settles on neither
+//     hard left nor hard right across the whole clip, same "no fixed home"
+//     idea as the pitch material, expressed spatially instead of tonally.
+//     This replaces 10-05's one-directional lpf sweep (an automation target
+//     that would be inaudible on this lead anyway) without just dropping
+//     automation altogether.
+//   - DRONE: still retuned to tonic + komal Re (NOT tonic + fifth), the real
+//     alternate tanpura tuning documented 10-05 for Pa-weak/absent ragas
+//     (Marwa, Puriya, Sohni) — reused because it's correct theory, not a
+//     production-technique shortcut. Voiced on TRIANGLE this time, not sine
+//     (10-05's choice) — triangle is the next-purest waveform after sine, so
+//     the drone stays still and doesn't compete with the lead's identity as
+//     "the one sine in the arrangement," while still sounding clearly
+//     different from 10-05's drone.
+//
+// MELODY — four alternating phrases, 8 steps each (note names, not scale
+// degrees, per the explicit-notation fallback above). "(glide)" marks the
+// one note per phrase that's reached via penv/pdecay rather than a clean
+// attack; the semitone math for each is spelled out so it's checkable against
+// the code below, not asserted:
+//   A (CALL — grace Sa into vadi Re, a leap to Ga, then GLIDES up into tivra
+//      Ma rather than stepping onto it cleanly, holds, falls back to vadi):
+//        S  r  G  ~  M#(glide, G->M#, penv=4-6=-2)  ~  r  ~
+//   B (CLIMAX — vadi leaps a full eleven semitones straight to the octave,
+//      skipping clean over where Pa would sit, then GLIDES down into Ni
+//      rather than landing on it, falls to samvadi Dha; tension -> release):
+//        r  ~  S'  ~  N(glide, S'->N, penv=12-11=1)  ~  D  ~
+//   C (retrograde of A — the required jazz-improv device, a literal
+//      position-by-position reversal of A's 8-step grid, with the glide
+//      direction reversed to match — now descending M#->G instead of
+//      ascending G->M# — and the trailing Sa dropped to a rest, same
+//      principle 10-05 used: resolving to Sa is exactly what this raga
+//      avoids, so the retrograde doesn't land there either):
+//        ~  r  ~  M#  ~  G(glide, M#->G, penv=6-4=2)  r  ~
+//   D (CODA — call-and-response between vadi and samvadi, but the response
+//      doesn't land cleanly: it GLIDES the full major sixth back down from
+//      Dha into Re, the largest glide in the file, making the non-resolution
+//      physically audible as one long bend rather than a held note or a cut
+//      — different from 10-05's coda, which held D and r as separate static
+//      notes):
+//        r  ~  D  ~  ~  r(glide, D->r, penv=9-1=8)  ~  ~
+//   rotation <A B C D> over 16 cycles (4 full statements of the rotation).
+//
+// PERCUSSION CHECK (MUSIC-QC-LOOP.md's standing question, asked explicitly
+// every time, not skipped because the last several raga Mondays also landed
+// here): this is a short alap-style exposition over a drone, same shape
+// 09-14/09-21/09-28/10-05/11-23/11-30/12-07 all correctly left unmetered.
+// Marwa is a serious, contemplative twilight raga with no light-classical
+// dance-tala register — and this file's own headline device (a slow,
+// unresolving glide) is specifically the opposite of anything a metric kick/
+// hat grid could sit under without contradicting it. No drum layer.
+//
+// This is a DAILY quick clip, not a flagship set — one continuous pattern,
+// no alap/jor/jhala arc. setcpm(47) * 16 cycles = 20.4s (60/47 = 1.277s/cycle).
+// ============================================================================
+
+setcpm(47)
+let CYCLES = 16 // 16 * 60/47 = 20.4s
+
+stack(
+  // DRONE — tonic + komal Re (NOT the usual tonic+fifth tanpura), the real
+  // alternate tuning for Pa-weak/absent ragas (see ARRANGEMENT above).
+  // Triangle this time (10-05 used sine) so it stays soft and still without
+  // competing with the lead's identity as the arrangement's only sine.
+  note("<f2 gb3>/4")
+    .sound("triangle")
+    .gain(.22)
+    .room(4.5)
+    .attack(2).release(3),
+
+  // MELODY — four alternating phrases, see MELODY notes above. Pure sine
+  // lead (no lowpass — a sine has no harmonics for one to shape, see
+  // ARRANGEMENT) so the meend glides are the only thing moving in the sound
+  // itself. Pa (c5) is never written — the scale itself has no Pa in strict
+  // performance, not a gap left in an otherwise-complete one.
+  note("<[f4 gb4 a4 ~ b4 ~ gb4 ~] [gb4 ~ f5 ~ e5 ~ d5 ~] [~ gb4 ~ b4 ~ a4 gb4 ~] [gb4 ~ d5 ~ ~ gb4 ~ ~]>")
+    .sound("sine")
+    .attack(.02).decay(.3).sustain(.3).release(.4)
+    // penv/pdecay aligned 1:1 with the melody's 8-step grid per phrase —
+    // zero everywhere except the one glide note named in MELODY above.
+    .penv("<[0 0 0 0 -2 0 0 0] [0 0 0 0 1 0 0 0] [0 0 0 0 0 2 0 0] [0 0 0 0 0 8 0 0]>")
+    .pdecay("<[0 0 0 0 .22 0 0 0] [0 0 0 0 .2 0 0 0] [0 0 0 0 0 .22 0 0] [0 0 0 0 0 .3 0 0]>")
+    .pan(sine.range(.28, .72).slow(CYCLES)) // slow drift, never hard L or R —
+                                              // "no fixed home," spatially
+    .gain(.42)
+    .room(3)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+)
