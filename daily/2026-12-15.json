@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-15",
+  "weekday": "Tuesday",
+  "topic": "carnatic-melakarta",
+  "topic_label": "MELAKARTA 51",
+  "pattern_file": "daily/2026-12-15-carnatic-melakarta-51.strudel",
+  "cycles": 9,
+  "target_duration_sec": 20,
+  "code_highlight_lines": [
+    "const KAMAVARDHANI = [0, 1, 4, 6, 7, 8, 11]",
+    ".euclid(3, 5) // position (3) + katapayadi \"ma\" digit (5) — see THE MATH above"
+  ]
+}

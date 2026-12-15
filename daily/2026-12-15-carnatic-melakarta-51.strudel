@@ -1,0 +1,159 @@
+// ============================================================================
+// DAILY — 2026-12-15 (Tuesday) — Carnatic melakarta math
+// Melakarta #51: Kamavardhani (Pantuvarali in some schools)
+// ============================================================================
+//
+// THE NUMBERING SYSTEM (same chakra/position scheme every Tuesday this
+// project has used): chakra = ceil(N/6), position = N - 6*(chakra-1).
+// For N=51: chakra = ceil(51/6) = 9 -> chakra > 6 means PRATI Ma (M2).
+// Ri-Ga combo index = ((chakra-1) mod 6)+1 = ((8) mod 6)+1 = 3 -> combo #3
+// = R1 G3. position = 51 - 6*8 = 3 -> Dha-Ni combo #3 of its own 6-combo
+// cycle (1=D1N1 2=D1N2 3=D1N3 4=D2N2 5=D2N3 6=D3N3) -> D1 N3.
+// melakarta 51 = S R1 G3 M2 P D1 N3. Semitones (S=0 R1=1 R2/G1=2 R3/G2=3
+// G3=4 M1=5 M2=6 P=7 D1=8 D2/N1=9 D3/N2=10 N3=11): 0 1 4 6 7 8 11.
+//
+// KATAPAYADI CROSS-CHECK: "Kamavardhani" -> first two consonant sounds
+// "ka" and "ma". Katapayadi table (this project's own, established across
+// 10-13/11-03/11-10/11-17/11-24/12-01/12-08's files): ka -> row 1
+// (ka/ta/pa/ya), ma -> row 5 (nga/nna/ma/sha). Digits in name order
+// (1, 5) -> REVERSE to get the melakarta number: 51. Matches the
+// chakra/position math above independently.
+//
+// WESTERN SCALE MATCH — [0,1,4,6,7,8,11] is one semitone away from the
+// double-harmonic-major/Bhairav-type scale [0,1,4,5,7,8,11] (same komal
+// Re and komal Dha either side of a plain Pa) — but with the 4th degree
+// raised from M1 to M2, which that family does not have. Checked against
+// Hungarian minor [0,2,3,6,7,8,11] (wrong 2nd/3rd) and the enigmatic scale
+// [0,1,4,6,8,10,11] (wrong 5th/6th) too: neither matches either. No
+// standard named heptatonic family carries THIS exact set, so degrees map
+// to MIDI explicitly below, same discipline as every prior melakarta
+// Tuesday.
+// THE ACTUAL CHARACTER: two augmented-second gaps (3 semitones each)
+// mirrored around Pa — R1->G3 below it (1->4), D1->N3 above it (8->11).
+// That mirror symmetry, not just "an exotic scale," is what today's whole
+// arrangement is built to make audible.
+//
+// THE MATH DRIVING TODAY'S PATTERN:
+//   - position (3) -> the DRONE's three-way rotation, one state per cycle:
+//     plain tanpura (S+P) / the LOWER gap dyad (R1+G3) / the UPPER gap
+//     dyad (D1+N3) — the raga's own two mirrored gaps surfacing in turn
+//     around the plain fifth, performing the symmetry directly rather than
+//     just describing it.
+//   - position (3) + katapayadi's "ma" digit (5) -> `.euclid(3,5)` on the
+//     lead. Unlike 12-08's `.euclid(6,12)` (which reduced to plain
+//     alternation because 6 is exactly half of 12 — reported honestly
+//     there), Bjorklund(3,5) is a genuinely asymmetric 3-against-5
+//     rhythm, and its surviving positions (0,2,4 of each 5-step phrase)
+//     are symmetric around the middle step — so thinning a phrase AND its
+//     literal retrograde the same way still leaves them as exact
+//     retrogrades of each other (reverse(kept positions {0,2,4}) of a
+//     5-list = positions {4,2,0} = the same set, reversed). That's not
+//     incidental here: it's why phrase D below really is heard as A's
+//     retrograde, not just notated as one.
+//   - digit sum of 51 (5+1=6) -> the lead's filter-sweep LFO period, 6
+//     cycles.
+//   - chakra (9) -> the lead's delay-time subdivision, 1/9.
+//   - ones digit of 51 (1) -> read literally as "once": the pattern opens
+//     with one full cycle where the lead stays silent and only the
+//     three-way drone rotation speaks, before the melody enters.
+//
+// ARRANGEMENT — compared against 12-08's Rasikapriya (the most recent
+// prior Tuesday): that file swapped a 2-state drone every 2 cycles, used
+// a square lead with a straight filter+delay chain and no percussion.
+// Today's Kamavardhani is built around a different, specific feature (a
+// MIRRORED pair of gaps, not one maximal scale) so the drone gets a
+// genuine 3-way rotation (not a 2-state swap) and the lead gets a
+// sawtooth (fresh timbre for this slot — 11-17 triangle, 11-24 supersaw,
+// 12-01 pulse, 12-08 square), synth-basic per MUSIC-KNOWLEDGE.md §2.5,
+// with fast attack/short decay for a plucked character and resonance for
+// color. No percussion: a melakarta exposition over a drone has no metric
+// pulse (MUSIC-QC-LOOP.md's autopilot-percussion lesson) — today's four
+// derived numbers already have real homes (drone rotation, euclid, filter
+// period, delay subdivision) without reaching for a drum kit.
+//
+// PITCH MAPPING — KAMAVARDHANI holds the raga's own semitone offsets,
+// toMidi(d) wraps octaves and looks the degree up, .withValue(toMidi)
+// rewrites the degree-number pattern into real pitches.
+//
+// MELODY — four phrases, each written as a plain 5-step run BEFORE
+// thinning (so the euclid call above supplies the rests, not hand-written
+// ones — same discipline 12-08's file used):
+//   A (call):  0 1 2 3 4   (S R1 G3 M2 P, ascending) -> kept: S, G3, P —
+//     the lower gap leap (S->G3, a 3rd) reaching the dominant.
+//   B (response, mirror of A transposed up by Pa): 4 5 6 7 8 (P D1 N3 S'
+//     R1-up-an-octave) -> kept: P, N3, R1' — the upper gap leap mirrored,
+//     reaching past the octave.
+//   C (drop, tension->release): 7 5 3 1 -1 (S' D1 M2 R1 leading-tone-
+//     below, skipping every other degree) -> kept: S', M2, leading-tone-
+//     below — a tritone-ish leap down then a further leap below the
+//     tonic, left hanging unresolved.
+//   D (retrograde of A, motif-and-variation): 4 3 2 1 0 (the literal
+//     reverse of A's pre-thinned run) -> kept: P, G3, S — A's leap sizes
+//     in reverse order (a 3rd then the gap, instead of the gap then a
+//     3rd), closing the rotation back home on S.
+//
+// CYCLES = 9: one silent-lead drone cycle (ones digit, "once") + two full
+// A/B/C/D rotations (8 cycles). 9 happens to equal chakra (9) too — not
+// engineered, just how the numbers landed this time, worth naming rather
+// than dressing up as more designed than it is. setcpm(27) ->
+// 9 * 60/27 = 20.0s. No tala implied (no drum layer to check a genre BPM
+// against) — cpm here just paces the phrases for legibility.
+// ============================================================================
+
+setcpm(27)
+let CYCLES = 9 // 9 * 60/27 = 20.0s; 1 silent-lead cycle + two A/B/C/D rotations
+
+// Melakarta 51 (Kamavardhani): S R1 G3 M2 P D1 N3 — semitones from tonic.
+// No named scale matches this set (see WESTERN SCALE MATCH above), so
+// degrees map to MIDI explicitly instead of through .scale().
+const KAMAVARDHANI = [0, 1, 4, 6, 7, 8, 11]
+const TONIC = 62 // D4 — lead's home octave; drone/dyads sit below it
+const toMidi = (d) => {
+  const oct = Math.floor(d / 7)
+  const idx = ((d % 7) + 7) % 7
+  return TONIC + 12 * oct + KAMAVARDHANI[idx]
+}
+
+stack(
+  // DRONE — three-way rotation (position = 3), one state per cycle: plain
+  // tanpura fifth (S+P, two octaves down) / the LOWER gap dyad (R1+G3,
+  // a register above the tanpura) / the UPPER gap dyad (D1+N3, same
+  // register) — the raga's own mirrored gaps surfacing in turn around the
+  // plain fifth. Plain sine (MUSIC-KNOWLEDGE.md §2.5), slow attack/release.
+  note("<[d2,a2] [eb3,f#3] [bb3,db4]>")
+    .sound("sine")
+    .gain(.24)
+    .attack(2.5).release(3.0)
+    .room(4.5),
+
+  // LEAD — see MELODY note above. Real leaps throughout (thirds, the
+  // mirrored augmented-second gaps, a tritone-ish drop, a leading-tone
+  // approach from below), call-and-response (A/B, mirrored by
+  // transposition), tension->release (C), and motif-and-variation via
+  // literal retrograde (D vs A) as the required jazz-improv devices — the
+  // first cycle below is a rest so the drone's rotation opens alone
+  // (ones digit of 51, "once" — see THE MATH above).
+  note(`<
+    ~
+    0 1 2 3 4
+    4 5 6 7 8
+    7 5 3 1 -1
+    4 3 2 1 0
+    0 1 2 3 4
+    4 5 6 7 8
+    7 5 3 1 -1
+    4 3 2 1 0
+  >`)
+    .withValue(toMidi)
+    .euclid(3, 5) // position (3) + katapayadi "ma" digit (5) — see THE MATH above
+    .sound("sawtooth")
+    .attack(.01).decay(.15).sustain(.1).release(.2)
+    .lpf(sine.range(350, 2400).slow(6)) // digit sum (5+1=6) -> sweep period
+    .lpq(5)
+    .rarely(x => x.add(note(12))) // improv hook: occasional upper-gap-register flash
+    .gain(.42)
+    .room(2.2)
+    .delay(.18)
+    .delaytime(1/9) // chakra (9) -> a ninth-note delay subdivision
+    .delayfeedback(.2)
+)
