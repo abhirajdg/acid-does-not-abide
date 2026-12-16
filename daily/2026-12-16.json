@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-16",
+  "weekday": "Wednesday",
+  "topic": "date-pattern",
+  "topic_label": "16 . 12 . 2026",
+  "pattern_file": "daily/2026-12-16-date-pattern.strudel",
+  "cycles": 16,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["setcpm(48)", "const PHRASE_DAY = `<[${CALL_DAY}] [${RESPONSE_DAY}] [${TIGHT_DAY}]>`"]
+}

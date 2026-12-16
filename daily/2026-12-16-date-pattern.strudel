@@ -1,0 +1,136 @@
+// ============================================================================
+// DAILY — 2026-12-16 (Wednesday): Today's date as pattern
+// ============================================================================
+// Weekly rotation slot: the calendar date itself drives the pattern. Today
+// (IST) is 2026-12-16 -- day 16, month 12 (December), year 2026.
+//
+// THE DERIVATION (this is the whole point of the day):
+//   Prior Wednesdays compared day and month by SUM (08-26 digit sequence,
+//   10-28 perfect-vs-deficient divisor SUMS), by WHETHER they factor at all
+//   (11-04 square-vs-prime), by their shared GCD scaled up into a bigger
+//   identity (12-09's (3,4,5) -> (9,12,15) triple), or by repeated addition
+//   (12-02). Today's pair asks a different question of the SAME divisor
+//   idea those days used: not how many divisors, not whether any exist, but
+//   the SHAPE of the full divisor list itself.
+//     16's divisors: 1, 2, 4, 8, 16 -- every term exactly DOUBLE the last.
+//     That's a true geometric progression, ratio 2, because 16 = 2^4 is a
+//     pure power of two -- nothing to it but doubling, four times over.
+//     12's divisors: 1, 2, 3, 4, 6, 12 -- six of them, more than any
+//     smaller number has (12 is the first "highly composite" number). That
+//     list is NOT geometric -- it's irregular on purpose, because having
+//     many divisors means many different ways to split the same six values
+//     into equal-sized groups: three pairs of two, two groups of three, or
+//     left whole. 16's divisor list can only ever split one way (by half);
+//     12's can split several.
+//   So DAY becomes a single doubling chain (one voice, one shape, growing
+//   leaps), and MONTH becomes the same six divisors read through different
+//   equal groupings (mini-notation brackets making the grouping itself
+//   audible) -- a genuinely different kind of day/month contrast from any
+//   prior Wednesday: regularity-of-shape vs. flexibility-of-grouping, not
+//   sum, not factorability, not a GCD.
+//
+//   DAY (16, the doubling chain): CALL states the chain rising, tonic-
+//   bookended, with breathing rests: 1 -> 2 -> 4 -> 8 -> 16 (each leap
+//   literally twice the width of the one before it). RESPONSE is CALL's
+//   exact token-for-token retrograde (16 -> 8 -> 4 -> 2 -> 1) -- a real
+//   improv device, not decoration. TIGHT restates the same pitches with
+//   every rest removed -- motif-and-variation via density, same chain,
+//   different breathing.
+//   Degree numbers wrap by octave every 7 steps (this project's standing
+//   convention) -- so 8 (wraps once) and 16 (wraps twice) are real register
+//   reaches earned by the chain's own growth, not padding.
+//
+//   MONTH (12, the groupable set): the SAME six divisors, same order, read
+//   through three different equal partitions of its six terms -- CALL as
+//   two groups of three, RESPONSE as three groups of two, TIGHT as one
+//   ungrouped run of all six. The brackets aren't ornamental: each one is a
+//   literal, audible equal-sized grouping of the divisor list, which only
+//   works at all because 12 has enough divisors to split evenly more than
+//   one way.
+//
+//   CYCLES = 16 -- the day itself, whose own divisor chain the DAY voice
+//   just finished playing. setcpm(48) x 16 cycles / 60 = 20s.
+//
+// Scale: Bb minor -- fresh for this slot (recent Wednesdays used F#, E, C,
+// D, F, B, A, G minor); the divisor-shape contrast is the idea, the key is
+// just where it's sung from.
+//
+// Instrumentation (MUSIC-KNOWLEDGE.md §2.5: theory days use synth basics,
+// not gm_* samples), chosen for what each number IS, not habit: DAY gets
+// `supersaw` -- a supersaw IS stacked, detuned copies of one oscillator,
+// which is itself a kind of doubling, so the timbre echoes the device.
+// MONTH gets `square` -- a square wave's defining trait is a perfectly
+// equal 50/50 duty cycle, the same "split evenly" idea MONTH's bracket
+// groupings are built on. Fresh pairing (10-28 used pulse+triangle, 11-04
+// sawtooth+pulse, 11-11 square+triangle -- square hasn't paired with
+// supersaw on this slot before). DRONE stays `sine` -- tanpura convention,
+// tonic and fifth, no automation.
+//
+// AUTOMATION: only DAY carries a filter sweep, period = 4 cycles -- the
+// number of doublings in 16's own chain (1->2->4->8->16 is four doubling
+// steps), so the one moving parameter traces the same mechanism as the
+// pitches. MONTH stays filtered but static and undistorted on purpose: the
+// equal groupings are the audible content this voice is making, and a
+// sweep or acid grit on top would blur the very thing it's demonstrating.
+//
+// NO DRUM KIT, deliberately: the doubling leaps on DAY and the bracket
+// groupings on MONTH already ARE this piece's rhythm, read straight off
+// today's own divisor structure -- a metric kit underneath would just
+// restate a pulse that's already there (MUSIC-QC-LOOP.md's reflexive-
+// percussion note).
+//
+// This is a DAILY quick clip, not a flagship set -- one continuous pattern,
+// no alap/jor/jhala arc.
+// ============================================================================
+
+setcpm(48)
+let CYCLES = 16 // the day itself -- 16 x 60 / 48 = 20s
+
+// DAY (16): the divisor chain 1,2,4,8,16 -- pure doubling, ratio 2 all the way.
+const CALL_DAY     = "0 ~ 1 ~ 2 ~ 4 ~ 8 ~ 16 ~ 0"
+const RESPONSE_DAY = "0 ~ 16 ~ 8 ~ 4 ~ 2 ~ 1 ~ 0" // exact retrograde of CALL_DAY
+const TIGHT_DAY     = "0 1 2 4 8 16 0" // same chain, rests removed
+const PHRASE_DAY = `<[${CALL_DAY}] [${RESPONSE_DAY}] [${TIGHT_DAY}]>`
+
+// MONTH (12): the same six divisors 1,2,3,4,6,12, read through different
+// equal-sized groupings -- bracket groups are an audible equal split.
+const CALL_MONTH     = "0 ~ [1 2 3] ~ [4 6 12] ~ 0"     // two groups of three
+const RESPONSE_MONTH = "0 ~ [1 2] ~ [3 4] ~ [6 12] ~ 0"  // three groups of two
+const TIGHT_MONTH     = "0 1 2 3 4 6 12 0"               // ungrouped, all six bare
+const PHRASE_MONTH = `<[${CALL_MONTH}] [${RESPONSE_MONTH}] [${TIGHT_MONTH}]>`
+
+stack(
+  // DAY -- the doubling chain. Filter sweep period (4) = the number of
+  // doublings it takes 1 to become 16.
+  n(PHRASE_DAY)
+    .scale("Bb:minor")
+    .sound("supersaw")
+    .attack(.008).decay(.18).sustain(.05).release(.25)
+    .distort(.14)
+    .lpf(sine.range(500, 2600).slow(4))
+    .lpq(5)
+    .gain(.3)
+    .pan(.64)
+    .room(1.2),
+
+  // MONTH -- the same six divisors, differently grouped each phrase.
+  // Static filter, no distortion: the groupings should read clearly.
+  n(PHRASE_MONTH)
+    .scale("Bb:minor")
+    .sound("square")
+    .attack(.02).decay(.22).sustain(.12).release(.35)
+    .lpf(1800)
+    .lpq(3)
+    .gain(.26)
+    .pan(.36)
+    .room(1.6),
+
+  // DRONE -- tanpura convention, tonic/fifth, held for the full piece, no
+  // automation (the moving parameter this week lives on DAY).
+  note("[bb2,f3]/16")
+    .sound("sine")
+    .attack(1.3).release(2)
+    .gain(.22)
+    .pan(.5)
+    .room(3)
+)
