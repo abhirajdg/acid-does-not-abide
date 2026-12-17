@@ -1,0 +1,123 @@
+// ============================================================================
+// DAILY — 2026-12-17 (Thursday): Pure math sequence — Tribonacci numbers (OEIS A000073)
+// ============================================================================
+//
+// THE SEQUENCE: like Fibonacci but with a THREE-term memory: T(n) is the sum
+// of the three terms before it, not two. Verified by hand from the seed
+// T(1)=1, T(2)=1, T(3)=2:
+//   T(4)=T(3)+T(2)+T(1)=2+1+1=4     T(7)=T(6)+T(5)+T(4)=13+7+4=24
+//   T(5)=T(4)+T(3)+T(2)=4+2+1=7     T(8)=T(7)+T(6)+T(5)=24+13+7=44
+//   T(6)=T(5)+T(4)+T(3)=7+4+2=13
+// giving T(1..8) = 1,1,2,4,7,13,24,44 — matches OEIS A000073 (shifted to
+// start at 1 instead of 0,0,1).
+//
+// THE MUSICAL IDEA: this project's Fibonacci Thursday (27 Aug) mapped the
+// sequence's VALUES straight onto pitches. Tribonacci's actual distinguishing
+// feature isn't its values, it's that every term needs THREE earlier terms
+// at once to exist — so three voices carry the three lag terms T(n-3),
+// T(n-2), T(n-1) in a literal HOCKET (each plays only its own slot, resting
+// everywhere else — MUSIC-KNOWLEDGE.md §2's hocket device, not yet used on
+// a math-sequence Thursday), and a fourth voice sounds T(n) itself as the
+// confluence where the three threads land. Because it's a SLIDING WINDOW,
+// each cycle's three lag voices are literally last cycle's answer plus its
+// two predecessors — real motif-and-variation, not an invented transform:
+//   n=4: lags 1,1,2 -> sum 4      n=7: lags 4,7,13  -> sum 24
+//   n=5: lags 1,2,4 -> sum 7      n=8: lags 7,13,24 -> sum 44
+//   n=6: lags 2,4,7 -> sum 13
+// Scale degree = term mod 7 (keeps everything in one octave of a 7-note
+// scale instead of climbing degree 44):
+//   n=4: 1,1,2 -> 4     n=6: 2,4,0 -> 6     n=8: 0,6,3 -> 2
+//   n=5: 1,2,4 -> 0     n=7: 4,0,6 -> 3
+//
+// JAZZ-IMPROV DEVICE: call-and-response (the three lags call in turn, the
+// sum answers/resolves each cycle) built FROM the recurrence itself, plus
+// motif-and-variation via the sliding window. No tonic landing at the end,
+// on purpose: Motzkin's walk (10 Dec) was bounded and returned to zero,
+// Prime Gaps' (3 Dec) response resolved back near its pedal — Tribonacci
+// only ever grows, so this piece doesn't resolve either. It opens outward
+// instead of closing, which is the honest shape of this particular sequence.
+//
+// SPACE AS DATA: pan sweeps left-to-right across each cycle's four slots
+// (.15 / .4 / .65 / .9) — the earliest lag term sounds from the left, the
+// newest sum from the right, so stereo position tracks time-lag the same
+// way Prime Gaps' panning tracked leap direction. GROWTH AS DATA: the sum
+// voice's delay time is set directly from T(n)/100 seconds (.04 -> .44
+// across the five cycles) — echoes literally take longer to die out as the numbers
+// get bigger, a different automation channel from Motzkin's/Prime Gaps' lpf
+// sweeps, chosen because "things take longer to settle" fits unbounded
+// growth better than "things get brighter."
+//
+// ARRANGEMENT FRESHNESS vs. last Thursday (2026-12-10, Motzkin numbers): that
+// file was two voices (one melody, one static-pitch drone swept by a
+// filter). This one is four voices in a strict hocket with no simultaneous
+// notes at all, no drone, no filter automation — because what's distinctive
+// about Tribonacci is the three-term recurrence itself, not a bounded walk
+// against an unbounded count.
+//
+// NO DRUM LAYER: the hocket's own alternation IS the rhythm — four voices
+// taking turns on a four-slot grid already gives this piece its pulse, the
+// same reasoning that kept kick/snare off the 09-09 date-hocket and every
+// math-sequence Thursday since 09-08 (MUSIC-QC-LOOP.md's percussion-as-
+// default warning).
+//
+// INSTRUMENTATION: synth basics only (no gm_* samples, MUSIC-KNOWLEDGE.md
+// §2.5). Each lag voice gets its own waveform for hocket legibility
+// (MUSIC-KNOWLEDGE.md §2, deliberate contrast): triangle (T(n-3), softest,
+// the oldest/most settled term), square (T(n-2)), sawtooth (T(n-1), closest
+// to the present, most harmonically active). The sum voice is a supersaw —
+// thicker than any single lag voice, standing for three threads converging.
+//
+// TEMPO: setcpm(15), contemplative — no dance pulse to serve, consistent
+// with recent math-sequence Thursdays' slow tempi for non-metric material.
+// CYCLES: 5 (n=4..8). 5 * 60 / 15 = 20s.
+// ============================================================================
+
+setcpm(15)
+
+$lag1: n("<[1 ~ ~ ~] [1 ~ ~ ~] [2 ~ ~ ~] [4 ~ ~ ~] [0 ~ ~ ~]>")
+  .scale("C:mixolydian")
+  .sound("triangle")
+  .attack(.005)
+  .decay(.1)
+  .sustain(.1)
+  .release(.15)
+  .lpf(2200)
+  .pan(.15)
+  .gain(.42)
+
+$lag2: n("<[~ 1 ~ ~] [~ 2 ~ ~] [~ 4 ~ ~] [~ 0 ~ ~] [~ 6 ~ ~]>")
+  .scale("C:mixolydian")
+  .sound("square")
+  .attack(.005)
+  .decay(.1)
+  .sustain(.1)
+  .release(.15)
+  .lpf(2200)
+  .pan(.4)
+  .gain(.4)
+
+$lag3: n("<[~ ~ 2 ~] [~ ~ 4 ~] [~ ~ 0 ~] [~ ~ 6 ~] [~ ~ 3 ~]>")
+  .scale("C:mixolydian")
+  .sound("sawtooth")
+  .attack(.005)
+  .decay(.1)
+  .sustain(.1)
+  .release(.15)
+  .lpf(2200)
+  .pan(.65)
+  .gain(.4)
+
+$sum: n("<[~ ~ ~ 4] [~ ~ ~ 0] [~ ~ ~ 6] [~ ~ ~ 3] [~ ~ ~ 2]>")
+  .scale("C:mixolydian")
+  .sound("supersaw")
+  .attack(.02)
+  .decay(.2)
+  .sustain(.4)
+  .release(.5)
+  .lpf(2200)
+  .pan(.9)
+  .delay(.35)
+  .delaytime("<.04 .07 .13 .24 .44>")
+  .delayfeedback(.3)
+  .room(.3)
+  .gain(.48)

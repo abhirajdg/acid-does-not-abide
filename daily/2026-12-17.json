@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-17",
+  "weekday": "Thursday",
+  "topic": "math-sequence",
+  "topic_label": "TRIBONACCI NUMBERS",
+  "pattern_file": "daily/2026-12-17-tribonacci-numbers.strudel",
+  "cycles": 5,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["$lag1: n(\"<[1 ~ ~ ~] [1 ~ ~ ~] [2 ~ ~ ~] [4 ~ ~ ~] [0 ~ ~ ~]>\")", ".delaytime(\"<.04 .07 .13 .24 .44>\")"]
+}
