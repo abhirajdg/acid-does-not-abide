@@ -1,0 +1,135 @@
+// ============================================================================
+// DAILY — 2026-12-18 (Friday): Acid / psychedelia free jam — 5/6-over-16 pivot
+// ============================================================================
+//
+// Friday is taste-forward, not theory-first (CREATIVE-DIRECTION.md's 10 Sep
+// correction). Checked the last three Fridays before writing this one: 12-11
+// used B phrygian dominant / two full-phrase lead voices in call-response,
+// NO sidechain, one delay-feedback swell-and-snap. 12-04 used C whole tone /
+// true note-by-note hocket between two voices, a light duckorbit on the acid
+// voice only, one rising lpq arc. 11-27 used F harmonic major / a single
+// wobble-bass lead-pairing with a dubstep four-on-the-floor<->half-time
+// alternation, duckorbit, one distortion-drift arc. The last six Fridays'
+// tonics (G D A F C B) never landed on anything in the Eb/D#-Gb/F# zone.
+// Today changes all four axes: scale family, tonic, lead architecture, and
+// automated parameter, and lands the sidechain in a third configuration
+// (ducking the bass only, leaving the lead unducked and legible):
+//
+//   SCALE: Eb melodic minor (verified against tonaljs's own scale-type
+//   source this session, raw.githubusercontent.com/tonaljs/tonal,
+//   packages/scale-type/data.ts: "1P 2M 3m 4P 5P 6M 7M" = "melodic minor" —
+//   same discipline as the "gypsy"/"whole tone"/"harmonic major"/"phrygian
+//   dominant" checks on recent files). A minor 3rd low against a major
+//   6th/7th high — dark bottom, bright top, one scale doing both jobs.
+//   Degrees on Eb: 0=Eb(tonic) 1=F 2=Gb(m3, dark) 3=Ab 4=Bb(P5, this file's
+//   pivot) 5=C 6=D(M7, bright) 7=Eb'. Upper: 11=Bb'(pivot up an octave, this
+//   file's widest leap target) 12=C' 13=D'(M7 up). Lower: -3=Bb down (pivot
+//   down), -7=Eb down (tonic down).
+//
+//   LEAD DEVICE — MUSIC-KNOWLEDGE.md §18's "spiral arp striking a pivot note
+//   every other note" and "odd-length 16th loops (5 or 7 notes) against the
+//   bar", combined and hand-placed (neither tried on a daily pattern
+//   before): each phrase's onsets land roughly every 3 steps of the 16-step
+//   bar (a 5-or-6-against-16 feel, not a clean 4/8 subdivision), and every
+//   OTHER onset is the pivot (Bb) — the notes between pivot hits are the
+//   phrase's real content (a color tone, dark or bright), so the ear hears
+//   pivot / color / pivot / color rather than one continuous run. This one
+//   repeating device IS the file's jazz-improv structural anchor (the pivot
+//   standing in for a vadi/samvadi return point) and its tension-release
+//   engine (dark m3 vs bright M7 bracketing the same anchor).
+//
+//   PHRASES — 16 steps/cycle, rotating <1 2 3 4> every cycle, 3 full rounds
+//   over 12 cycles (MUSIC-QC-LOOP.md's phrase-development requirement):
+//     1 (open — call): tonic, pivot, the dark m3 (Gb), pivot again, the
+//        bright M7 (D). States the pivot/color/pivot/color device plainly.
+//     2 (variation — call): SAME device, but starts on the bright M7 (not
+//        tonic), uses DIFFERENT neighbor tones around the pivot (the 2nd and
+//        4th, F and Ab, not the m3/M7 pair), and leaves the phrase open on
+//        Ab rather than resolving — a real variation, not the same shape
+//        moved in register.
+//     3 (peak — denser, widest leap): tonic leaps straight to the pivot an
+//        OCTAVE UP (0->11), then alternates the upper pivot with the upper
+//        M7 (13) and, once, the plain M7 down an octave (6) — six onsets
+//        instead of five, closer together, all energy up top.
+//     4 (release): tonic, long rest, pivot once, long rest, tonic down an
+//        octave (-7) — sparse, breathing, resolving down rather than home.
+//
+//   PRODUCTION — fewer layers, each with one job (MUSIC-KNOWLEDGE.md §10):
+//   kick, hats, a static sub bass, one lead. Bass sits on the tonic the
+//   whole clip except a single visit to the pivot under the peak phrase
+//   (modal and static, §18). Sidechain: kick ducks the BASS only
+//   (duckorbit, moderate depth — the groove-pump convention, §10's techno/
+//   Goa value, since bass+kick share the low end); the lead stays off that
+//   orbit entirely, unducked, because its own device (sparse pivot-anchored
+//   onsets) already carves its own space without needing a compressor —
+//   neither 12-04's "duck the lead lightly" nor 12-11's "no duck anywhere",
+//   a genuinely different third choice. Kick and bass synthesised in code
+//   (MUSIC-KNOWLEDGE.md §16/§19 — no RolandTR808/909 sample bank).
+//
+//   FX — ONE automated arc, a different parameter than the last three
+//   Fridays (lpq, distortion, delay-feedback): the lead's room/reverb send
+//   grows from near-dry to wet across the whole 12 cycles, a slow drift
+//   toward dissolving into the reverb tail rather than a filter or
+//   distortion motion. lpf/lpq/distort on the lead stay fixed (lpq at 5,
+//   under the ~8 whine ceiling from MUSIC-QC-LOOP.md's failure #5).
+//
+// TEMPO: setcpm(32) with a kick*4-slot grid -> BPM = cpm * beats/cycle =
+// 32*4 = 128, real acid-house tempo (MUSIC-QC-LOOP.md's 120-130 range).
+// CYCLES: 12 (3 full 1-2-3-4 rounds). 12*60/32 = 22.5s.
+// ============================================================================
+
+setcpm(32)
+let CYCLES = 12
+
+// drum grids — plain acid-house four-on-the-floor, no alternation (that was
+// 11-27's device). Kick drives the bass-only sidechain below.
+let kickGrid = "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+let hatGrid  = "~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~"
+
+// kick — synthesised (MUSIC-KNOWLEDGE.md §19), not a sample bank: a sine
+// with a fast pitch drop plus a short noise click, tuned to Eb1, this
+// track's tonic. Ducks the bass's orbit only (see header).
+let kick = stack(
+  note("eb1").s("sine").struct(kickGrid)
+    .penv(26).pdecay(.04)
+    .attack(.0008).decay(.2).sustain(0).postgain(3.2),
+  s("white").struct(kickGrid)
+    .hpf(1400).lpf(6000).attack(.0005).decay(.013).sustain(0).postgain(1.2),
+)
+  .duckorbit(2).duckattack(.02).duckdepth(.4)
+  .gain(.55)
+
+// hats — high-passed noise, sparse offbeat 8ths. One job: keep the top end
+// moving without filling every step.
+let hats = s("white").struct(hatGrid)
+  .hpf(7500).attack(.001).decay(.028).sustain(0).postgain(1)
+  .pan(.56).gain(.15)
+
+// bass — modal and static (§18): a plain sine sub parked on the tonic, one
+// visit to the pivot under the peak phrase. On the ducked orbit.
+let bass = note("<eb1 eb1 bb1 eb1>")
+  .s("sine")
+  .attack(.02).decay(.13).sustain(.85).release(.15)
+  .lpf(460)
+  .pan(.5)
+  .orbit(2)
+  .gain(.4)
+
+// lead — the pivot/color/pivot/color device described in the header. Carries
+// this file's one automated arc: room send growing from near-dry to wet
+// across the whole clip. Unducked, off orbit 2, on purpose (see header).
+let lead = n(`<
+  [0 ~ ~ 4 ~ ~ 2 ~ ~ 4 ~ ~ 6 ~ ~ ~]
+  [6 ~ ~ 4 ~ ~ 1 ~ ~ 4 ~ ~ 3 ~ ~ ~]
+  [0 ~ 11 ~ 13 ~ 11 ~ ~ 6 ~ ~ 11 ~ ~ ~]
+  [0 ~ ~ ~ ~ ~ ~ ~ 4 ~ ~ ~ ~ -7 ~ ~]
+>`).scale("Eb3:melodic:minor")
+  .sound("sawtooth")
+  .attack(.004).decay(.09).sustain(.05).release(.04)
+  .lpf(1500).lpq(5)
+  .distort(.18)
+  .room(saw.range(.08, .75).slow(CYCLES)).roomsize(6)
+  .pan(.4)
+  .gain(.32)
+
+stack(kick, hats, bass, lead)

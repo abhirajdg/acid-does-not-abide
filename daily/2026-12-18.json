@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "weekday": "Friday",
+  "topic": "acid-freeform",
+  "topic_label": "POLYMETRIC ACID",
+  "pattern_file": "daily/2026-12-18-acid-polymetric.strudel",
+  "cycles": 12,
+  "target_duration_sec": 23,
+  "code_highlight_lines": [
+    "setcpm(32)",
+    ">`).scale(\"Eb3:melodic:minor\")"
+  ]
+}
