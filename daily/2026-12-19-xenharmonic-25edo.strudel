@@ -1,0 +1,183 @@
+// ============================================================================
+// DAILY — 2026-12-19 (Saturday): Xenharmonic tuning experiment — 25EDO
+// ============================================================================
+//
+// THE TUNING: 25 equal divisions of the octave, step = 1200/25 = 48c.
+// Checked against low-limit just ratios the same way every prior Saturday's
+// edo has been graded (5/7/9/11/13/15/16/17/19/22/23/24/29/31/41edo and
+// Bohlen-Pierce, 22 Aug-12 Dec):
+//   degree 8  (384.00c) vs 5/4 (386.31c, maj 3rd)  -> -2.31c (!)
+//   degree 15 (720.00c) vs 3/2 (701.96c, 5th)       -> +18.04c sharp
+//   degree 10 (480.00c) vs 4/3 (498.04c, 4th)       -> -18.04c flat (mirror)
+//   degree 6  (288.00c) vs 6/5 (315.64c, min 3rd)   -> -27.64c flat
+//   degree 7  (336.00c) vs 6/5 (315.64c, min 3rd)   -> +20.36c sharp
+// -2.31 cents is the tightest fit any interval has landed on across every
+// Saturday this project has run so far — nearer to just than even 29edo's
+// 4th/5th pair (+/-1.49c was closer still, but that was the ONLY accurate
+// thing 29edo had; here the headline interval is the opposite kind of
+// anchor, the 3rd, not the 5th/4th). The minor 3rd meanwhile falls in a
+// genuine dead zone (nearest neighbors +/-20-28c off, no good fit either
+// side) — so 25edo splits thirds into one nearly pure and one genuinely
+// bad, where recent weeks (29edo, 7edo) split them into two mutually-
+// ambiguous "blue" colors instead. And the 5th, usually this lane's most
+// reliable anchor, is for once the LESS accurate interval (+18c, the same
+// rough size of error as 10edo's infamous missing 5th, just one direction).
+// Historically, this near-pure major-3rd / stretched-5th combination is
+// 1/4-comma meantone's signature (the dominant tuning for European
+// keyboard/choral music before 12-tone equal temperament) — 25edo is
+// widely documented as one of the closest equal divisions to that
+// historical system. So unlike every prior Saturday, which leaned into
+// something that doesn't quite work, this week's distinctive feature is
+// a division of the octave that sounds MORE consonant than 12-tET in one
+// specific way — a reversal of the lane's usual thesis.
+// Honest caveat: 25 = 5x5, so the even-fives subset (degrees 0,5,10,15,20)
+// reproduces 5edo's own interval set exactly (already this project's
+// 21 Nov Saturday) — but the headline interval here, degree 8, is NOT a
+// multiple of 5, so it isn't covered by that overlap; it's the genuinely
+// new color this week.
+//
+// ARRANGEMENT: because the 3rd is this accurate, a real sustained TRIAD
+// (0, 8, 15 — root, near-pure major 3rd, stretched 5th) can actually fuse
+// into one consonant chord, which no prior Saturday's interval set could
+// support (they all had wolf/ambiguous anchors, so the drones stayed
+// dyads at most). First chord drone in this lane. Per MUSIC-KNOWLEDGE.md
+// §2, the three voices use the SAME waveform (sine) on purpose — blend,
+// not contrast — the opposite choice from 7edo (different pure/soft
+// waveforms specifically to keep two notes distinguishable) and from
+// 29edo (a single static pedal, no second voice to blend or contrast
+// against at all). The chord is spread in the stereo field instead
+// (root left, 3rd center, 5th right) for width, since timbre no longer
+// does the job of keeping the voices apart. The lead dwells on the dead-
+// zone minor-3rd color (6/7) as its tension material, resolving onto the
+// chord's own pure 3rd (8) and 5th (15) — pure chord underneath, impure
+// color above it, the reverse of 29edo's impure-pedal/exploring-lead
+// shape.
+//
+// NO DRUM KIT (checked deliberately, not by default): this is a chord/
+// consonance study, not a groove — same reasoning the last three
+// Saturdays (29edo, 7edo, 9edo) already applied, Friday being this
+// project's actual dance-floor slot.
+//
+// TIMBRE (MUSIC-KNOWLEDGE.md §2.5 — synth basics, no gm_* samples): drone
+// triad on `sine` (§1 pure/soft), all three voices identical so they fuse.
+// Lead on `sawtooth` (§1 sharp/abrasive) — a texture this Saturday lane
+// hasn't used yet (7edo: supersaw, 29edo: square) — deliberately
+// CONTRASTED (§2) against the blended sine chord, carrying the tension
+// color the chord itself can't.
+//
+// AUTOMATION: the chord's three voices share one slow lpf-opening sweep
+// (filter bloom, all three together) plus staggered attack times (root
+// first, 3rd second, 5th last) so the triad arrives gradually rather than
+// all at once — a different automation target than either recent week
+// (7edo: gain swell on one drone note; 29edo: no drone automation at
+// all). The lead gets its own independent lpf sweep plus a slow pan
+// drift, same convention as prior weeks, over the real phrase, never a
+// substitute for one. No distortion — consonance, not edge, is the point
+// this week, same reasoning as the last two Saturdays.
+//
+// MELODY (absolute 25edo scale-step indices; octave = +25 steps):
+//   demo (bar 1):         0 ~ 6 ~ 7 ~ 8 ~          (tonic into the dead-
+//                                                   zone color pair,
+//                                                   resolving up onto the
+//                                                   near-pure 3rd)
+//   A, call (bar 2):      0 ~ 8 ~ 15 ~ 0 ~          (tonic-3rd-5th-tonic:
+//                                                   the triad, arpeggiated
+//                                                   plainly)
+//   B, response (bar 3):  15 ~ 7 ~ 6 ~ 8 ~          (5th descending through
+//                                                   the color pair, closing
+//                                                   on the pure 3rd, not
+//                                                   home)
+//   C, retrograde of A, exact reverse (bar 4):      ~ 0 ~ 15 ~ 8 ~ 0
+//   D, peak, +1 octave (bar 5):                     25 ~ 33 ~ 32 ~ 33 25
+//                                                   (33=25+8 pure 3rd up,
+//                                                   32=25+7 color up — same
+//                                                   pairing restated an
+//                                                   octave up)
+//   E, the inversion (bar 6):                       19 ~ 18 ~ 19 ~ 15 ~
+//                                                   (19=25-6, 18=25-7: the
+//                                                   octave-complement of
+//                                                   the color pair, closing
+//                                                   on the stretched 5th)
+//   A' = A transposed up a 5th (bar 7):              15 ~ 23 ~ 30 ~ 15 ~
+//   C' = retrograde of A' (bar 8):                   ~ 15 ~ 30 ~ 23 ~ 15
+//   D', release (bar 9):                             33 ~ 19 ~ 7 ~ 6 ~
+//                                                   (descends from the
+//                                                   octave-up pure 3rd
+//                                                   through the inversion
+//                                                   back to the raw color
+//                                                   pair, unresolved)
+//   resolve (bar 10):                                0 ~ ~ ~ ~ ~ ~ ~
+//                                                   (lead lands on the
+//                                                   chord's own root, for
+//                                                   the first time all
+//                                                   piece)
+// 0, 8, and 15 (tonic, 3rd, 5th) are this tuning's structural anchors —
+// everything else leaps from or returns to one of them.
+//
+// CYCLES: 10. setcpm(30) -> 10*60/30 = 20s. Not genre-tempo bound (no
+// dance pulse here), so the usual acid/techno/psytrance BPM check doesn't
+// apply — matches the last several Saturdays' same reasoning.
+// ============================================================================
+
+setcpm(30)
+let CYCLES = 10
+
+// DRONE — a real sustained TRIAD (0, 8, 15), all three voices on the SAME
+// waveform so they fuse into one chord rather than stay distinguishable
+// (MUSIC-KNOWLEDGE.md §2 blend, used deliberately this week — the opposite
+// choice from the last two Saturdays' dyad drones). Spread across the
+// stereo field for width instead, and staggered attacks so the chord
+// blooms in rather than arriving all at once.
+let droneFilter = sine.range(800, 2600).slow(CYCLES)
+
+let droneRoot = i("0").xen("25edo")
+  .sound("sine")
+  .attack(1).decay(1).sustain(1).release(4)
+  .lpf(droneFilter)
+  .room(.6)
+  .gain(.22)
+  .pan(.15)
+  .slow(CYCLES)
+
+let droneThird = i("8").xen("25edo")
+  .sound("sine")
+  .attack(2.5).decay(1).sustain(1).release(4)
+  .lpf(droneFilter)
+  .room(.6)
+  .gain(.22)
+  .pan(.5)
+  .slow(CYCLES)
+
+let droneFifth = i("15").xen("25edo")
+  .sound("sine")
+  .attack(4).decay(1).sustain(1).release(4)
+  .lpf(droneFilter)
+  .room(.6)
+  .gain(.2)
+  .pan(.85)
+  .slow(CYCLES)
+
+// LEAD — the phrase-development voice (see MELODY above). sawtooth:
+// sharp/abrasive (§1), deliberately contrasted against the blended sine
+// chord, carrying the dead-zone minor-3rd tension the chord can't.
+let lead = i(`<
+  [0 ~ 6 ~ 7 ~ 8 ~]
+  [0 ~ 8 ~ 15 ~ 0 ~]
+  [15 ~ 7 ~ 6 ~ 8 ~]
+  [~ 0 ~ 15 ~ 8 ~ 0]
+  [25 ~ 33 ~ 32 ~ 33 25]
+  [19 ~ 18 ~ 19 ~ 15 ~]
+  [15 ~ 23 ~ 30 ~ 15 ~]
+  [~ 15 ~ 30 ~ 23 ~ 15]
+  [33 ~ 19 ~ 7 ~ 6 ~]
+  [0 ~ ~ ~ ~ ~ ~ ~]
+>`).xen("25edo")
+  .sound("sawtooth")
+  .attack(.03).decay(.35).sustain(.3).release(.6)
+  .lpf(sine.range(500, 2100).slow(CYCLES))
+  .lpq(3)
+  .room(.35)
+  .pan(sine.range(.3, .7).slow(6))
+  .gain(.32)
+
+stack(droneRoot, droneThird, droneFifth, lead)
