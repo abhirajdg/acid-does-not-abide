@@ -1,0 +1,128 @@
+// ============================================================================
+// DAILY — 2026-12-20 (Sunday): Wildcard — Dorian's interval pattern is itself
+// a palindrome, so the piece's whole FORM is built as one too
+// ============================================================================
+//
+// WHY THIS, SPECIFICALLY (checked against the last two Sundays before
+// writing a note): 12-06 and 12-13 both built a piece from TWO VOICES
+// reading the same degree-index phrase through two different pitch
+// systems, splitting apart where the systems disagreed. That device has
+// now run twice in a row — doing it a third time would be exactly the
+// "reuse by default" failure MUSIC-KNOWLEDGE.md's 29 Aug entry warns
+// against, even though each prior use was individually justified. This
+// piece is a genuinely different shape: ONE voice, ONE scale, and the
+// thing doing the structural work is the FORM, not a second voice.
+//
+// THE REAL COINCIDENCE: every diatonic mode's interval pattern is a
+// rotation of the major scale's [2 2 1 2 2 2 1] step sequence. Checked by
+// hand for Dorian specifically (rotate the major pattern to start after
+// the first whole-tone pair): [2 1 2 2 2 1 2]. Read that sequence forwards
+// or backwards — 2,1,2,2,2,1,2 — and it's identical either way. Dorian is
+// the one diatonic mode whose own interval pattern is a literal palindrome
+// (checked against the other six rotations: none of them match reversed).
+// This week has used phrase-level retrograde constantly (every raga/math
+// day's required jazz-improv device); this piece takes retrograde up one
+// level, from a single phrase to the piece's entire 7-bar form, because
+// the scale underneath it already has that symmetry built in — content
+// and structure making the same point, not just content set inside an
+// arbitrary structure.
+//
+// THE FORM: 7 bars (one per Dorian scale degree, a second real tie-in,
+// not forced — Dorian has exactly 7 notes and this piece has exactly 7
+// bars). Bars are built so the FULL 56-step sequence is a true
+// palindrome end to end (step p equals step 57-p for every p), not just
+// a phrase mirrored once:
+//   bar1 (A — call, rising arpeggiated 7th-chord shape, stacked thirds in
+//         scale-degree terms):                0 ~ 2 ~ 4 ~ 6 ~
+//   bar2 (B — response, the EXACT retrograde of bar1, token for token):
+//                                              ~ 6 ~ 4 ~ 2 ~ 0
+//   bar3 (C — peak, bar1's shape restated a full octave up):
+//                                              7 ~ 9 ~ 11 ~ 13 ~
+//   bar4 (CENTER — the piece's structural midpoint, and a palindrome
+//         IN ITSELF: position 1=8, 2=7, 3=6, 4=5 all mirror; it's the one
+//         bar that doesn't need a partner because it IS its own mirror):
+//                                              0 2 ~ 5 5 ~ 2 0
+//   bar5 = reverse(bar3), required for the whole form to mirror at bar4:
+//                                              ~ 13 ~ 11 ~ 9 ~ 7
+//   bar6 = reverse(bar2) — which, because bar2 was already reverse(bar1),
+//         lands back on bar1's own content exactly (a second-order check
+//         this form is consistent, not a coincidence planted by hand):
+//                                              0 ~ 2 ~ 4 ~ 6 ~
+//   bar7 = reverse(bar1) — by the same logic, lands on bar2's content:
+//                                              ~ 6 ~ 4 ~ 2 ~ 0
+// <bar1 bar2 bar3 bar4 bar5 bar6 bar7>, one pass, 7 cycles — no repeat of
+// the rotation needed; the piece's own shape already closes the loop by
+// construction, restating bar1/bar2's material as it returns.
+//
+// JAZZ-IMPROV DEVICE: retrograde, same device this week's other days used
+// at phrase level, applied here at the level of the whole form — real
+// motif-and-variation too, since bar3/bar5 and bar1/bar2/bar6/bar7 are all
+// derived from one shape, never re-invented.
+//
+// INSTRUMENTATION (MUSIC-KNOWLEDGE.md §2.5 — synth basics, no gm_* samples,
+// since this is a theory/structure piece): lead on SQUARE — fresh for this
+// Sunday lane specifically (the last two Sundays used triangle+supersaw and
+// triangle+sawtooth; square hasn't carried lead duty on a Sunday yet).
+// Drone is the one deliberately UNCHANGING layer: plain sine tanpura on
+// tonic+fifth (E3+B3), held the entire piece with no automation on it at
+// all — the one thing in the arrangement that does NOT move while
+// everything else travels out and back, which is the honest choice for a
+// palindrome: the fixed point the form returns to has to actually stay
+// fixed, not just end up back where it started.
+//
+// AUTOMATION: the lead's lowpass cutoff is a literal PER-CYCLE PALINDROME
+// (600, 1000, 1500, 2200, 1500, 1000, 600 — write it out and read it
+// backwards, it's the same list), rather than a sine/saw LFO — an LFO
+// sweep wouldn't actually peak at cycle 4 the way this piece's form does,
+// so an explicit, checkable step list is the honest match for what's
+// actually happening structurally, not a decorative approximation of it.
+//
+// PERCUSSION CHECK (MUSIC-QC-LOOP.md, asked explicitly): no drum layer.
+// This is a single-scale structural study, not a dance genre or a metered
+// raga performance form — nothing here calls for a pulse, the same
+// reasoning this week's Tuesday/Thursday/Saturday (all non-Friday days)
+// independently reached.
+//
+// TEMPO: no genre/BPM mandate (no drum layer to check a BPM against), same
+// as every non-Friday day this week. setcpm(21). CYCLES = 7 (one full pass
+// of the 7-bar palindrome form — the form itself is the repeat, so there's
+// no second rotation to run). 7 * 60 / 21 = 20.0s.
+// ============================================================================
+
+setcpm(21)
+let CYCLES = 7 // 7 * 60 / 21 = 20.0s; one full pass of the 7-bar palindrome form
+
+// THE FORM — see above. Read bars 5/6/7 against 3/2/1 to check the mirror
+// by eye: each is the exact token-for-token reverse of its partner.
+let PHRASE = `<
+  [0 ~ 2 ~ 4 ~ 6 ~]
+  [~ 6 ~ 4 ~ 2 ~ 0]
+  [7 ~ 9 ~ 11 ~ 13 ~]
+  [0 2 ~ 5 5 ~ 2 0]
+  [~ 13 ~ 11 ~ 9 ~ 7]
+  [0 ~ 2 ~ 4 ~ 6 ~]
+  [~ 6 ~ 4 ~ 2 ~ 0]
+>`
+
+stack(
+  // DRONE — tonic + fifth tanpura (E3+B3), deliberately the one static,
+  // unautomated layer. See ARRANGEMENT above for why it has to stay fixed.
+  note("[e3,b3]")
+    .sound("sine")
+    .attack(2).release(3)
+    .gain(.2)
+    .room(3.5),
+
+  // LEAD — the palindrome form itself, see THE FORM above. Square,
+  // fresh timbre for this Sunday lane. lpf is a literal per-cycle
+  // palindrome list, not an LFO — see AUTOMATION above.
+  n(PHRASE)
+    .scale("E4:dorian")
+    .sound("square")
+    .attack(.015).decay(.25).sustain(.2).release(.3)
+    .lpf("<600 1000 1500 2200 1500 1000 600>")
+    .lpq(3)
+    .pan(.5)
+    .gain(.36)
+    .room(1.4)
+)
