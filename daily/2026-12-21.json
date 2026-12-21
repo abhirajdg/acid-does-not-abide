@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-21",
+  "weekday": "Monday",
+  "topic": "hindustani-raga",
+  "topic_label": "RAGA POORVI",
+  "pattern_file": "daily/2026-12-21-hindustani-poorvi.strudel",
+  "cycles": 16,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["note(\"<b2 f#3>/4\")", ".room(\"<[2 2 2 2 5.5 2 2 2] [2 2 2 2 2 2 2 2] [2 2 2 5.5 2 2 2 2] [2 2 2 2 2 2 2 2]>\")"]
+}

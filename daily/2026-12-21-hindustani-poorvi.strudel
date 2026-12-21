@@ -1,0 +1,113 @@
+// ============================================================================
+// DAILY — 2026-12-21 (Monday): Hindustani raga of the day — RAGA POORVI
+// ============================================================================
+// Weekly rotation slot: Monday = one of the 10 parent thaats, lap two's eighth
+// stop, continuing the order (Kalyan 08-24/11-02, Bhairavi 08-31/11-09, Khamaj
+// 09-07/11-16, Bhairav 09-14/11-23, Kafi 09-21/11-30, Todi 09-28/12-07, Marwa
+// 10-05/12-14 -> POORVI next, last seen lap one 10-12). See ARRANGEMENT below
+// for what's a fresh decision this time, not a repost of 10-12's Poorvi file
+// or 12-14's Marwa file (the nearest prior Monday).
+//
+// THEORY NOTES: Poorvi's swaras S r G M# P d N — komal Re, tivra Ma, komal
+// Dha, rest shuddh — semitone offsets unchanged from 10-12's derivation,
+// reused rather than re-derived: 0, 1, 4, 6, 7, 8, 11. No verified tonaljs
+// scale name exists for this set (10-12 confirmed it absent, itself reusing
+// 09-28 Todi's direct check against tonaljs's own scale-type source) — still
+// written as explicit note-letter mini-notation, per the fallback rule.
+//   -> tonic kept at B — per-raga tonic continuity (10-12's own choice for
+//      this raga), unchanged.
+//   -> note names at tonic B4: S=b4(0) r=c5(1) G=d#5(4)[vadi] M#=f5(6)
+//      P=f#5(7) d=g5(8) N=a#5(11)[samvadi] S'=b5(12)
+//   -> Pa has "alpatva" (scarcity) — touched briefly, mostly in descent,
+//      never a resting tone; Sa and vadi Ga are the real points of rest
+//      (same fact 10-12 established). Pa appears once here, in descent.
+//
+// ARRANGEMENT — a fresh set of choices from both 10-12 (sine drone on tonic+
+// Pa; sawtooth lead, static lpf/lpq, gain/room stepped PER PHRASE to spotlight
+// the two phrases containing Pa) and 12-14 Marwa (triangle drone retuned off
+// the fifth; sine lead with penv/pdecay meend glides; pan drift automation):
+//   - THE SIGNATURE DEVICE THIS TIME is tivra Ma's own brightness, not Pa's
+//     scarcity — Poorvi's tivra Ma (together with komal Dha) is its most
+//     identifying color against the other ragas sharing this swara set
+//     (Shree, Basant, Puriya Dhanashree). A per-NOTE room-send spike fires
+//     only on the two tivra Ma hits in the whole pattern (phrase A, phrase
+//     C's retrograde) — a "glow" every time that specific swara sounds, built
+//     from the same `.room()` control 10-12 used, but aimed at a single note
+//     instead of spotlighting whole phrases, and for a different note (M#,
+//     not the Pa-bearing phrases). This is automation with something specific
+//     to modulate, not a continuous sweep.
+//   - LEAD TIMBRE: SQUARE — not sawtooth (10-12), not sine (12-14 Marwa).
+//     Square's hollow, nasal harmonic content suits tivra Ma's piercing,
+//     searching character better than either. Attack/decay kept short and
+//     plucked (not the slow swell 10-12 used), so the note itself is already
+//     bright — the room spike on M# adds space, not more brightness, to that
+//     brightness. A static lpf tames the square's upper harmonics generally;
+//     it does NOT sweep, so it isn't doing the "automation" job here — that's
+//     the room send, deliberately.
+//   - DRONE: tonic + Pa (b2/f#3) — kept as the standard tanpura tuning, NOT
+//     retuned the way Marwa's was, because Pa remains real (if rare) in
+//     Poorvi's vocabulary, same reasoning 10-12 gave. Voiced on SUPERSAW this
+//     time (not sine/10-12, not triangle/12-14) with light unison and a low
+//     static lpf — the slight chorus/beat imitates a tanpura's jawari buzz
+//     rather than a pure tone, a genuinely different texture for the same
+//     tuning decision.
+//   - No pan drift, no filter sweep, no per-phrase gain/room step — all three
+//     already used across the last several raga Mondays; the one automated
+//     parameter here is the per-note room spike described above.
+//
+// MELODY — four alternating phrases, 8 steps each (note names, fresh phrases,
+// not 10-12's six-step set):
+//   A (CALL — Sa leaps a third to vadi Ga, a step up into tivra Ma, then a
+//      fourth down into komal Re, left open):
+//        S ~ G ~ M# ~ r ~   ->  b4 ~ d#5 ~ f5 ~ c5 ~
+//   B (CLIMAX — vadi Ga leaps a minor sixth to the octave, holds, then the
+//      one Pa touch of the whole file on the way down — alpatva, descent
+//      only — resolving on samvadi Ni; tension -> release):
+//        G ~ S' ~ P d ~ N   ->  d#5 ~ b5 ~ f#5 g5 ~ a#5
+//   C (retrograde of A, the required jazz-improv device — literal reversal,
+//      closing on Sa, a real resting tone here):
+//        ~ r ~ M# ~ G ~ S   ->  ~ c5 ~ f5 ~ d#5 ~ b4
+//   D (CODA — vadi/samvadi call-and-response, a fifth leap each way, then a
+//      rest before resolving to Sa):
+//        G ~ N ~ P ~ ~ S    ->  d#5 ~ a#5 ~ f#5 ~ ~ b4
+//   rotation <A B C D> over 16 cycles (4 full statements).
+//
+// PERCUSSION CHECK (MUSIC-QC-LOOP.md's standing question, asked explicitly
+// every time): this is a short alap-style exposition over a drone, same shape
+// every raga Monday so far has correctly used. Poorvi is a serious sandhi-
+// prakash (twilight) raga with no light-classical dance-tala register the way
+// Khamaj's keherwa has — no drum layer, decided explicitly, not defaulted.
+//
+// This is a DAILY quick clip, not a flagship set — one continuous pattern.
+// setcpm(48) * 16 cycles = 20s (60/48 = 1.25s/cycle).
+// ============================================================================
+
+setcpm(48)
+let CYCLES = 16
+
+stack(
+  // DRONE — tanpura convention: tonic + fifth (S, P). Supersaw with light
+  // unison/detune and a low static lpf for a jawari-buzz character, distinct
+  // from 10-12's plain sine and 12-14's triangle for the same tuning choice.
+  note("<b2 f#3>/4")
+    .sound("supersaw")
+    .unison(3)
+    .detune(.1)
+    .lpf(500)
+    .gain(.2)
+    .room(4)
+    .attack(2).release(3),
+
+  // MELODY — four alternating phrases, see MELODY notes above. Square lead,
+  // short plucked envelope (bright and nasal on its own). The room send
+  // spikes only on tivra Ma (M#) hits — phrase A step 5, phrase C step 4 —
+  // the "glow" automation described in ARRANGEMENT above; every other step
+  // sits at a plain ambient room level.
+  note("<[b4 ~ d#5 ~ f5 ~ c5 ~] [d#5 ~ b5 ~ f#5 g5 ~ a#5] [~ c5 ~ f5 ~ d#5 ~ b4] [d#5 ~ a#5 ~ f#5 ~ ~ b4]>")
+    .sound("square")
+    .attack(.015).decay(.18).sustain(.25).release(.25)
+    .lpf(2600) // static — tames the square generally, does not sweep
+    .room("<[2 2 2 2 5.5 2 2 2] [2 2 2 2 2 2 2 2] [2 2 2 5.5 2 2 2 2] [2 2 2 2 2 2 2 2]>")
+    .gain(.42)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+)
