@@ -1,0 +1,181 @@
+// ============================================================================
+// DAILY — 2026-12-22 (Tuesday) — Carnatic melakarta math
+// Melakarta #45: Shubhapantuvarali
+// ============================================================================
+//
+// THE NUMBERING SYSTEM (same chakra/position scheme every Tuesday this
+// project has used): chakra = ceil(N/6), position = N - 6*(chakra-1).
+// For N=45: chakra = ceil(45/6) = 8 -> chakra > 6 means PRATI Ma (M2).
+// Ri-Ga combo index = ((chakra-1) mod 6)+1 = ((7) mod 6)+1 = 2 -> combo #2
+// = R1 G2. position = 45 - 6*7 = 3 -> Dha-Ni combo #3 of its own 6-combo
+// cycle (1=D1N1 2=D1N2 3=D1N3 4=D2N2 5=D2N3 6=D3N3) -> D1 N3.
+// melakarta 45 = S R1 G2 M2 P D1 N3. Semitones (S=0 R1=1 R2/G1=2 R3/G2=3
+// G3=4 M1=5 M2=6 P=7 D1=8 D2/N1=9 D3/N2=10 N3=11): 0 1 3 6 7 8 11.
+//
+// KATAPAYADI CROSS-CHECK: "Shubhapantuvarali" -> first two consonant sounds
+// "shu" and "bha". Katapayadi table (this project's own, established across
+// 10-13/11-03/11-10/11-17/11-24/12-01/12-08/12-15's files): shu -> row 5
+// (nga/nna/ma/sha, confirmed 12-15), bha -> row 4 (gha/dha/bha/va, confirmed
+// 11-10/11-17). Digits in name order (5, 4) -> REVERSE to get the melakarta
+// number: 45. Matches the chakra/position math above independently.
+//
+// THE HINDUSTANI BRIDGE — not a decorative aside, the actual reason this
+// melakarta was picked over any other unused number: computed independently
+// from DAILY-PIPELINE.md's own 10-thaat table, Hindustani Todi (S r g M# P
+// d N, komal Re/Ga/Dha + tivra Ma) gives semitones 0 1 3 6 7 8 11 — the
+// EXACT SAME SET as melakarta 45 above. Two systems, built from unrelated
+// combinatorics (katapayadi/chakra numbering vs. komal/tivra swara naming),
+// landing on one scale. That identity, not just "an exotic scale," is what
+// today's whole arrangement makes audible — see ARRANGEMENT below. (Scale-
+// family check, same discipline as every prior melakarta Tuesday: [0,1,3,6,
+// 7,8,11] does not match double-harmonic-major/Bhairav's [0,1,4,5,7,8,11]
+// (R/G land one semitone lower here) or Hungarian minor's [0,2,3,6,7,8,11]
+// (R lands a half-step higher there) — it's genuinely the Todi/Subhapantu-
+// varali set and nothing more common, so degrees map to MIDI explicitly
+// below rather than through a guessed .scale() name.)
+//
+// THE ACTUAL CHARACTER: two augmented-second gaps sit immediately either
+// side of Pa — G2->M2 (3->6) lands just BELOW Pa, D1->N3 (8->11) starts
+// just ABOVE it. A's leap (below) and B's walk (above) below are built to
+// put exactly this on either side of the fifth.
+//
+// THE MATH DRIVING TODAY'S PATTERN:
+//   - chakra (8) -> CYCLES = 8: two full passes of a four-phrase A/B/C/D
+//     rotation (4 x 2), the cycle count itself drawn from the raga's own
+//     chakra number.
+//   - position (3) + katapayadi's "bha" digit (4) -> euclid(3,4) on the
+//     leap voice only (see ARRANGEMENT) — a fresh pairing for this slot,
+//     distinct from 12-15's (3,5) and 12-08's (6,12).
+//   - digit sum of 45 (4+5=9) -> the leap voice's filter-sweep LFO period,
+//     9 cycles.
+//   - ones digit of 45 (5) -> the step voice's delay-time subdivision, 1/5.
+//
+// ARRANGEMENT — compared against 12-15's Kamavardhani (the most recent
+// prior Tuesday, a single lead voice with a rotating 3-way drone): today's
+// actual distinctive feature is a CROSS-SYSTEM scale identity, not a single
+// raga's internal symmetry, so the device changes to match — two lead
+// voices in dialogue (MUSIC-KNOWLEDGE.md §2 hocket, directly justified here
+// by the topic itself: "two systems, one scale" IS a two-voices-in-dialogue
+// premise, not a default percussion-style filler). Phrases A and C (the
+// "leap" voice) leap OVER both augmented-second gaps without touching the
+// note inside them; phrases B and D (the "step" voice) walk THROUGH the
+// same gaps stepwise, landing on the exact notes A skipped. One voice per
+// phrase-slot, true hocket at the phrase level: voice1 sounds only on
+// cycles 1/3/5/7, voice2 only on 2/4/6/8 — they never overlap, so there is
+// no need for a third drone-rotation device layered on top; the drone
+// below stays a single, UNCHANGING tanpura S+P the whole 8 cycles
+// (deliberately NOT rotated, unlike 12-15/12-08) because the duality this
+// week lives in the two lead voices, and a rotating drone on top would be
+// a second duality diluting the real one. Timbres: square (sharp/abrasive,
+// MUSIC-KNOWLEDGE.md §1 "power, intensity") for the leap voice's punchy
+// pluck, supersaw (richer, more legato-friendly) for the step voice's
+// smoother walk — contrast per §2, synth-basics per §2.5, no gm_sitar/
+// gm_voice_oohs. No percussion: a melakarta exposition over a drone has no
+// metric pulse (MUSIC-QC-LOOP.md's autopilot-percussion lesson), and here
+// doubly so — the hocket's own silences ARE the rhythmic interest; filling
+// them with a kick/hat grid would be exactly the 09-09 mistake (filling a
+// hocket's gaps from a different register) repeated in a new shape.
+//
+// PITCH MAPPING — SHUBHAPANTUVARALI holds the raga's own semitone offsets,
+// toMidi(d) wraps octaves and looks the degree up, .withValue(toMidi)
+// rewrites each degree-number pattern into real pitches.
+//
+// MELODY — four phrases, real leaps throughout:
+//   A (call, leap voice): 0 2 4 6 (S G2 P N3) — G2->P (a major third) leaps
+//     clean over M2, the lower gap's own note; P->N3 (another major third)
+//     leaps clean over D1, the upper gap's own note. Both gaps jumped, not
+//     touched.
+//   B (response, step voice, picks up from A's landing register): 4 5 6 7
+//     (P D1 N3 S') — walks stepwise through the exact notes A skipped (D1,
+//     then N3 to the octave), ending on S' — the gap-walk answering the
+//     gap-leap.
+//   C (drop, tension->release, leap voice): 7 4 1 -1 (S' P R1 N3-below) —
+//     a falling fifth, then a leap past both gaps down to R1, then a step
+//     below the tonic, left hanging unresolved.
+//   D (motif-and-variation, step voice, resolves C's hang): -1 0 2 0 (N3-
+//     below S G2 S) — resolves the dangling leading tone up to S, touches
+//     the lower gap's own G2 (which A deliberately skipped), returns home.
+//
+// CYCLES = 8 (chakra number): A C A C (leap voice, cycles 1/3/5/7) and
+// B D B D (step voice, cycles 2/4/6/8), true phrase-level hocket. setcpm(24)
+// -> 8 * 60/24 = 20.0s. No tala implied (no drum layer to check a genre BPM
+// against) — cpm here just paces the phrases for legibility.
+// ============================================================================
+
+setcpm(24)
+let CYCLES = 8 // 8 * 60/24 = 20.0s; chakra (8) = cycle count, two A/B/C/D passes
+
+// Melakarta 45 (Shubhapantuvarali) = Hindustani Todi's semitone set, see
+// THE HINDUSTANI BRIDGE above. No named Western scale matches it, so
+// degrees map to MIDI explicitly instead of through .scale().
+const SHUBHAPANTUVARALI = [0, 1, 3, 6, 7, 8, 11]
+const TONIC = 67 // G4 — lead voices' home octave; drone sits below it
+const toMidi = (d) => {
+  const oct = Math.floor(d / 7)
+  const idx = ((d % 7) + 7) % 7
+  return TONIC + 12 * oct + SHUBHAPANTUVARALI[idx]
+}
+
+stack(
+  // DRONE — plain tanpura fifth (S+P), unchanging for all 8 cycles — see
+  // ARRANGEMENT above for why it does NOT rotate this week. Plain sine
+  // (MUSIC-KNOWLEDGE.md §2.5), slow attack/release.
+  note("[g2,d3]")
+    .sound("sine")
+    .gain(.24)
+    .attack(2.5).release(3.0)
+    .room(4.5),
+
+  // LEAP VOICE — phrases A/C, see MELODY above. Leaps clean over both
+  // augmented-second gaps without touching the note inside them.
+  // euclid(3,4): position (3) + katapayadi "bha" digit (4) — see THE MATH
+  // above. Square (sharp/abrasive per MUSIC-KNOWLEDGE §1), fast attack,
+  // punchy and dry — deliberate contrast with the step voice's wetter,
+  // more legato texture below.
+  note(`<
+    0 2 4 6
+    ~
+    7 4 1 -1
+    ~
+    0 2 4 6
+    ~
+    7 4 1 -1
+    ~
+  >`)
+    .withValue(toMidi)
+    .euclid(3, 4)
+    .sound("square")
+    .attack(.01).decay(.12).sustain(.1).release(.15)
+    .lpf(sine.range(400, 2600).slow(9)) // digit sum (4+5=9) -> sweep period
+    .lpq(5)
+    .rarely(x => x.add(note(12))) // improv hook: occasional upper-octave flash
+    .gain(.42)
+    .pan(.3)
+    .room(1.6),
+
+  // STEP VOICE — phrases B/D, see MELODY above. Walks stepwise through the
+  // exact notes the leap voice skips. Supersaw, slower attack/longer
+  // release than the leap voice for a smoother, more legato/vocal walk
+  // through the gaps — synth-basic per MUSIC-KNOWLEDGE §2.5, no gm_* samples.
+  note(`<
+    ~
+    4 5 6 7
+    ~
+    -1 0 2 0
+    ~
+    4 5 6 7
+    ~
+    -1 0 2 0
+  >`)
+    .withValue(toMidi)
+    .sound("supersaw")
+    .attack(.05).decay(.15).sustain(.2).release(.35)
+    .lpf(2000)
+    .sometimes(x => x.penv(-2).pdecay(.085)) // improv hook: occasional meend-ish slide into a step
+    .gain(.4)
+    .pan(.7)
+    .room(2.5)
+    .delay(.2)
+    .delaytime(1/5) // ones digit of 45 -> a fifth-note delay subdivision
+    .delayfeedback(.22)
+)
