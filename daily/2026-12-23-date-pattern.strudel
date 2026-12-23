@@ -1,0 +1,110 @@
+// ============================================================================
+// DAILY — 2026-12-23 (Wednesday): Today's date as pattern
+// ============================================================================
+// Weekly rotation slot: the calendar date itself drives the pattern. Today
+// (IST) is 2026-12-23 -- day 23, month 12 (December), year 2026.
+//
+// THE DERIVATION (this is the whole point of the day):
+//   Recent Wednesdays related day and month through divisibility: shared
+//   divisor-list SHAPE (12-16: 16's pure-doubling chain vs. 12's irregular
+//   six-term list), a Pythagorean identity built on their shared GCD (12-09:
+//   gcd(9,12)=3 scales (3,4,5) up to (9,12,15)). Today's pair asks a
+//   completely different kind of question of the digits themselves: not how
+//   they divide, but how they look in BASE 2.
+//     DAY   23 = 16+4+2+1   -> binary 10111 (five bits: one 0, four 1s)
+//     MONTH 12 = 8+4        -> binary 01100 (five bits: three 0s, two 1s)
+//   Those five bits, read against the five weighted positions (16 8 4 2 1),
+//   become a literal on/off mask over a five-note leaping shape (scale
+//   degrees 0 2 4 6 8, skipping by thirds): a '1' bit plays its degree, a
+//   '0' bit rests. DAY's mask is almost solid (one gap); MONTH's is mostly
+//   silence (three gaps) -- the digits' own density becomes the phrase's
+//   own density, nothing substituted.
+//
+//   CALL (day's mask, forward): position 1 (bit 0) rests, the rest play --
+//     "0 ~ 4 6 8", tonic-bookended.
+//   RESPONSE (month's mask, forward): only positions 2-3 (bits 1,1) sound --
+//     "0 ~ 2 4 ~ ~ 0" -- the call (day) answered by the month's own, much
+//     sparser, identity -- call-and-response between the two different
+//     source numbers, not one number's material repeated.
+//   RETROGRADE: not a reversed melody -- DAY's actual bit STRING reversed
+//     (10111 -> 11101), reapplied to the same degree positions. That moves
+//     the single rest from position 2 to position 4 and swaps which of
+//     degree-2/degree-6 sounds -- "0 2 4 ~ 8 ~ 0". A literal retrograde of
+//     the source digits, not a cosmetic pitch-reversal trick.
+//   TIGHT: RESPONSE's sounding pitches (2, 4) with every rest removed,
+//     tonic-bookended -- "0 2 4 0" -- motif-and-variation via density, the
+//     same two notes month's mask actually plays.
+//   These four alternate per cycle, anchored on the tonic at both ends --
+//   call-and-response, a true digit-string retrograde, and motif-and-
+//   variation, three real devices from one binary reading, not decoration.
+//
+//   CYCLES = 12 (the month) -- three full passes through the four-phrase
+//   rotation. setcpm(36) x 12 / 60 = 20s.
+//
+// Scale: C# minor -- fresh for this slot (recent Wednesdays used F#, E, C,
+// D, F, B, A, G, Bb minor); the binary-mask contrast is the idea, the key
+// is just where it's sung from.
+//
+// Instrumentation (MUSIC-KNOWLEDGE.md §2.5: theory days use synth basics,
+// not gm_* samples): ONE voice only, `sawtooth` -- harmonically dense enough
+// to build a real wash once echoed. NO separate drone pad this time: instead
+// of the usual tanpura convention, the drone comes from the lead's OWN
+// signal through a long, high-feedback delay (the "Sound on Sound" technique,
+// MUSIC-KNOWLEDGE.md §7, first used 29 Aug 2026 and not since) -- chosen
+// because today's actual subject is digits read forward then reversed, each
+// phrase echoing and half-repeating the last, which is exactly what a
+// self-sustaining feedback delay DOES to a line. A separate static pad would
+// just be a default; building the wash from the same notes the mask just
+// rested on is the honest version of "echo" for this specific topic.
+// delaytime = 1/4 -- the four zero-bits actually present across both masks
+// (one in DAY's, three in MONTH's): the echo subdivision comes from the
+// digits' own silences, not a round number picked for its own sake.
+//
+// AUTOMATION: one filter sweep, period = 6 cycles -- the total count of '1'
+// bits across both numbers' 5-bit masks (four in DAY's 10111, two in
+// MONTH's 01100) -- so the one moving parameter traces how much of today's
+// date is actually "on," not a generic LFO. Two full sweeps across the
+// 12-cycle piece.
+//
+// NO DRUM KIT, deliberately: the bit-masks ARE this piece's rhythm, read
+// straight off today's own digits in base 2 -- a metric kit underneath
+// would just restate a pulse that's already there (MUSIC-QC-LOOP.md's
+// reflexive-percussion note). No euclid() either, for the same reason: the
+// date's digits already have a legible outlet (the mask itself, the sweep
+// period, the delay subdivision) without reaching for a rhythmic device
+// this topic doesn't call for.
+//
+// No strict genre BPM applies -- this is a non-metric digit exposition, not
+// a dance pulse; setcpm(36) just paces the four-phrase rotation for
+// legibility, the same way 12-22's melakarta file noted for its own
+// hocket-paced cpm.
+//
+// This is a DAILY quick clip, not a flagship set -- one continuous pattern,
+// no alap/jor/jhala arc.
+// ============================================================================
+
+setcpm(36)
+let CYCLES = 12 // the month itself -- 12 x 60 / 36 = 20.0s; 3 full passes of 4 phrases
+
+// DAY (23 = 10111b) and MONTH (12 = 01100b), read against bit weights
+// 16 8 4 2 1, masking scale degrees 0 2 4 6 8 (a leaping, skip-by-thirds shape).
+const CALL       = "0 ~ 4 6 8 ~ 0"   // DAY's mask (10111) forward: only position 2 rests
+const RESPONSE   = "0 ~ 2 4 ~ ~ 0"   // MONTH's mask (01100) forward: mostly rest
+const RETROGRADE = "0 2 4 ~ 8 ~ 0"   // DAY's bit STRING reversed (10111 -> 11101)
+const TIGHT      = "0 2 4 0"         // RESPONSE's sounding pitches, rests removed
+const PHRASE = `<[${CALL}] [${RESPONSE}] [${RETROGRADE}] [${TIGHT}]>`
+
+n(PHRASE)
+  .scale("C#:minor")
+  .sound("sawtooth")
+  .attack(.008).decay(.16).sustain(.08).release(.22)
+  .lpf(sine.range(400, 2400).slow(6)) // total '1' bits across both masks (4+2)
+  .lpq(6)
+  .distort(.12)
+  .sometimes(x => x.ply(2)) // improv hook: occasional double-strike, echoing the delay's own repeat
+  .gain(.38)
+  .pan(.5)
+  .delay(.45)
+  .delaytime(1/4)      // total '0' bits across both masks (1+3) -- the drone IS this delay
+  .delayfeedback(.62)  // high feedback: the lead builds its own sustaining wash, no separate pad
+  .room(2.2)
