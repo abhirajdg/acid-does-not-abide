@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-24",
+  "weekday": "Thursday",
+  "topic": "math-sequence",
+  "topic_label": "KAPREKAR 6174",
+  "pattern_file": "daily/2026-12-24-kaprekar-6174.strudel",
+  "cycles": 6,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["$call: n(\"<[4 2 2 1 ~ ~ ~ ~] [2 2 0 2 ~ ~ ~ ~] [0 0 3 1 ~ ~ ~ ~] [6 5 4 3 ~ ~ ~ ~] [1 0 3 0 ~ ~ ~ ~] [1 5 3 2 ~ ~ ~ ~]>\")", ".lpf(\"<341 1067 1340 371 674 1400>\")"]
+}
