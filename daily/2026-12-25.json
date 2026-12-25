@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-25",
+  "weekday": "Friday",
+  "topic": "acid-freeform",
+  "topic_label": "F# ACID SLIDES",
+  "pattern_file": "daily/2026-12-25-acid-303-slides.strudel",
+  "cycles": 12,
+  "target_duration_sec": 23,
+  "code_highlight_lines": [
+    "setcpm(31)",
+    ">`).scale(\"F#3:harmonic:minor\")"
+  ]
+}

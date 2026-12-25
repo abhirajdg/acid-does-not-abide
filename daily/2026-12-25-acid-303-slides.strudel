@@ -1,0 +1,171 @@
+// ============================================================================
+// DAILY — 2026-12-25 (Friday): Acid / psychedelia free jam — 303 slides + a
+// pitch-lift climax, F# harmonic minor
+// ============================================================================
+//
+// Friday is taste-forward, not theory-first (CREATIVE-DIRECTION.md's 10 Sep
+// correction). Checked the last four Fridays before writing this one (their
+// own headers, read this session): 12-18 used Eb melodic minor / a pivot-vs-
+// color spiral arp (pivot every other note) / bass-only moderate duck / a
+// room dry->wet arc. 12-11 used B phrygian dominant / two full-phrase lead
+// voices in call-response / NO sidechain / a delay-feedback swell-and-snap.
+// 12-04 used C whole tone / true note-by-note hocket / a light duckorbit on
+// the acid voice only / a rising lpq arc. 11-27 used F harmonic major / a
+// wobble-bass pairing with a dubstep four-on-the-floor<->half-time
+// alternation / duckorbit / a distortion-drift arc. None of the last seven
+// Fridays' tonics (G D A F C B Eb) land on F#/Gb, and none of their lead
+// devices use a real per-note pitch-envelope slide — today does both:
+//
+//   SCALE: F# harmonic minor (verified against tonaljs's own scale-type
+//   source this session, raw.githubusercontent.com/tonaljs/tonal,
+//   packages/scale-type/data.ts: "1P 2M 3m 4P 5P 6m 7M" = "harmonic minor" —
+//   same discipline as the "gypsy"/"whole tone"/"melodic minor" checks on
+//   recent files). The augmented 2nd between the b6 (D) and the raised 7th
+//   (E#) is harmonic minor's own exotic color — the real-world "Indian/
+//   Middle-Eastern scale" MUSIC-KNOWLEDGE.md §6 cites for Goa trance tension,
+//   picked deliberately over phrygian dominant since §6's other candidate
+//   was already used 12-11. Degrees on F#: 0=F#(tonic) 4=C#(P5, this file's
+//   pivot/anchor) 5=D(b6, dark) 6=E#(M7, bright) — 5->6 is the augmented 2nd.
+//   Upper octave: 11=C#'(pivot up), 12=D'(up), 13=E#'(up).
+//
+//   LEAD DEVICE — a real 303-style slide (MUSIC-KNOWLEDGE.md §17: per note,
+//   penv = previous note minus this note in semitones, pdecay = the glide
+//   time, nothing else; note held right up to the slide with no gap) landing
+//   on the phrase's one augmented-2nd move each time, PLUS a Goa-trance
+//   pitch-lift climax (§6: re-type the same degree string shifted up an
+//   octave rather than add a new part) for the peak phrase. Neither device
+//   has been used on a daily pattern before (§17 calls the slide technique
+//   itself "currently unused" as of its own research date).
+//
+//   PHRASES — 16 steps/cycle, rotating <1 2 3 4> every cycle, 3 full rounds
+//   over 12 cycles (MUSIC-QC-LOOP.md's phrase-development requirement):
+//     1 (call): tonic, pivot, pivot again, then the slide D->E# (b6 sliding
+//        up into the raised 7th) — states the augmented-2nd color plainly.
+//     2 (variation — call): same slide interval, inverted and transposed
+//        (C#->A, a scoop down a major 3rd instead of up a 2nd), opens on the
+//        bright E# instead of the tonic, and stays unresolved on B (the 4th).
+//     3 (peak): phrase 1, note-for-note, shifted up one full octave — the
+//        pitch-lift climax described above; same slide, same shape, just
+//        the whole statement transposed to mark the high-energy moment.
+//     4 (release): the exact retrograde (time-reversed) of phrase 1 — a
+//        jazz-improv device MUSIC-QC-LOOP.md names and this file hasn't used
+//        yet. Reversing the note order also reverses the slide's direction
+//        (E#->D instead of D->E#), so the color interval resolves backwards
+//        rather than just repeating — ends on the pivot, not home, leaving
+//        the tension the pitch-lift raised only partly let down.
+//
+//   BASS — strictly static on the tonic for the full 12 cycles, no pitch
+//   movement at all (MUSIC-KNOWLEDGE.md §18, read literally: "the bass on
+//   the tonic"). This is a deliberate difference from 12-18's bass, which
+//   visited the pivot once under its peak phrase — reusing that exact
+//   "tonic/tonic/pivot/tonic" shape with only the notes changed would be the
+//   §8 autopilot-arrangement mistake this file is checking against. Today
+//   all of the harmonic motion lives in the lead (the slide + the pitch-lift
+//   octave jump); the bass's only job is to be the one thing that doesn't
+//   move, so the lift reads as a lift against something fixed.
+//
+//   SIDECHAIN — a genuinely different third configuration from the three
+//   above: ONE kick duck call targeting two orbits at different depths via
+//   the documented colon syntax (`duckorbit("2:3")`, knowledge-base/strudel/
+//   learn/effects.md "## duckorbit" — confirmed, not invented), giving the
+//   bass (orbit 2) the hard, fast techno/Goa pump MUSIC-KNOWLEDGE.md §10
+//   calls for on a bass sharing the low end with the kick (attack .01,
+//   depth .75), and the lead (orbit 3) §10's lighter, looser acid-house-lead
+//   duck (attack .03, depth .3) so it stays legible rather than chopped.
+//   12-18 ducked the bass only; 12-04 ducked the lead only, lightly; 12-11
+//   ducked nothing. This ducks both, at two different depths, in one call.
+//
+//   FX — the one automated macro arc (MUSIC-QC-LOOP.md: automation needs a
+//   real phrase under it) is a slow lpf cutoff drift across the whole clip —
+//   the classic acid-filter-sweep parameter, and the one none of the last
+//   four Fridays used (they used lpq-rise, distortion-drift, a delay-
+//   feedback swell-and-snap, and a room dry->wet arc respectively). ON TOP
+//   of that slow drift, every note gets its own fast filter envelope
+//   (`lpenv`/`lpa`/`lpd`) for the classic 303 "quack" — MUSIC-KNOWLEDGE.md
+//   §4 flagged this per-note envelope as a technique "worth trying" and not
+//   yet applied anywhere; this is its first use. Cutoff stays in a modest
+//   500-2200 Hz range and lpq at 6.5, distortion at .16 — all kept well
+//   under the 2-4 kHz "shrill" zone MUSIC-KNOWLEDGE.md §18 measured as the
+//   actual cause of past Goa-session harshness complaints, since "taste-
+//   forward" still means smooth and placed, not loud (§18's whole point).
+//
+// TEMPO: setcpm(31) with a kick*4-slot grid -> BPM = cpm * beats/cycle =
+// 31*4 = 124, real acid-house tempo (MUSIC-QC-LOOP.md's 120-130 range).
+// CYCLES: 12 (3 full 1-2-3-4 rounds). 12*60/31 = 23.2s.
+// ============================================================================
+
+setcpm(31)
+let CYCLES = 12
+
+// drum grid — plain acid-house four-on-the-floor. Kick drives the dual-
+// depth sidechain below (bass hard, lead light).
+let kickGrid = "x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~"
+
+// kick — synthesised (MUSIC-KNOWLEDGE.md §16/§19, no RolandTR808/909 sample
+// bank): a sine with a fast pitch drop plus a short noise click, tuned to
+// F#1, this track's tonic.
+let kick = stack(
+  note("f#1").s("sine").struct(kickGrid)
+    .penv(24).pdecay(.045)
+    .attack(.0008).decay(.2).sustain(0).postgain(3.2),
+  s("white").struct(kickGrid)
+    .hpf(1500).lpf(6000).attack(.0005).decay(.012).sustain(0).postgain(1.2),
+)
+  .duckorbit("2:3").duckattack("0.01:0.03").duckdepth("0.75:0.3")
+  .gain(.55)
+
+// hats — a full 16th-note grid (dance-floor grid-lock, MUSIC-QC-LOOP.md
+// failure #7: a groove needs a constant voice every step, not only the
+// lead) with the offbeat 8ths accented louder for the swing feel the
+// previous sparse-only hats had.
+let hats = s("white").struct("x*16")
+  .hpf(8000).attack(.001).decay(.02).sustain(0).postgain(1)
+  .gain("0.06 0.06 0.16 0.06 0.06 0.06 0.16 0.06 0.06 0.06 0.16 0.06 0.06 0.06 0.16 0.06")
+  .pan(.58)
+
+// bass — strictly static on the tonic, no pitch movement at all (see
+// header). On the hard-ducked orbit.
+let bass = note("f#1")
+  .s("sine")
+  .attack(.02).decay(.12).sustain(.85).release(.15)
+  .lpf(380)
+  .pan(.5)
+  .orbit(2)
+  .gain(.42)
+
+// lead — the 303-slide / pitch-lift / retrograde device described in the
+// header. penv/pdecay patterns are aligned step-for-step with the degree
+// pattern; 0 everywhere except the one slide per phrase. Carries this
+// file's one macro automated arc (lpf cutoff drift) plus a per-note filter
+// envelope ("quack") that does not itself evolve over time. Lightly ducked,
+// on orbit 3.
+let lead = n(`<
+  [4 ~ ~ 0 ~ ~ 4 ~ 5 6 ~ ~ 4 ~ ~ ~]
+  [6 ~ ~ 5 ~ ~ 4 2 ~ ~ 4 ~ 3 ~ ~ ~]
+  [11 ~ ~ 7 ~ ~ 11 ~ 12 13 ~ ~ 11 ~ ~ ~]
+  [~ ~ ~ 4 ~ ~ 6 5 ~ 4 ~ ~ 0 ~ ~ 4]
+>`).scale("F#3:harmonic:minor")
+  .sound("sawtooth")
+  .penv(`<
+    [0 0 0 0 0 0 0 0 0 -3 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 4 0 0 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 0 0 -3 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 3 0 0 0 0 0 0 0 0]
+  >`)
+  .pdecay(`<
+    [0 0 0 0 0 0 0 0 0 .075 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 .075 0 0 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 0 0 .075 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 .075 0 0 0 0 0 0 0 0]
+  >`)
+  .attack(.003).decay(.09).sustain(.05).release(.05)
+  .lpf(sine.range(500, 2200).slow(CYCLES))
+  .lpq(6.5)
+  .lpenv(3).lpa(.002).lpd(.05)
+  .distort(.16)
+  .room(.18).roomsize(4)
+  .pan(.42)
+  .orbit(3)
+  .gain(.34)
+
+stack(kick, hats, bass, lead)
