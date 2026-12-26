@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "weekday": "Saturday",
+  "topic": "xenharmonic",
+  "topic_label": "27EDO",
+  "pattern_file": "daily/2026-12-26-xenharmonic-27edo.strudel",
+  "cycles": 9,
+  "target_duration_sec": 18,
+  "code_highlight_lines": ["let droneRoot = i(\"0\").xen(\"27edo\")", ".pan(.15)"]
+}

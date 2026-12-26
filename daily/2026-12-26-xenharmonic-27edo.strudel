@@ -1,0 +1,174 @@
+// ============================================================================
+// DAILY — 2026-12-26 (Saturday): Xenharmonic tuning experiment — 27EDO
+// ============================================================================
+//
+// THE TUNING: 27 equal divisions of the octave, step = 1200/27 = 44.44c.
+// Checked against low-limit just ratios (same method every prior Saturday's
+// edo has used, 22 Aug-19 Dec):
+//   degree 6  (266.67c) vs 7/6  (266.87c, septimal/subminor 3rd) -> -0.20c (!)
+//   degree 13 (577.78c) vs 7/5  (582.51c, septimal tritone)      -> -4.73c
+//   degree 7  (311.11c) vs 6/5  (315.64c, minor 3rd)             -> -4.53c
+//   degree 20 (888.89c) vs 5/3  (884.36c, major 6th)             -> +4.53c
+//   degree 22 (977.78c) vs 7/4  (968.83c, harmonic 7th)          -> +8.95c
+//   degree 16 (711.11c) vs 3/2  (701.96c, 5th)                   -> +9.16c
+//   degree 11 (488.89c) vs 4/3  (498.04c, 4th)                   -> -9.16c
+//   degree 9  (400.00c) vs 5/4  (386.31c, major 3rd)             -> +13.69c
+// Unlike every prior Saturday, 27edo's standout interval isn't a 5-limit one
+// (a "normal" 3rd or 5th) — it's a 7-limit (septimal) one: degree 6 lands on
+// 7/6 to within a fifth of a cent, the tightest fit any interval has hit in
+// this lane. 7/6 (the "subminor"/blue third) sits noticeably flatter than
+// 12-tET's minor third — it's one of the intervals often cited as a source
+// for the blues "blue note" (hedged deliberately: sources differ on exactly
+// which ratio singers/guitarists are bending toward, but 7/6's flatness and
+// its use here as a genuine tension color rhymes with that). Meanwhile this
+// tuning's ordinary 5-limit major 3rd (+13.69c) and 5th (+9.16c) are both
+// its WORST intervals, not its best — a clean reversal of every prior week's
+// usual pattern (the 5th as the reliable anchor). 27 = 3^3, so it shares no
+// subset relationship with any edo used before it (unlike 25edo/5edo).
+//
+// ARRANGEMENT: two previous Saturdays (29edo, 7edo) used one voice; last
+// week (25edo) fused three voices into one chord. This week the interval
+// math itself suggests TWO distinct families rather than a chord: the
+// septimal-accurate family (degrees 0, 6, 13, 22 — all near-exact 7-limit
+// ratios) and the 5-limit-ish family (degrees 0, 9, 16, 20 — mixed accuracy,
+// sharing the shared root). Rather than one lead voice playing both, this
+// is staged as a HOCKET (MUSIC-KNOWLEDGE.md §2) — two voices trading the
+// line, interleaved note-by-note in places and full call/response phrase-
+// by-phrase in others — the device that file flagged as "worth reaching for
+// on a daily pattern where the topic itself suggests two voices in
+// dialogue," not used on a Saturday before. Here the dialogue IS the
+// tuning's own math: two different fixed pitches both answering to "the
+// third," one nearly pure, one stretched.
+//
+// TIMBRE (MUSIC-KNOWLEDGE.md §2.5 — synth basics, no gm_* samples):
+// "BLUE" voice (septimal family) on `triangle` — rounder, §1 pure/soft side.
+// "BRIGHT" voice (5-limit-ish family) on `square` — §1 sharp/abrasive —
+// deliberately CONTRASTED (§2) against triangle so the two keep their own
+// identity in the hocket, the same logic the hocket demo (sitar/blues
+// guitar) used. Drone: plain `sine` root+5th dyad, no third at all this
+// week — the third is exactly what the two lead voices are arguing about,
+// so the drone stays out of that argument and just holds the ground.
+//
+// SPATIAL: the two voices panned hard left (BLUE, .15) and hard right
+// (BRIGHT, .85) — the Pink Floyd "duel" device (MUSIC-KNOWLEDGE.md §7,
+// previously applied to a bass/lead pair) applied here to two melodic
+// voices in true dialogue, which is what it originally described.
+//
+// NO DRUM KIT (checked deliberately, not by default, per MUSIC-QC-LOOP.md):
+// this is a two-voice argument over a sustained dyad, and — same lesson as
+// the 09-09 hocket failure — the hocket's own silences ARE its rhythm.
+// Underlaying a metric kit would fill exactly the gaps the alternation
+// needs to read as alternation, the same mistake already caught once in
+// this project. Friday remains the dance-floor slot.
+//
+// AUTOMATION: each lead voice gets its own independent lpf sweep at a
+// different period (BLUE 7 cycles, BRIGHT 5 cycles) so they drift out of
+// sync with each other, never locking into one shared motion — a different
+// automation shape from every recent Saturday (25edo: one shared sweep for
+// a fused chord; 29edo: no drone automation; 7edo: a gain swell). No
+// distortion: precision, not edge, is this week's point.
+//
+// MELODY (absolute 27edo scale-step indices; octave = +27 steps; negative
+// = below the tonic):
+//   bar 1, DEMO — true hocket, interleaved, stating all four structural
+//     degrees across both voices: combined line reads 0,9,6,16,0,9,6,16.
+//   bar 2, A (call) — BLUE alone: 0 ~ 6 ~ 13 ~ 6 ~ (root, pure 7/6, leap to
+//     the pure 7/5, back). BRIGHT silent — a real call, not a duet.
+//   bar 3, B (response) — BRIGHT alone, mirroring A's shape with its own
+//     family: 0 ~ 9 ~ 16 ~ 9 ~. BLUE silent.
+//   bar 4, retrograde-hocket — exact reverse of bar 1's combined line
+//     (16,6,9,0,16,6,9,0); note the voice carrying each position flips,
+//     since reversing a period-2 alternation swaps its parity.
+//   bar 5, PEAK, +1 octave — true hocket again, now at the octave:
+//     combined line 27,36,33,43,27,36,33,43, the highest register of the
+//     piece (43 = a 12th above the tonic).
+//   bar 6, INVERSION — true hocket below the tonic (negative degrees):
+//     combined line 0,-9,-6,-16,0,-9,-13,-16, mirroring bars 1/5 downward.
+//   bar 7, A' — BLUE's call transposed up a 5th (+16): 16 ~ 22 ~ 29 ~ 22 ~.
+//     BRIGHT silent, same call/response pairing as bars 2-3.
+//   bar 8, B' — BRIGHT's response transposed up a 5th (+16): 16 ~ 25 ~ 32
+//     ~ 25 ~. BLUE silent.
+//   bar 9, RESOLVE — both voices state one more fragment of their own
+//     family (BLUE: 6, 13 / BRIGHT: 9, 16), then — breaking the hocket's
+//     strict alternation exactly once, deliberately, for emphasis — land
+//     on the shared root 0 together, in unison, the only moment the two
+//     voices coincide in the whole piece.
+// 0 (shared root) and 16 (the 5th, however imperfect) anchor both voices;
+// everything else belongs to one family or the other.
+//
+// CYCLES: 9. setcpm(30) -> 9*60/30 = 18s. Not genre-tempo bound (no dance
+// pulse here, see NO DRUM KIT above), so the usual acid/techno/psytrance
+// BPM check doesn't apply — same reasoning as the last several Saturdays.
+// ============================================================================
+
+setcpm(30)
+let CYCLES = 9
+
+// DRONE — plain root+5th dyad on sine, no 3rd: the lead voices are the ones
+// arguing about the third this week, so the drone deliberately stays out of
+// it and just holds the ground underneath.
+let droneFilter = sine.range(700, 2000).slow(CYCLES)
+
+let droneRoot = i("0").xen("27edo")
+  .sound("sine")
+  .attack(2).decay(1).sustain(1).release(4)
+  .lpf(droneFilter)
+  .room(.5)
+  .gain(.22)
+  .pan(.45)
+  .slow(CYCLES)
+
+let droneFifth = i("16").xen("27edo")
+  .sound("sine")
+  .attack(3.5).decay(1).sustain(1).release(4)
+  .lpf(droneFilter)
+  .room(.5)
+  .gain(.18)
+  .pan(.55)
+  .slow(CYCLES)
+
+// BLUE — the septimal (7-limit) family: 0, 6 (7/6, -0.20c), 13 (7/5,
+// -4.73c), 22 (7/4, +8.95c). triangle (§1 pure/soft side), panned hard
+// left — one half of the duel (see SPATIAL above).
+let blue = i(`<
+  [0 ~ 6 ~ 0 ~ 6 ~]
+  [0 ~ 6 ~ 13 ~ 6 ~]
+  [~ ~ ~ ~ ~ ~ ~ ~]
+  [~ 6 ~ 0 ~ 6 ~ 0]
+  [27 ~ 33 ~ 27 ~ 33 ~]
+  [0 ~ -6 ~ 0 ~ -13 ~]
+  [16 ~ 22 ~ 29 ~ 22 ~]
+  [~ ~ ~ ~ ~ ~ ~ ~]
+  [6 ~ 13 ~ 0 ~ ~ ~]
+>`).xen("27edo")
+  .sound("triangle")
+  .attack(.05).decay(.3).sustain(.25).release(.5)
+  .lpf(sine.range(500, 1600).slow(7))
+  .lpq(2)
+  .room(.4)
+  .pan(.15)
+  .gain(.34)
+
+// BRIGHT — the 5-limit-ish family: 0, 9 (5/4, +13.69c), 16 (3/2, +9.16c),
+// 20 (5/3, +4.53c). square (§1 sharp/abrasive, deliberately contrasted
+// against BLUE's triangle), panned hard right.
+let bright = i(`<
+  [~ 9 ~ 16 ~ 9 ~ 16]
+  [~ ~ ~ ~ ~ ~ ~ ~]
+  [0 ~ 9 ~ 16 ~ 9 ~]
+  [16 ~ 9 ~ 16 ~ 9 ~]
+  [~ 36 ~ 43 ~ 36 ~ 43]
+  [~ -9 ~ -16 ~ -9 ~ -16]
+  [~ ~ ~ ~ ~ ~ ~ ~]
+  [16 ~ 25 ~ 32 ~ 25 ~]
+  [~ 9 ~ 16 0 ~ ~ ~]
+>`).xen("27edo")
+  .sound("square")
+  .attack(.02).decay(.25).sustain(.2).release(.4)
+  .lpf(sine.range(600, 2000).slow(5))
+  .lpq(4)
+  .room(.4)
+  .pan(.85)
+  .gain(.3)
+
+stack(droneRoot, droneFifth, blue, bright)
