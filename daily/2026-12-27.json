@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "weekday": "Sunday",
+  "topic": "wildcard",
+  "topic_label": "KAPREKAR x POORVI",
+  "pattern_file": "daily/2026-12-27-wildcard-kaprekar-poorvi.strudel",
+  "cycles": 7,
+  "target_duration_sec": 23,
+  "code_highlight_lines": ["let PAN = \"<.83 .52 .58 .90 .68 .73 .50>\"", "let PENV   = \"<0 0 0 0 0 0 [0 0 0 0 0 0 -7 0]>\""]
+}

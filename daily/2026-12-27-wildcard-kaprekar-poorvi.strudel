@@ -1,0 +1,135 @@
+// ============================================================================
+// DAILY — 2026-12-27 (Sunday): Wildcard — Kaprekar's constant (6174), read
+// as a melody in this week's raga (Poorvi)
+// ============================================================================
+//
+// COMBINING THE WEEK, NOT COPYING A DAY: Sunday's brief is to combine
+// elements from the week or try something genuinely new. This takes
+// Thursday's device (Kaprekar's 1949 routine: sort a 4-digit number's
+// digits descending and ascending, subtract, repeat — every number with
+// not-all-equal digits reaches the fixed point 6174 within 7 steps) and
+// runs it on a NEW seed (today's own date, not Thursday's), with the
+// resulting digits read as degrees of Monday's raga (Poorvi) instead of
+// Thursday's A minor, and Friday's 303-style pitch-envelope slide (one
+// glide, placed where the routine actually arrives) instead of Thursday's
+// filter-sweep arrival cue. Three different days' material, one new piece
+// — not Thursday's file with new numbers dropped in.
+//
+// THE ROUTINE, SEEDED FROM TODAY (27/12 -> 2712, verified by hand):
+//   2712: desc 7221, asc 1227, 7221-1227=5994
+//   5994: desc 9954, asc 4599, 9954-4599=5355
+//   5355: desc 5553, asc 3555, 5553-3555=1998
+//   1998: desc 9981, asc 1899, 9981-1899=8082
+//   8082: desc 8820, asc 0288, 8820-288 =8532
+//   8532: desc 8532, asc 2358, 8532-2358=6174  <- the constant, in 6 steps
+// 7 numbers total (the seed plus 6 steps) — a tie-in, not forced, to
+// Poorvi's own 7 swaras (Monday's file).
+//
+// DIGITS -> POORVI DEGREES: each number's OWN digits, left to right (not
+// sorted — that was Thursday's device; this reads the number as given),
+// taken mod 7 and mapped onto Poorvi's swaras (S r G M# P d N — komal Re,
+// tivra Ma, komal Dha; semitones 0 1 4 6 7 8 11, from Monday's file — no
+// verified Western scale name exists for this set, so written as explicit
+// note letters at the same tonic Monday used, B4, for continuity within
+// the week):
+//   2712 -> 2,7,1,2 -> mod7 2,0,1,2 -> G S r G
+//   5994 -> 5,9,9,4 -> mod7 5,2,2,4 -> d G G P
+//   5355 -> 5,3,5,5 -> mod7 5,3,5,5 -> d M# d d
+//   1998 -> 1,9,9,8 -> mod7 1,2,2,1 -> r G G r   <- a genuine palindrome:
+//     1 and 8 both land on r (8 mod 7 = 1), 9 and 9 both land on G — found
+//     in the arithmetic, not written in on purpose.
+//   8082 -> 8,0,8,2 -> mod7 1,0,1,2 -> r S r G
+//   8532 -> 8,5,3,2 -> mod7 1,5,3,2 -> r d M# G
+//   6174 -> 6,1,7,4 -> mod7 6,1,0,4 -> N r S P
+//
+// ANCHORING (the required jazz-improv device): vadi G is the piece's most
+// frequent note (8 of 28, across 5 of the 7 phrases) — the tone the
+// sequence keeps returning to while the arithmetic is still working.
+// Samvadi N appears exactly ONCE, as the very first note of the arrival
+// phrase (6174) — the routine's whole 6-step search earns one samvadi
+// before resolving, not a recurring anchor like G but a single
+// announcement that this phrase is different from the other six.
+//
+// THE ARRIVAL SLIDE (Friday's technique, MUSIC-KNOWLEDGE.md §17): only the
+// 6174 phrase's last note (P) glides into itself from S, the note before
+// it — penv = previous(S=0) - this(P=7) = -7 semitones, pdecay .09s, a
+// real 303-style riff slide, not a scoop. It is the ONLY slide in the
+// piece, placed only where the number actually stops changing — Sa
+// sliding into Pa echoes Monday's own note that Pa is rare and precious
+// in Poorvi (alpatva), given here to the one moment that has earned it.
+//
+// SPACE AS DATA, A DIFFERENT CHANNEL FROM THURSDAY: Thursday drove its
+// filter cutoff from distance-to-6174. This piece drives PAN instead —
+// pan = 0.5 + 0.4 * (|result-6174| / 4176), 4176 being the largest
+// distance seen (step 3, 1998). The lead wanders stereo non-monotonically
+// (the routine doesn't approach 6174 smoothly) and lands exactly at 0.5 —
+// dead center, on top of the drone — the instant the number actually
+// equals 6174. The drone itself never moves: it's Poorvi's own tanpura, a
+// fixed point that was already there the whole time, same as 6174 itself.
+//   2712(3462) 5994(180) 5355(819) 1998(4176) 8082(1908) 8532(2358) 6174(0)
+//   pan:  .83    .52       .58       .90        .68        .73       .50
+//
+// NO DRUM LAYER (checked, not defaulted, per MUSIC-QC-LOOP.md): this is a
+// number-convergence narrative over a raga drone, the same non-metric
+// shape every non-Friday day this week used — nothing here calls for a
+// pulse, and the pan and slide above are already the piece's "something
+// audible to drive."
+//
+// INSTRUMENTATION (MUSIC-KNOWLEDGE.md §2.5 — synth basics): drone on
+// `sine` (tanpura convention, the one unchanging layer, standing in for
+// 6174's own fixed point). Lead on `triangle` — not yet used for lead duty
+// this week (Monday: square, Tuesday: square/supersaw, Wednesday:
+// sawtooth, Thursday: sawtooth/square, Saturday: triangle/square) — a
+// rounder, searching tone for a sequence that's still looking for its
+// answer until the last phrase.
+//
+// TEMPO: setcpm(18), CYCLES=7 (the 7 numbers). 7*60/18 = 23.33s.
+// ============================================================================
+
+setcpm(18)
+let CYCLES = 7 // the seed + 6 Kaprekar steps; 7*60/18 = 23.33s
+
+// Poorvi note names at tonic B4 (Monday's derivation, reused): S=b4 r=c5
+// G=d#5[vadi] M#=f5 P=f#5 d=g5 N=a#5[samvadi]. See DIGITS -> POORVI
+// DEGREES above for how each phrase's letters were derived from this
+// week's own Kaprekar sequence.
+let PHRASE = `<
+  [d#5 ~ b4 ~ c5 ~ d#5 ~]
+  [g5 ~ d#5 ~ d#5 ~ f#5 ~]
+  [g5 ~ f5 ~ g5 ~ g5 ~]
+  [c5 ~ d#5 ~ d#5 ~ c5 ~]
+  [c5 ~ b4 ~ c5 ~ d#5 ~]
+  [c5 ~ g5 ~ f5 ~ d#5 ~]
+  [a#5 ~ c5 ~ b4 ~ f#5 ~]
+>`
+
+// PAN — distance-to-6174 for each of the 7 numbers, see SPACE AS DATA
+// above. One value per cycle.
+let PAN = "<.83 .52 .58 .90 .68 .73 .50>"
+
+// PENV/PDECAY — the arrival slide, see THE ARRIVAL SLIDE above. Zero
+// everywhere except the 6174 phrase's last note (P).
+let PENV   = "<0 0 0 0 0 0 [0 0 0 0 0 0 -7 0]>"
+let PDECAY = "<0 0 0 0 0 0 [0 0 0 0 0 0 .09 0]>"
+
+stack(
+  // DRONE — Poorvi's tanpura, S+P, the one layer that never moves.
+  note("[b2,f#3]")
+    .sound("sine")
+    .attack(2.5).release(3.5)
+    .gain(.22)
+    .room(4),
+
+  // LEAD — the Kaprekar sequence itself, read as Poorvi. See PHRASE, PAN,
+  // and THE ARRIVAL SLIDE above.
+  note(PHRASE)
+    .sound("triangle")
+    .attack(.02).decay(.15).sustain(.15).release(.25)
+    .lpf(2400)
+    .pan(PAN)
+    .penv(PENV)
+    .pdecay(PDECAY)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+    .gain(.4)
+    .room(1.2)
+)
