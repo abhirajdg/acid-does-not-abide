@@ -1,0 +1,102 @@
+// ============================================================================
+// DAILY — 2026-12-28 (Monday): Hindustani raga of the day — RAGA ASAVARI
+// ============================================================================
+//
+// WHY THIS, SPECIFICALLY: the Monday rotation has now cycled through all 10
+// thaats twice (Kalyan..Bilawal 08-24..10-26, then Kalyan..Poorvi again
+// 11-02..12-21) — this is the next one due, Asavari, for the second time.
+// Per-raga tonic continuity (the convention every repeat-cycle Monday since
+// 11-02 has followed): tonic stays Eb, same as 10-19's Asavari, same vadi
+// (Dha) / samvadi (Ga) pairing, same real theory below — the THEORY doesn't
+// change on a repeat, the ARRANGEMENT has to.
+//
+// THEORY NOTES (unchanged from 10-19 — this is the raga's actual grammar,
+// not an arrangement choice):
+// Asavari's swaras: S R g M P d n — shuddh Re, komal Ga, shuddh Ma, shuddh
+// Pa, komal Dha, komal Ni. Semitone offsets 0,2,3,5,7,8,10 from tonic — the
+// Western natural minor/aeolian set exactly, so .scale("eb4:aeolian") is
+// used directly, no note-letter fallback needed.
+// Degrees in "eb:aeolian": 0=S 1=R 2=g 3=M 4=P 5=d 6=n 7=S'.
+// The raga is audav (5-note) ASCENDING — S R M P n S', dropping both komal
+// Ga and komal Dha — and those two notes only appear DESCENDING, as brief
+// vakra (zigzag/skip-approached) passing tones, never held. Tradition calls
+// Dha the vadi (dominant) and Ga the samvadi — i.e. the two notes called
+// structurally most important are also the two the raga's own grammar
+// makes scarcest. That paradox is still the point of this arrangement.
+//
+// WHAT'S DIFFERENT FROM 10-19's ASAVARI (same raga, so this has to be a real
+// choice, not pitches-only — see CLAUDE.md / DAILY-PIPELINE.md's warning
+// against reusing a prior same-weekday arrangement):
+// 10-19 handled the vadi/samvadi scarcity with a genuine HOCKET — a second
+// "shadow" instrument (square, filtered dark, opposite pan) that only ever
+// played Dha or Ga, resting everywhere else. That's a real, reusable
+// device, but doing it again for the exact same raga would just be last
+// time's file with nothing changed. This time there is only ONE melodic
+// voice. Dha and Ga still get marked as a different KIND of note — but the
+// marking is done with AUTOMATION, not a second instrument: the filter
+// snaps open (1400 -> 3200 Hz) and a short delay throw fires for exactly
+// the one step each vakra note lands on, then both drop back immediately.
+// The raga structure still drives a real parameter (checklist: "automation
+// has something to modulate"), it's just a different production mechanism
+// for the same theoretical fact.
+//
+// MELODY — four alternating phrases (fresh contours, not 10-19's), real
+// leaps + rests + a literal retrograde (the QC-loop device), landing on
+// structural tones:
+//   P1 (call — pure audav ascent, no Dha/Ga: a leap of a 5th S->P, a leap of
+//      a 3rd up to Ni, a step to the octave, left hanging):
+//        0 ~ 4 ~ 6 7 ~ ~
+//   P2 (response — descending from the octave, Dha reached by a skip of a
+//      3rd from S' [skip-approached, not stepped into], immediately
+//      stepped away from down to Pa then leapt to Ma — Dha never rests):
+//        7 ~ 5 4 ~ ~ 3 ~
+//   P3 (development — Ga reached by a skip of a 3rd down from Pa, then
+//      stepped down through Re to Sa, the true resting tone):
+//        ~ 4 ~ 2 ~ 1 0 ~
+//   P4 (retrograde of P1, literal reverse of its event list — resolves on
+//      Sa instead of trailing off, since Sa is the real rest here):
+//        ~ ~ 7 6 ~ 4 ~ 0
+//   rotation <P1 P2 P3 P4> over 16 cycles (4 full statements).
+//
+// PERCUSSION CHECK (asked explicitly, every time, per MUSIC-QC-LOOP.md):
+// still a short alap-style exposition over a drone — Asavari is a serious,
+// faintly melancholic raga with no light-classical dance-tala register.
+// No drum layer, decided explicitly again, not defaulted.
+//
+// INSTRUMENTATION (MUSIC-KNOWLEDGE.md §2.5): synth basics throughout —
+// sine drone, sawtooth lead. No gm_* acoustic-instrument samples.
+//
+// CYCLES: 16. setcpm(48) -> 16 * 60/48 = 20s.
+// ============================================================================
+
+setcpm(48)
+let CYCLES = 16
+
+stack(
+  // DRONE — tanpura convention: tonic + fifth (S, P). Sine, slow
+  // attack/release, standard tuning (Pa is a full member of Asavari's
+  // vocabulary, not scarce like Dha/Ga, so it isn't retuned or omitted).
+  note("<eb2 bb2>/4")
+    .sound("sine")
+    .gain(.24)
+    .room(4.5)
+    .attack(2).release(3),
+
+  // LEAD — the ONLY melodic voice this time (see header: no hocket shadow
+  // voice on this repeat). Carries the full audav ascent AND the vakra
+  // descent in one line; the filter/delay automation below marks Dha/Ga as
+  // a different kind of note instead of a second instrument doing it.
+  n("<[0 ~ 4 ~ 6 7 ~ ~] [7 ~ 5 4 ~ ~ 3 ~] [~ 4 ~ 2 ~ 1 0 ~] [~ ~ 7 6 ~ 4 ~ 0]>")
+    .scale("eb4:aeolian")
+    .sound("sawtooth")
+    .attack(.02).decay(.15).sustain(.25).release(.2)
+    .lpf("<[1400 1400 1400 1400 1400 1400 1400 1400] [1400 1400 3200 1400 1400 1400 1400 1400] [1400 1400 1400 3200 1400 1400 1400 1400] [1400 1400 1400 1400 1400 1400 1400 1400]>")
+    .lpq(3)
+    .delay("<[0 0 0 0 0 0 0 0] [0 0 .4 0 0 0 0 0] [0 0 0 .4 0 0 0 0] [0 0 0 0 0 0 0 0]>")
+    .delaytime(.375)
+    .delayfeedback(.3)
+    .gain(.42)
+    .pan(.5)
+    .room(2)
+    .sometimes(x => x.ply(2)) // improv hook: occasional ornament
+)
