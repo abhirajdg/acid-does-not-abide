@@ -1,0 +1,151 @@
+// ============================================================================
+// DAILY — 2026-12-29 (Tuesday) — Carnatic melakarta math
+// Melakarta #30: Naganandini
+// ============================================================================
+//
+// THE NUMBERING SYSTEM (chakra/position scheme, same as every prior Tuesday
+// this project has used — see e.g. 2026-12-22, 2026-12-15, 2026-12-01):
+// chakra = ceil(N/6), position = N - 6*(chakra-1). For N=30: chakra =
+// ceil(30/6) = 5 (shuddha Ma chakra, since chakra<=6). Ri-Ga combo index =
+// ((chakra-1) mod 6)+1 = ((4) mod 6)+1 = 5 -> combo #5 = R2 G3. position =
+// 30 - 6*4 = 6 -> Dha-Ni combo #6 of its own 6-combo cycle (1=D1N1 2=D1N2
+// 3=D1N3 4=D2N2 5=D2N3 6=D3N3) -> D3 N3.
+// melakarta 30 = S R2 G3 M1 P D3 N3. Semitones (S=0 R1=1 R2/G1=2 R3/G2=3
+// G3=4 M1=5 M2=6 P=7 D1=8 D2/N1=9 D3/N2=10 N3=11): 0 2 4 5 7 10 11.
+//
+// THE ACTUAL CHARACTER — one note from the major scale: melakarta 29
+// (Dheerashankarabharanam, used in this project's own 2026-09-15 file) is
+// the plain Western major scale: S R2 G3 M1 P D2 N3 = 0 2 4 5 7 9 11 — same
+// chakra, same Ri-Ga combo, position 5 instead of 6. Melakarta 30 raises
+// that one Dha a further semitone, D2(9) -> D3(10). That single raised note
+// turns the smooth P-D2-N3-S climb (whole, whole steps) into P-D3-N3-S
+// (an augmented-second leap immediately followed by two consecutive
+// half-steps crammed against the octave). Today's arrangement is built to
+// make that one-note difference audible, not just state it in a comment.
+//
+// THE MATH DRIVING TODAY'S PATTERN:
+//   - position (6, this raga's own index within its chakra — the LAST of
+//     the six R2G3 ragas, pushed furthest toward Sa) -> ROTATION_LEN = 6
+//     phrase-slots, repeated twice -> CYCLES = 12.
+//   - digit sum of 30 (3+0=3) -> the lead voice's filter-sweep LFO period,
+//     3 cycles — short and restless, matching the compressed upper cluster.
+//   - position (6) again -> the lead's delay-time subdivision, 1/6.
+//
+// ARRANGEMENT — compared against 12-22's Shubhapantuvarali (two lead voices
+// in true phrase-hocket, static drone, no comparison device) and 12-15's
+// Kamavardhani (single lead, rotating drone): today's distinctive feature
+// is a ONE-NOTE DIFFERENCE from an already-used melakarta (29, 09-15), so
+// the device that fits is a direct A/B comparison, not a hocket or a drone
+// rotation — a second voice plainly sounds melakarta 29's Dha (D2) for the
+// first half of the rotation, then melakarta 30's own Dha (D3) for the
+// second half, so the single raised note is heard side by side rather than
+// only read about. A single lead voice (not two in dialogue, unlike 12-22)
+// carries the real phrase development instead, so the comparison voice can
+// stay simple and not compete for attention. Timbre: triangle for the lead
+// (soft, nearer a flute/voice register — let the interval content do the
+// work rather than an aggressive timbre, contrast with 12-22's
+// square+supersaw pair), sine for both drone and comparison voice
+// (synth-basics per MUSIC-KNOWLEDGE.md §2.5, no gm_sitar/gm_voice_oohs). No
+// percussion: a melakarta exposition over a drone has no metric pulse
+// (MUSIC-QC-LOOP.md's autopilot-percussion lesson) — the comparison voice
+// IS the extra layer this topic calls for, not a drum kit standing in for
+// one.
+//
+// PITCH MAPPING — NAGANANDINI holds the raga's own semitone offsets,
+// toMidi(d) wraps octaves and looks the degree up, .withValue(toMidi)
+// rewrites each degree-number pattern into real pitches.
+//
+// MELODY — four phrases across a 6-slot rotation (two rest slots), real
+// leaps throughout:
+//   A (call): 0 4 1 3 (S P R2 M1) — S->P a rising fifth, P->R2 a falling
+//     leap back down past the tonic, R2->M1 a step up. Wide leaps first.
+//   B (response, stepwise): 3 2 1 0 (M1 G3 R2 S) — answers A's leaps with
+//     a plain stepwise descent through the lower tetrachord, the part of
+//     this scale that still sounds like melakarta 29's major scale.
+//   C (cadence, tension->release, the signature gesture): 4 5 6 7
+//     (P D3 N3 S') — the augmented-second leap up to this raga's own Dha,
+//     then the chromatic half-step push through Ni to Sa. This phrase
+//     could not exist in melakarta 29.
+//   D (variation, left hanging): 7 4 5 2 (S' P D3 G3) — retraces C's climb
+//     in reverse (S' down to P), revisits the same D3 interval in a new
+//     context (P up to D3, a minor third instead of C's leap from P), then
+//     drops away to G3 — unresolved, so the rotation's repeat feels earned
+//     rather than arbitrary.
+//
+// CYCLES = 12 (ROTATION_LEN=6 x 2 passes). setcpm(36) -> 12*60/36 = 20.0s.
+// No tala implied (no drum layer to check a genre BPM against) — cpm here
+// just paces the phrases for legibility, same discipline as every prior
+// melakarta Tuesday.
+// ============================================================================
+
+setcpm(36)
+let CYCLES = 12 // 12 * 60/36 = 20.0s; position (6, this raga's own slot
+                 // index in its chakra) sets the 6-phrase rotation, x2 passes
+
+// Melakarta 30 (Naganandini) — see THE NUMBERING SYSTEM / THE ACTUAL
+// CHARACTER above. No named Western scale matches it cleanly (it is the
+// major scale with one note raised a semitone), so degrees map to MIDI
+// explicitly instead of through .scale().
+const NAGANANDINI = [0, 2, 4, 5, 7, 10, 11]
+const TONIC = 64 // E4 — lead voice's home octave; drone sits below it
+const toMidi = (d) => {
+  const oct = Math.floor(d / 7)
+  const idx = ((d % 7) + 7) % 7
+  return TONIC + 12 * oct + NAGANANDINI[idx]
+}
+
+stack(
+  // DRONE — plain tanpura fifth (S+P), unchanging, sine (MUSIC-KNOWLEDGE.md
+  // §2.5). Slow attack/release, sits under everything.
+  note("[e2,b2]")
+    .sound("sine")
+    .gain(.24)
+    .attack(2.5).release(3.0)
+    .room(4.5),
+
+  // COMPARISON VOICE — sounds melakarta 29's Dha (D2, this project's own
+  // 2026-09-15 history) for the rotation's first pass, then melakarta 30's
+  // own Dha (D3) for the second pass — see THE ACTUAL CHARACTER /
+  // ARRANGEMENT above. Raw MIDI numbers, not toMidi: D2 is not a note of
+  // TODAY's scale, it is the neighbour being compared against. Sine, held
+  // long, quiet — a reference tone, not a melodic line.
+  note("<73 74>")
+    .slow(6)
+    .sound("sine")
+    .gain(.14)
+    .attack(1.5).release(2.0)
+    .pan(.5)
+    .room(3.0),
+
+  // LEAD — four phrases across a 6-slot rotation (two rests), see MELODY
+  // above. Triangle (soft, consonant — lets the interval content carry the
+  // raga rather than an aggressive timbre), synth-basic per
+  // MUSIC-KNOWLEDGE §2.5, no gm_* samples.
+  note(`<
+    0 4 1 3
+    3 2 1 0
+    ~
+    4 5 6 7
+    7 4 5 2
+    ~
+    0 4 1 3
+    3 2 1 0
+    ~
+    4 5 6 7
+    7 4 5 2
+    ~
+  >`)
+    .withValue(toMidi)
+    .sound("triangle")
+    .attack(.02).decay(.18).sustain(.15).release(.3)
+    .lpf(sine.range(500, 2400).slow(3)) // digit sum (3+0=3) -> sweep period
+    .lpq(4)
+    .sometimes(x => x.add(note(12))) // improv hook: occasional upper-octave echo
+    .rarely(x => x.penv(-3).pdecay(.1)) // improv hook: occasional meend into a landing
+    .gain(.44)
+    .pan(.4)
+    .delay(.18)
+    .delaytime(1/6) // position (6) -> a sixth-note delay subdivision
+    .delayfeedback(.2)
+    .room(2.2)
+)

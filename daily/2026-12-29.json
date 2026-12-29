@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-29",
+  "weekday": "Tuesday",
+  "topic": "carnatic-melakarta",
+  "topic_label": "MELAKARTA 30",
+  "pattern_file": "daily/2026-12-29-carnatic-melakarta-30.strudel",
+  "cycles": 12,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["const NAGANANDINI = [0, 2, 4, 5, 7, 10, 11]", "setcpm(36)"]
+}
