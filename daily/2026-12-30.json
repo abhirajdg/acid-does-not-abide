@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "weekday": "Wednesday",
+  "topic": "date-pattern",
+  "topic_label": "30 . 12 . 2026",
+  "pattern_file": "daily/2026-12-30-date-pattern.strudel",
+  "cycles": 30,
+  "target_duration_sec": 20,
+  "code_highlight_lines": ["setcpm(90)", "const CALL_MONTH     = \"0 ~ 2 ~ 2 ~ 3 ~ 0\" // factor 2 stated twice -- its own exponent"]
+}

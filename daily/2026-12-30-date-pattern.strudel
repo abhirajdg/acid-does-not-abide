@@ -1,0 +1,135 @@
+// ============================================================================
+// DAILY — 2026-12-30 (Wednesday): Today's date as pattern
+// ============================================================================
+// Weekly rotation slot: the calendar date itself drives the pattern. Today
+// (IST) is 2026-12-30 -- day 30, month 12 (December), year 2026.
+//
+// THE DERIVATION (this is the whole point of the day):
+//   Recent Wednesdays linked day and month by a Pythagorean identity scaled
+//   from their GCD (12-09's (3,4,5) -> (9,12,15)), by the SHAPE of their
+//   divisor lists (12-16's pure-doubling-16 vs irregular-six-term-12), and
+//   by a binary mask over the digits themselves (12-23's bit strings). Today
+//   asks a different question again: not divisors, not bits -- PRIME
+//   FACTORIZATION, and specifically whether each prime factor appears once
+//   or more than once.
+//     DAY   30 = 2 x 3 x 5   -- three DISTINCT primes, each to the power 1.
+//       That makes 30 SQUAREFREE: no prime repeats, so no perfect square
+//       (other than 1) divides it evenly.
+//     MONTH 12 = 2^2 x 3     -- the prime 2 appears TWICE. 12 is NOT
+//       squarefree -- it's divisible by 4 = 2^2, a real square factor.
+//   So DAY's own cell is a bare, once-each recitation of its three distinct
+//   factors (2, 3, 5) -- nothing to repeat, because squarefree means
+//   nothing CAN repeat. MONTH's cell takes the two primes it actually has
+//   (2, 3) but states the repeated one (2) twice, audibly marking the
+//   squared factor that DAY's number doesn't have.
+//
+//   DAY voice (squarefree, one voice, one state each):
+//     CALL      "0 ~ 2 ~ 3 ~ 5 ~ 0"   -- the three distinct primes, bare,
+//                                          tonic-bookended (an alap-style
+//                                          opening statement)
+//     RESPONSE  "0 ~ 5 ~ 3 ~ 2 ~ 0"   -- CALL's exact token-for-token
+//                                          retrograde -- a real improv
+//                                          device, not decoration
+//     TIGHT     "0 2 3 5 0"            -- same three pitches, every rest
+//                                          removed -- motif-and-variation
+//                                          via density
+//   MONTH voice (has a squared factor, one voice, the repeat made audible):
+//     CALL      "0 ~ 2 ~ 2 ~ 3 ~ 0"   -- 2 stated TWICE (its own exponent),
+//                                          then 3 once -- the squared factor
+//                                          is the whole reason this cell
+//                                          isn't the same shape as DAY's
+//     RESPONSE  "0 ~ 3 ~ 2 ~ 2 ~ 0"   -- CALL's exact retrograde
+//     TIGHT     "0 2 2 3 0"            -- same pitches, rests removed
+//   Each voice alternates its own three phrases per cycle -- call-and-
+//   response within a voice, retrograde, and motif-and-variation via
+//   density -- three real devices per voice, independently, not one borrowed
+//   from the other.
+//
+//   CYCLES = 30 -- the day itself, the squarefree number whose own
+//   factorization the whole piece is built from. setcpm(90) x 30 / 60 = 20s.
+//
+// Scale: Eb minor -- fresh for this slot (recent Wednesdays used F#, Bb,
+// C#, and before them D, C, A, G, E, C, F, B minor); the squarefree-vs-
+// squared contrast is the idea, the key is just where it's sung from.
+//
+// Instrumentation (MUSIC-KNOWLEDGE.md §2.5: theory days use synth basics,
+// not gm_* samples), chosen for what each number'S FACTORIZATION actually
+// IS: DAY gets `sawtooth` -- a plain, single, unstacked waveform, nothing
+// duplicated in how it's built, matching a squarefree number where nothing
+// repeats. MONTH gets `square` -- a square wave's own cycle is built from
+// two EQUAL halves (high half, low half): a literal doubling baked into one
+// period of the waveform itself, the same repetition MONTH's number carries
+// in its 2^2 factor. DRONE stays `sine` -- tanpura convention, tonic and
+// fifth, no automation.
+//
+// AUTOMATION: only MONTH's filter sweeps, period = 2 cycles -- the exponent
+// on its own repeated prime (2^2) -- so the one moving parameter traces the
+// exact repetition MONTH's number has and DAY's doesn't. DAY's filter stays
+// fully static and undistorted on purpose: squarefree means nothing repeats,
+// so nothing about DAY's voice repeats either, not even a sweep.
+//
+// NO DRUM KIT, deliberately: the two cells' own factorizations ARE this
+// piece's rhythm (once-each vs twice-then-once) -- a metric kit underneath
+// would just restate a pulse that isn't part of either number's structure
+// (MUSIC-QC-LOOP.md's reflexive-percussion note).
+//
+// No strict genre BPM applies -- this is a non-metric number-theory
+// exposition, not a dance pulse; setcpm(90) just paces the two three-phrase
+// rotations to land the 30-cycle piece at 20s.
+//
+// This is a DAILY quick clip, not a flagship set -- one continuous pattern,
+// no alap/jor/jhala arc.
+// ============================================================================
+
+setcpm(90)
+let CYCLES = 30 // the day itself -- 30 x 60 / 90 = 20.0s
+
+// DAY (30 = 2 x 3 x 5): squarefree -- three distinct primes, each once.
+const CALL_DAY     = "0 ~ 2 ~ 3 ~ 5 ~ 0"
+const RESPONSE_DAY = "0 ~ 5 ~ 3 ~ 2 ~ 0" // exact retrograde of CALL_DAY
+const TIGHT_DAY     = "0 2 3 5 0"         // same cell, rests removed
+const PHRASE_DAY = `<[${CALL_DAY}] [${RESPONSE_DAY}] [${TIGHT_DAY}]>`
+
+// MONTH (12 = 2^2 x 3): NOT squarefree -- the prime 2 repeats (exponent 2).
+const CALL_MONTH     = "0 ~ 2 ~ 2 ~ 3 ~ 0" // factor 2 stated twice -- its own exponent
+const RESPONSE_MONTH = "0 ~ 3 ~ 2 ~ 2 ~ 0" // exact retrograde of CALL_MONTH
+const TIGHT_MONTH     = "0 2 2 3 0"         // same cell, rests removed
+const PHRASE_MONTH = `<[${CALL_MONTH}] [${RESPONSE_MONTH}] [${TIGHT_MONTH}]>`
+
+stack(
+  // DAY -- squarefree: one plain, unstacked waveform, static filter, no
+  // distortion. Nothing repeats in the number, so nothing repeats in the
+  // treatment either.
+  n(PHRASE_DAY)
+    .scale("Eb:minor")
+    .sound("sawtooth")
+    .attack(.009).decay(.17).sustain(.06).release(.24)
+    .lpf(1900)
+    .lpq(4)
+    .gain(.3)
+    .pan(.3)
+    .room(1.3),
+
+  // MONTH -- has a squared factor: square wave (its own cycle is two equal
+  // halves, a literal doubling), filter sweep period 2 = the exponent on
+  // its repeated prime, light grit to mark the irregularity DAY lacks.
+  n(PHRASE_MONTH)
+    .scale("Eb:minor")
+    .sound("square")
+    .attack(.012).decay(.2).sustain(.1).release(.3)
+    .lpf(sine.range(500, 2500).slow(2))
+    .lpq(5)
+    .distort(.15)
+    .gain(.27)
+    .pan(.68)
+    .room(1.6),
+
+  // DRONE -- tanpura convention, tonic/fifth, held for the full 30 cycles,
+  // no automation (the moving parameter this week lives on MONTH only).
+  note("[eb2,bb2]/30")
+    .sound("sine")
+    .attack(1.3).release(2)
+    .gain(.22)
+    .pan(.5)
+    .room(3)
+)
