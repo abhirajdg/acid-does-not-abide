@@ -1,0 +1,103 @@
+// ============================================================================
+// DAILY — 2026-12-31 (Thursday): Pure math sequence — Catalan numbers (OEIS A000108)
+// ============================================================================
+//
+// THE SEQUENCE: C(n+1) = sum_{i=0}^{n} C(i) * C(n-i), seeded C(0)=1. Verified
+// by hand:
+//   C0=1
+//   C1 = C0*C0                                   = 1*1                 = 1
+//   C2 = C0*C1+C1*C0                             = 1+1                 = 2
+//   C3 = C0*C2+C1*C1+C2*C0                       = 2+1+2               = 5
+//   C4 = C0*C3+C1*C2+C2*C1+C3*C0                 = 5+2+2+5             = 14
+//   C5 = C0*C4+C1*C3+C2*C2+C3*C1+C4*C0           = 14+5+4+5+14         = 42
+// matches OEIS A000108: 1, 1, 2, 5, 14, 42.
+//
+// THE MUSICAL IDEA: Catalan numbers count the balanced bracketings of n
+// pairs of parentheses — a real combinatorial fact, not a borrowed metaphor,
+// and one that happens to be exactly what Strudel's own mini-notation
+// brackets do (nesting/subdividing time). Each balanced bracket sequence of
+// n pairs is equivalent to a Dyck path: n up-steps then n down-steps,
+// never going below the start. The "staircase" path (all opens, then all
+// closes) is ONE of the C(n) paths for that n — not all of them, that would
+// be unplayable — chosen as the motif because its shape (rise then return)
+// is the clean mountain-arc every raga alap already uses. Cycle n's phrase
+// IS that path, literally: $lead's mini-notation grows one bracket-group
+// longer and one step taller each cycle (0, then 1-pair, 2-pair, ... 5-pair),
+// so the code itself visibly deepens in step with the sequence it's playing.
+//
+// PITCH: path height h maps to scale degree 2h (skip a scale step per
+// up/down-step = thirds, not a scale run) — real leaps, and at n=5 the path
+// climbs to degree 10 in a 7-note scale, wrapping an extra octave up before
+// falling all the way back to Sa (degree 0): a genuine "scale-degree
+// wrap-around" leap at the exact moment the sequence is biggest, not a
+// scripted jump. Every arc returns to Sa — the anchor/structural tone the
+// sequence's own combinatorics already enforce (a Dyck path can't end
+// anywhere else), giving real tension->release + anchoring every cycle
+// without having to invent it.
+//
+// JAZZ-IMPROV DEVICES: anchoring on a structural tone (every arc resolves
+// to Sa, the one note the math guarantees); motif-and-variation (one
+// shape — climb, turn, descend — stated six times, each longer/taller than
+// the last, never repeated identically); tension->release (the rise to
+// each cycle's peak, then the fall).
+//
+// AUTOMATION, FROM THE ACTUAL VALUES (not just the index n used for the
+// shape above): $lead's filter opens in step with C(n) itself —
+// cutoff = 300 + 20*C(n) = 320, 320, 340, 400, 580, 1140 Hz — monotonic
+// brightening as the sequence explodes, a different channel from the pitch
+// shape above so the real growth of the numbers is heard even though the
+// pitch material is capped to stay listenable. $drone's gain is a single
+// slow ramp across all 6 cycles (saw.slow(6)), one continuous swell tied to
+// the piece's total length rather than six separate steps.
+//
+// ARRANGEMENT FRESHNESS vs. the last two Thursdays: 2026-12-24 (Kaprekar)
+// was 3 voices (call, retrograde response, moving pedal) sharing one
+// non-monotonic filter sweep keyed to distance-from-target, no delay.
+// 2026-12-17 (Tribonacci) was a strict 4-voice note-by-note hocket with a
+// delay-time ramp. This one is 2 voices only (one evolving lead, one fixed
+// drone), no call-response, no hocket, no retrograde, no delay — a single
+// voice that grows instead of several voices trading — and the filter here
+// tracks the raw value monotonically rather than a distance metric.
+//
+// INSTRUMENTATION: synth basics only, no gm_* samples (MUSIC-KNOWLEDGE.md
+// §2.5). sawtooth for $lead (harmonically dense, so the filter-opening
+// automation has real upper harmonics to reveal as it brightens). sine for
+// $drone (purest waveform, per §1, for a still pedal under a moving line —
+// MUSIC-KNOWLEDGE.md §3's tanpura convention, except the drone stays
+// parked on Sa throughout rather than moving, a deliberate contrast to the
+// lead's growth: the one point of reference that never changes while
+// everything above it does).
+//
+// NO DRUM LAYER: this is a growth-and-return narrative, not a dance pulse.
+// The arcs' own rests and the filter/gain automation already give it
+// everything it needs to move — consistent with every math-sequence
+// Thursday since 09-08 (MUSIC-QC-LOOP.md's percussion-as-default warning).
+//
+// TEMPO: setcpm(20), contemplative — no metric genre to serve, same
+// reasoning recent math-sequence Thursdays have used for non-metric
+// material. CYCLES: 6 (n=0..5). 6 * 60 / 20 = 18s.
+// ============================================================================
+
+setcpm(20)
+
+$lead: n("<[0 ~] [2 0 ~] [2 4 2 0 ~] [2 4 6 4 2 0 ~] [2 4 6 8 6 4 2 0 ~] [2 4 6 8 10 8 6 4 2 0 ~]>")
+  .scale("D:dorian")
+  .sound("sawtooth")
+  .attack(.01)
+  .decay(.1)
+  .sustain(.25)
+  .release(.15)
+  .lpf("<320 320 340 400 580 1140>")
+  .lpq(6)
+  .pan(.6)
+  .gain(.46)
+
+$drone: n("0")
+  .scale("D:dorian")
+  .sound("sine")
+  .attack(.6)
+  .decay(.4)
+  .sustain(.8)
+  .release(1.2)
+  .pan(.4)
+  .gain(saw.slow(6).range(.2,.38))

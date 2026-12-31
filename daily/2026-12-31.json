@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "weekday": "Thursday",
+  "topic": "math-sequence",
+  "topic_label": "CATALAN NUMBERS",
+  "pattern_file": "daily/2026-12-31-catalan-numbers.strudel",
+  "cycles": 6,
+  "target_duration_sec": 18,
+  "code_highlight_lines": ["$lead: n(\"<[0 ~] [2 0 ~] [2 4 2 0 ~] [2 4 6 4 2 0 ~] [2 4 6 8 6 4 2 0 ~] [2 4 6 8 10 8 6 4 2 0 ~]>\")", ".lpf(\"<320 320 340 400 580 1140>\")"]
+}
