@@ -1,0 +1,189 @@
+// ============================================================================
+// DAILY — 2027-01-01 (Friday): Acid / psychedelia free jam — E hirajoshi
+// pentatonic, a tresillo pulse, and a Sound-on-Sound drone off the lead's
+// own voice
+// ============================================================================
+//
+// Friday is taste-forward, not theory-first (CREATIVE-DIRECTION.md's 10 Sep
+// correction). Checked the last five Fridays before writing this one (their
+// own headers): 12-25 used F# harmonic minor / 303 pitch-envelope slides +
+// a pitch-lift climax + retrograde / a dual-depth duckorbit on bass+lead /
+// a slow lpf-cutoff drift. 12-18 used Eb melodic minor / a pivot-vs-color
+// spiral arp / bass-only moderate duck / a room dry->wet arc. 12-11 used B
+// phrygian dominant / two full-phrase call-response voices / NO sidechain /
+// a delay-feedback swell-and-snap. 12-04 used C whole tone / true hocket /
+// a light duckorbit on the acid voice only / a rising lpq arc. 11-27 used F
+// harmonic major / a wobble-bass pairing with a four-on-the-floor<->half-
+// time drum alternation / duckorbit / a distortion-drift arc — so wobble
+// bass, half-time drums, and every one of the five single-parameter macro
+// arcs above are all spoken for this cycle. Today picks a different scale,
+// a different drum shape, a different sidechain target, a different macro
+// arc, and a drone technique never tried on a Friday at all:
+//
+//   SCALE: E hirajoshi, a Japanese pentatonic (verified against tonaljs's
+//   own scale-type source this session, raw.githubusercontent.com/tonaljs/
+//   tonal, packages/scale-type/data.ts: "1P 2M 3m 5P 6m" = "hirajoshi" —
+//   same discipline as the "gypsy"/"harmonic minor" checks on recent
+//   files). Degrees on E3: 0=E(tonic) 1=F#(2M) 2=G(3m) 3=B(5P, the
+//   structural anchor used below) 4=C(6m). The 1->2 step (F#->G) is only
+//   ONE semitone apart — a rare adjacent half-step inside a five-note
+//   scale, and hirajoshi's own exotic signature, the way the augmented 2nd
+//   was harmonic minor's on 12-25. That half-step is this file's recurring
+//   color move, stated forwards in the call and backwards in the release.
+//
+//   PHRASES — 16 steps/cycle, rotating <1 2 3 4> every cycle, 3 full rounds
+//   over 12 cycles (MUSIC-QC-LOOP.md's phrase-development requirement):
+//     1 (call): tonic, a 5th leap to the structural B, back to tonic, then
+//        the color half-step F#->G — states tonic, anchor, and color.
+//     2 (variation — call): same rhythmic shape as phrase 1 but opens on C
+//        instead of tonic, leaps a full octave down (degree 4 -> degree -1,
+//        exactly 5 scale-steps since hirajoshi has 5 notes/octave — a real
+//        wraparound leap) instead of up a 5th, and states the color move
+//        INVERTED (G->F# instead of F#->G).
+//     3 (peak): a taan-style ascending leap run (MUSIC-KNOWLEDGE.md §19's
+//        "chhoot" cell, leaps of a 5th/6th) — 0 -> 3 -> 5 -> 8 -> 10, each
+//        leap a further scale-degree jump, landing two octaves up, then
+//        falling back through 8 -> 5 -> 3 to leave the structural B ringing
+//        — a real rise/peak/partial-fall shape, not a flat run.
+//     4 (release): the exact retrograde (time-reversed) of phrase 1. Time-
+//        reversing it also reverses the color move's order (G->F# instead
+//        of F#->G, the same device 12-25 used on its own slide direction),
+//        and lands the very last note back on the tonic for resolution.
+//
+//   DRUMS — a euclidean tresillo kick, `struct("x(3,8)")` (the classic
+//   "Pop Clave" 3-over-8, verified against learn/mini-notation.md's own
+//   euclid section rather than hand-rolled) instead of four-on-the-floor
+//   (12-25) or half-time (11-27) — a third, genuinely syncopated pulse,
+//   which is also the more hypnotic, less four-square choice CREATIVE-
+//   DIRECTION.md's taste layer asks for ("hypnotic repetition-with-drift").
+//   Hats are a constant 16th grid (dance-floor grid-lock, MUSIC-QC-LOOP.md
+//   failure #7) accented on the & before each downbeat (steps 4/8/12/16),
+//   the opposite accent placement from 12-25's (3/7/11/15).
+//
+//   BASS — a rolling 16th pulse, parked on the tonic E2 for most of the
+//   cycle (Goa trance's "low, drone-like, rolling bassline... mostly
+//   parked on the tonic", MUSIC-KNOWLEDGE.md §6) but dipping to the
+//   structural 5th (B2) more as the 4-phrase rotation climbs toward the
+//   peak phrase, then resolving back to a fully static tonic under the
+//   release — tying the bass's own small amount of pitch motion to the
+//   SAME 4-phrase arc as the lead, rather than moving independently of it.
+//   No filter wobble this time (that's 11-27's device); the motion here is
+//   rhythmic/pitch, not filtered.
+//
+//   DRONE — Pink Floyd's Sound on Sound technique (MUSIC-KNOWLEDGE.md §7:
+//   build the drone from the LEAD'S OWN instrument via a long delay/
+//   feedback chain, not a separate pad patch). Flagged there as "not
+//   applied yet" on any Friday (its only real use so far was a Saturday
+//   xenharmonic day, 29 Aug). Here: the same square-wave voice as the
+//   lead, but two octaves down, hit as a sparse E2+B2 dyad (tonic + the
+//   same structural 5th the lead and bass both anchor on) once per 4-cycle
+//   round, with a slow swell (attack 1.5s) and a long feedback delay so the
+//   struck dyad rings and stacks into a sustained bed across the gaps
+//   between hits — an atmosphere layer built from repetition-with-drift,
+//   not a new timbre bolted on.
+//
+//   SIDECHAIN — ducks the DRONE only (orbit 2), not the bass or the lead:
+//   a slow, wide duck (attack .25, depth .5) for the "breathing" pad feel
+//   MUSIC-KNOWLEDGE.md §10 describes, rather than a hard bass pump (12-18)
+//   or a light lead duck (12-04) or the dual-depth split (12-25). The bass
+//   and lead both carry their own motion already, so ducking them too
+//   would be automation without anything new to modulate.
+//
+//   FX — the one automated macro arc this file uses is a slow stereo pan
+//   drift on the lead across the whole clip (`sine.range(...).slow(CYCLES)`
+//   on `.pan()`), a Pink-Floyd-panning-duel idea (§7) applied to a single
+//   voice since there's only one lead here — the one macro-automation
+//   shape none of the last five Fridays used (they used lpf-drift, room
+//   dry->wet, delay-feedback-swell, rising lpq, and distortion-drift).
+//   Filter values (lpf 850, lpq 8, distort .12) stay static and modest,
+//   under the 2-4 kHz "shrill" zone MUSIC-KNOWLEDGE.md §18 measured as the
+//   real cause of past harshness complaints. Each note still gets its own
+//   fast filter envelope (`lpenv`/`lpa`/`lpd`) for the classic acid quack —
+//   a per-note device, not the macro arc, so it doesn't double up with the
+//   pan drift.
+//
+// TEMPO: setcpm(32) with 4 beats/cycle -> BPM = 32*4 = 128, real acid-
+// house/techno tempo (MUSIC-QC-LOOP.md's 120-130 range), distinct from
+// 12-25's 124. CYCLES: 12 (3 full 1-2-3-4 rounds). 12*60/32 = 22.5s.
+// ============================================================================
+
+setcpm(32)
+let CYCLES = 12
+
+// kick — a euclidean tresillo (3,8), synthesised (MUSIC-KNOWLEDGE.md
+// §16/§19, no RolandTR808/909 sample bank): a sine with a fast pitch drop
+// plus a short noise click, tuned to E1, this track's tonic. Ducks only the
+// drone (orbit 2), slow and wide, for a breathing atmosphere rather than a
+// rhythmic chop on the groove voices.
+let kick = stack(
+  note("e1").s("sine").struct("x(3,8)")
+    .penv(24).pdecay(.045)
+    .attack(.0008).decay(.2).sustain(0).postgain(3.2),
+  s("white").struct("x(3,8)")
+    .hpf(1500).lpf(6000).attack(.0005).decay(.012).sustain(0).postgain(1.2),
+)
+  .duckorbit(2).duckattack(.25).duckdepth(.5)
+  .gain(.55)
+
+// hats — constant 16th grid, accented on the & before each downbeat
+// (steps 4/8/12/16) for the dance-floor grid-lock MUSIC-QC-LOOP.md asks of
+// any groove section.
+let hats = s("white").struct("x*16")
+  .hpf(8000).attack(.001).decay(.02).sustain(0).postgain(1)
+  .gain("0.05 0.05 0.05 0.15 0.05 0.05 0.05 0.15 0.05 0.05 0.05 0.15 0.05 0.05 0.05 0.15")
+  .pan(.56)
+
+// bass — a rolling 16th pulse, parked on the tonic (degree 0) for most of
+// the cycle, dipping to the structural 5th (degree 3) more as the 4-phrase
+// rotation climbs toward the peak phrase, then resolving fully static
+// under the release. Degree pitches tied to the same arc as the lead, no
+// filter wobble (that device is 11-27's).
+let bassDegrees = `<
+  [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+  [0 0 0 0 0 0 0 0 0 0 3 3 0 0 0 0]
+  [0 0 0 3 3 0 0 0 0 0 0 0 3 3 0 0]
+  [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+>`
+let bass = n(bassDegrees).scale("E2:hirajoshi")
+  .s("sine")
+  .attack(.01).decay(.1).sustain(.75).release(.12)
+  .lpf(420)
+  .pan(.5)
+  .gain(.4)
+
+// lead — the phrase structure described in the header: call, variation,
+// taan-style peak, retrograde release. Each note's own filter envelope
+// gives the acid quack; the ONE macro automation arc is the slow pan
+// drift, not a filter sweep.
+let lead = n(`<
+  [0 ~ ~ 3 ~ ~ 0 ~ 1 2 ~ ~ 0 ~ ~ ~]
+  [4 ~ ~ -1 ~ ~ 4 ~ 2 1 ~ ~ 4 ~ ~ ~]
+  [0 ~ 3 ~ 5 ~ 8 ~ 10 ~ 8 ~ 5 ~ 3 ~]
+  [~ ~ ~ 0 ~ ~ 2 1 ~ 0 ~ ~ 3 ~ ~ 0]
+>`).scale("E3:hirajoshi")
+  .sound("square")
+  .attack(.003).decay(.08).sustain(.05).release(.04)
+  .lpf(850)
+  .lpq(8)
+  .lpenv(2.5).lpa(.002).lpd(.06)
+  .distort(.12)
+  .room(.18).roomsize(4)
+  .pan(sine.range(.15, .85).slow(CYCLES))
+  .gain(.34)
+
+// drone — Sound on Sound (MUSIC-KNOWLEDGE.md §7): the lead's own square
+// voice, two octaves down, struck as a sparse tonic+5th dyad once per
+// 4-cycle round and left to ring through a long feedback delay, building
+// into a sustained bed across the gaps. On orbit 2 so the kick's duck
+// above reaches it.
+let drone = n(`<[0,3] ~ ~ ~>`).scale("E2:hirajoshi")
+  .sound("square")
+  .attack(1.5).decay(.3).sustain(.6).release(3)
+  .lpf(1200)
+  .delay(.8).delaytime(.1875).delayfeedback(.85)
+  .room(.5).roomsize(6)
+  .pan(.45)
+  .orbit(2)
+  .gain(.22)
+
+stack(kick, hats, bass, lead, drone)

@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-01",
+  "weekday": "Friday",
+  "topic": "acid-freeform",
+  "topic_label": "HIRAJOSHI ACID",
+  "pattern_file": "daily/2027-01-01-acid-hirajoshi.strudel",
+  "cycles": 12,
+  "target_duration_sec": 23,
+  "code_highlight_lines": [
+    "setcpm(32)",
+    "note(\"e1\").s(\"sine\").struct(\"x(3,8)\")"
+  ]
+}
